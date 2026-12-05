@@ -7,6 +7,21 @@ import { getCardColors } from "../src/common/utils.js";
 import { expect, it, describe } from "@jest/globals";
 
 describe("Card", () => {
+  it("should only render a numeric border_radius", () => {
+    const render = (border_radius) => {
+      document.body.innerHTML = new Card({ border_radius }).render(``);
+      return queryByTestId(document.body, "card-bg");
+    };
+    expect(render("12")).toHaveAttribute("rx", "12");
+    expect(render(0)).toHaveAttribute("rx", "0");
+    expect(render(undefined)).toHaveAttribute("rx", "4.5");
+    expect(render("abc")).toHaveAttribute("rx", "4.5");
+
+    const injected = render('1" onload="alert(1)');
+    expect(injected).toHaveAttribute("rx", "1");
+    expect(injected).not.toHaveAttribute("onload");
+  });
+
   it("should hide border", () => {
     const card = new Card({});
     card.setHideBorder(true);

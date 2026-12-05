@@ -34,7 +34,10 @@ class Card {
     this.hideBorder = false;
     this.hideTitle = false;
 
-    this.border_radius = border_radius;
+    // border_radius comes straight from the query string and is written into
+    // an SVG attribute, so keep only a number (blocks attribute injection).
+    const radius = parseFloat(border_radius);
+    this.border_radius = Number.isFinite(radius) ? radius : 4.5;
 
     // returns theme based colors with proper overrides and defaults
     this.colors = colors;
