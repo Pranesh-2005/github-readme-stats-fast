@@ -35,6 +35,7 @@ export default track("streak", async (req, res) => {
     bg_color,
     border_color,
     timezone = "UTC",
+    ring_color,
   } = req.query;
 
   res.setHeader("Content-Type", "image/svg+xml");
@@ -97,7 +98,10 @@ export default track("streak", async (req, res) => {
 
     // Streaks are pinned to a fixed 1 hour CDN cache; `cache_seconds` is
     // deliberately not honoured here.
-    res.setHeader("Cache-Control", `max-age=${3600}, s-maxage=${3600}, stale-while-revalidate=${3600}`);
+    res.setHeader(
+      "Cache-Control",
+      `max-age=${3600}, s-maxage=${3600}, stale-while-revalidate=${3600}`,
+    );
 
     const normalizedParams = normalizeParams({
       theme,
@@ -107,6 +111,7 @@ export default track("streak", async (req, res) => {
       bg_color,
       border_color,
       timezone,
+      ring_color,
     });
     const svgKey = `streak-svg:${dataKey}:${JSON.stringify(normalizedParams)}`;
     const svg = await svgCacheGetOrSet(svgKey, () =>
@@ -117,23 +122,20 @@ export default track("streak", async (req, res) => {
         text_color,
         bg_color,
         border_color,
-      })
+        ring_color,
+      }),
     );
     return res.send(svg);
   } catch (err) {
     res.setHeader("Cache-Control", errorCacheControl(err));
     return res.send(
-      renderError(
-        err.message || "Something went wrong",
-        err.secondaryMessage,
-        {
-          title_color,
-          text_color,
-          bg_color,
-          border_color,
-          theme,
-        },
-      ),
+      renderError(err.message || "Something went wrong", err.secondaryMessage, {
+        title_color,
+        text_color,
+        bg_color,
+        border_color,
+        theme,
+      }),
     );
   }
 });
