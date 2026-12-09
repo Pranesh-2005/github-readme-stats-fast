@@ -4,7 +4,7 @@ import { blacklist } from "../src/common/blacklist.js";
 import { CONSTANTS, renderError, parseBoolean } from "../src/common/utils.js";
 import { svgCacheGetOrSet } from "../src/common/svgCache.js";
 import { normalizeParams } from "../src/common/normalizeparam.js";
-import { fetchStreak } from "../src/fetchers/streak-fetcher.js";
+import { fetchStreak, parseExcludeDays } from "../src/fetchers/streak-fetcher.js";
 import { microCache } from "../src/common/microCache.js";
 
 // Module scope so rotation survives across requests on a warm instance
@@ -34,6 +34,7 @@ export default track("streak", async (req, res) => {
     text_color,
     bg_color,
     border_color,
+    exclude_days,
   } = req.query;
 
   res.setHeader("Content-Type", "image/svg+xml");
@@ -63,6 +64,21 @@ export default track("streak", async (req, res) => {
   }
 
   try {
+    let excludeDays = [];
+    try {
+      excludeDays = parseExcludeDays(exclude_days);
+    } catch (err) {
+      return res.send(
+        renderError("Invalid `exclude_days` value", err.message, {
+          title_color,
+          text_color,
+          bg_color,
+          border_color,
+          theme,
+        }),
+      );
+    }
+
     const token = getNextToken();
     if (!token) {
       return res.send(
@@ -76,8 +92,13 @@ export default track("streak", async (req, res) => {
       );
     }
 
-    const dataKey = `streak:${username}`;
-    const streak = await microCache(dataKey, () => fetchStreak(username, token));
+    // The excluded weekdays change the computed streaks, so they are part of
+    // the data cache key. Sorted and de-duplicated to avoid key explosion.
+    const excludeKey = [...excludeDays].sort().join(",");
+    const dataKey = `streak:${username}${excludeKey ? `:${excludeKey}` : ""}`;
+    const streak = await microCache(dataKey, () =>
+      fetchStreak(username, token, excludeDays),
+    );
 
     // Streaks are pinned to a fixed 1 hour CDN cache; `cache_seconds` is
     // deliberately not honoured here.
@@ -90,6 +111,7 @@ export default track("streak", async (req, res) => {
       text_color,
       bg_color,
       border_color,
+      exclude_days: excludeKey,
     });
     const svgKey = `streak-svg:${dataKey}:${JSON.stringify(normalizedParams)}`;
     const svg = await svgCacheGetOrSet(svgKey, () =>
@@ -100,6 +122,7 @@ export default track("streak", async (req, res) => {
         text_color,
         bg_color,
         border_color,
+        exclude_days: excludeDays,
       })
     );
     return res.send(svg);

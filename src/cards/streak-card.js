@@ -19,7 +19,8 @@ import { getCardColors } from "../common/utils.js";
  *   title_color?: string,
  *   text_color?: string,
  *   bg_color?: string,
- *   border_color?: string
+ *   border_color?: string,
+ *   exclude_days?: string[]
  * }} options - Card customization options
  * @returns {string} SVG card markup
  */
@@ -53,6 +54,11 @@ export function renderStreakCard(username, streak, options) {
   const lineBottom = 165;   // Was 180
   const line1X = 171;       // Position of first vertical line (between Total and Current)
   const line2X = 324;       // Position of second vertical line (between Current and Longest)
+
+  const excludeNote =
+    Array.isArray(options.exclude_days) && options.exclude_days.length > 0
+      ? `<text x="247.5" y="187" class="range">Excluding ${options.exclude_days.join(", ")}</text>`
+      : "";
   
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
@@ -140,6 +146,8 @@ export function renderStreakCard(username, streak, options) {
           ? formatRange(streak.longestStreakStart, streak.longestStreakEnd)
           : ""
       }</text>
+
+      ${excludeNote}
     </svg>
   `;
 }

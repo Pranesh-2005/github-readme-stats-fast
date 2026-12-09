@@ -95,10 +95,39 @@ function formatDateForDisplay(dateString, includeYear = false) {
   });
 }
 
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/**
+ * Parse the `exclude_days` query value into three-letter day names.
+ * Accepts comma-separated, case-insensitive names such as "sat, SUN".
+ * @param {string|string[]|undefined} value
+ * @returns {string[]}
+ */
+export function parseExcludeDays(value) {
+  if (value == null || value === "") { return []; }
+
+  const parts = (Array.isArray(value) ? value.join(",") : String(value))
+    .split(",")
+    .map((day) => day.trim())
+    .filter(Boolean)
+    .map((day) => day.charAt(0).toUpperCase() + day.slice(1).toLowerCase());
+
+  const unknown = parts.filter((day) => !WEEKDAYS.includes(day));
+  if (unknown.length > 0) {
+    throw new Error(
+      `Invalid \`exclude_days\`: ${unknown.join(", ")}. Use three-letter day names: ${WEEKDAYS.join(", ")}.`,
+    );
+  }
+
+  return [...new Set(parts)];
+}
+
 /**
  * Calculate streaks and totals from all contribution days (GitHub-accurate, UTC aware).
+ * @param {Record<string, number>} contributions contribution count keyed by YYYY-MM-DD
+ * @param {string[]} excludeDays three-letter weekday names that neither extend nor break a streak
  */
-export function calculateStreaks(contributions) {
+export function calculateStreaks(contributions, excludeDays = []) {
   const dates = Object.keys(contributions).sort();
   if (dates.length === 0) {
     return {
@@ -113,83 +142,77 @@ export function calculateStreaks(contributions) {
     };
   }
 
-  let totalContributions = 0;
-  let longestStreak = 0;
-  let tempStreak = 0;
-  let prevDate = null;
-  let currentStreak = 0;
+  const excluded = new Set(excludeDays);
+  const weekdayOf = (dateString) =>
+    WEEKDAYS[new Date(`${dateString}T00:00:00Z`).getUTCDay()];
+  const isExcluded = (dateString) => excluded.has(weekdayOf(dateString));
 
-  let currentStreakStart = null;
-  let currentStreakEnd = null;
-  let longestStreakStart = null;
-  let longestStreakEnd = null;
+  let totalContributions = 0;
+  for (const date of dates) totalContributions += contributions[date];
 
   // find first contribution date
   const firstContribution = dates.find((d) => contributions[d] > 0);
 
-  // today and yesterday in UTC
+  // today in UTC
   const now = new Date();
   const today = new Date(
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
   )
     .toISOString()
     .split("T")[0];
-  const yesterday = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 1),
-  )
-    .toISOString()
-    .split("T")[0];
 
-  for (const date of dates) totalContributions += contributions[date];
+  let currentStreak = 0;
+  let currentStreakStart = null;
+  let currentStreakEnd = null;
 
-  // Determine current streak starting point
-  const todayCount = contributions[today] || 0;
-  const yesterdayCount = contributions[yesterday] || 0;
-  let startDate = todayCount > 0 ? today : yesterdayCount > 0 ? yesterday : null;
-
-  // Walk backward for current streak
-  if (startDate) {
-    let d = new Date(startDate + "T00:00:00Z");
-    while (true) {
-      const dateStr = d.toISOString().split("T")[0];
-      const count = contributions[dateStr];
-      if (count && count > 0) {
+  // Walk backward from today. An excluded day neither adds to the streak nor
+  // ends it. Today may still be in progress, so a zero there is not a break.
+  const cursor = new Date(`${today}T00:00:00Z`);
+  while (true) {
+    const dateStr = cursor.toISOString().split("T")[0];
+    if (!isExcluded(dateStr)) {
+      const count = contributions[dateStr] || 0;
+      if (count > 0) {
         currentStreak++;
         currentStreakEnd ??= dateStr;
         currentStreakStart = dateStr;
-        d.setUTCDate(d.getUTCDate() - 1);
-      } else break;
+      } else if (dateStr !== today) {
+        break;
+      }
     }
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
   }
 
-  // longest streak
-  tempStreak = 0;
-  prevDate = null;
+  // Longest streak: walk every calendar day so excluded days can be skipped
+  // without counting as either a contribution or a gap.
+  let longestStreak = 0;
+  let tempStreak = 0;
   let tempStreakStart = null;
+  let longestStreakStart = null;
+  let longestStreakEnd = null;
 
-  for (const date of dates) {
-    const count = contributions[date];
-    if (count > 0) {
-      const gap =
-        prevDate == null
-          ? 1
-          : (new Date(date) - new Date(prevDate)) / (1000 * 60 * 60 * 24);
-      if (tempStreak === 0 || gap !== 1) {
-        tempStreak = 1;
-        tempStreakStart = date;
-      } else {
-        tempStreak++;
-      }
+  const firstDay = new Date(`${dates[0]}T00:00:00Z`);
+  const lastDay = new Date(`${dates[dates.length - 1]}T00:00:00Z`);
+  for (
+    let day = firstDay;
+    day <= lastDay;
+    day.setUTCDate(day.getUTCDate() + 1)
+  ) {
+    const dateStr = day.toISOString().split("T")[0];
+    if (isExcluded(dateStr)) continue;
 
+    if ((contributions[dateStr] || 0) > 0) {
+      if (tempStreak === 0) tempStreakStart = dateStr;
+      tempStreak++;
       if (tempStreak > longestStreak) {
         longestStreak = tempStreak;
-        longestStreakStart = tempStreakStart || date;
-        longestStreakEnd = date;
+        longestStreakStart = tempStreakStart;
+        longestStreakEnd = dateStr;
       }
     } else {
       tempStreak = 0;
+      tempStreakStart = null;
     }
-    prevDate = date;
   }
 
   const currentYear = now.getUTCFullYear();
@@ -211,7 +234,7 @@ export function calculateStreaks(contributions) {
  * Fetch the user's all-time contribution streak data.
  * Optimized for performance (2 GraphQL calls total).
  */
-const fetchStreak = async (username, token) => {
+const fetchStreak = async (username, token, excludeDays = []) => {
   if (!username) {
     throw new CustomError("Missing username parameter", CustomError.USER_NOT_FOUND);
   }
@@ -236,7 +259,7 @@ const fetchStreak = async (username, token) => {
     const contributions = await fetchAllYearsCalendar(username, years, token);
 
     // 3. compute streaks
-    return calculateStreaks(contributions);
+    return calculateStreaks(contributions, excludeDays);
   } catch (err) {
     logger.error(err);
     throw new CustomError(

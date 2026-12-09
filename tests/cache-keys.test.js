@@ -330,6 +330,15 @@ describe("Safety", () => {
     expect(isErrorCard(await faker(streakApi, {}))).toBe(true);
   });
 
+  it("renders an error card for an unknown exclude_days value", async () => {
+    const out = await faker(streakApi, {
+      username: uniq("badday"),
+      exclude_days: "Funday",
+    });
+
+    expect(out).toContain("Invalid `exclude_days` value");
+  });
+
   it("handles repeated array query params (?hide=a&hide=b)", async () => {
     const out = await faker(statsApi, { username: uniq("a"), hide: ["issues", "prs"] });
     expect(isSvg(out)).toBe(true);
