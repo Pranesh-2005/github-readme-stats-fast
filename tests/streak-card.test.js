@@ -30,8 +30,25 @@ describe("renderStreakCard accent color", () => {
   it("honours a valid ring_color override", () => {
     const svg = render({ ring_color: "ff0000" });
     expect(svg).toContain("stroke: #ff0000");
-    expect(svg).toContain("fill: #ff0000");
+    expect(svg).toMatch(/class="label"\s+style="fill: #ff0000"/);
     expect(svg).not.toContain("orange");
+  });
+
+  it("accepts icon_color and keeps the precedence of ring_color", () => {
+    expect(render({ icon_color: "00ff00" })).toContain("stroke: #00ff00");
+    expect(render({ icon_color: "00ff00", ring_color: "ff0000" })).toContain(
+      "stroke: #ff0000",
+    );
+  });
+
+  it("ignores an array from a repeated query parameter", () => {
+    expect(render({ ring_color: ["ff0000", "00ff00"] })).toContain(
+      "stroke: orange",
+    );
+  });
+
+  it("keeps orange for an unknown theme name", () => {
+    expect(render({ theme: "does-not-exist" })).toContain("stroke: orange");
   });
 
   it("ignores an invalid ring_color and keeps the default accent", () => {

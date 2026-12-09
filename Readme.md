@@ -370,6 +370,12 @@ You can customize the appearance of the streak card using the `theme` parameter.
 | Name   | Description                | Type   | Default value |
 |--------|----------------------------|--------|--------------|
 | theme  | Name of the card theme. Choose from [all available themes](#themes). | enum   | default      |
+| ring_color | Color of the ring, the fire icon and the "Current Streak" label. | string (hex color) | the theme's `icon_color`, or `orange` on the default theme |
+| icon_color | Accent color used when `ring_color` is not set. | string (hex color) | the theme's `icon_color` |
+
+A named theme now uses its own `icon_color` for the ring, the fire icon and the
+"Current Streak" label, so an existing themed card changes color once. The
+`default` theme keeps `orange`.
 
 **Example with theme:**
 
