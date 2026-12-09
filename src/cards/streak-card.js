@@ -1,4 +1,5 @@
 import { getCardColors, isValidHexColor } from "../common/utils.js";
+import themes from "../../themes/index.js";
 
 /**
  * Render the streak card SVG.
@@ -20,7 +21,8 @@ import { getCardColors, isValidHexColor } from "../common/utils.js";
  *   text_color?: string,
  *   bg_color?: string,
  *   border_color?: string,
- *   ring_color?: string
+ *   ring_color?: string,
+ *   icon_color?: string
  * }} options - Card customization options
  * @returns {string} SVG card markup
  */
@@ -31,19 +33,27 @@ export function renderStreakCard(username, streak, options) {
       text_color: options.text_color,
       bg_color: options.bg_color,
       border_color: options.border_color,
-      ring_color: options.ring_color,
+      ring_color:
+        typeof options.ring_color === "string" ? options.ring_color : undefined,
+      icon_color: options.icon_color,
       theme: options.theme || "default",
     });
 
   // Default theme keeps the orange accent so existing cards do not change;
   // every other theme uses its icon color. `ring_color` wins when it is valid.
-  const usesDefaultTheme = !options.theme || options.theme === "default";
+  // An unknown theme falls back to the default theme, so it keeps orange too.
+  const usesDefaultTheme =
+    !options.theme || options.theme === "default" || !themes[options.theme];
   const accentColor =
-    options.ring_color && isValidHexColor(options.ring_color)
+    typeof options.ring_color === "string" &&
+    isValidHexColor(options.ring_color)
       ? ringColor
-      : usesDefaultTheme
-        ? "orange"
-        : iconColor;
+      : typeof options.icon_color === "string" &&
+          isValidHexColor(options.icon_color)
+        ? iconColor
+        : usesDefaultTheme
+          ? "orange"
+          : iconColor;
 
   const formatRange = (start, end) => {
     if (!start || !end) {
