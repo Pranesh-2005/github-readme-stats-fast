@@ -32,51 +32,51 @@
 <summary>Table of contents (Click to show)</summary>
 
 - [GitHub Stats Card](#github-stats-card)
-  - [Hiding individual stats](#hiding-individual-stats)
-  - [Showing additional individual stats](#showing-additional-individual-stats)
-  - [Showing icons](#showing-icons)
-  - [Themes](#themes)
-  - [Customization](#customization)
+    - [Hiding individual stats](#hiding-individual-stats)
+    - [Showing additional individual stats](#showing-additional-individual-stats)
+    - [Showing icons](#showing-icons)
+    - [Themes](#themes)
+    - [Customization](#customization)
 - [GitHub Streak Card](#github-streak-card)
-  - [Usage](#usage-st)
-  - [Options](#options-st)
-  - [Demo](#demo-st)
-  - [How streaks are calculated](#how-streaks-are-calculated)
+    - [Usage](#usage-st)
+    - [Options](#options-st)
+    - [Demo](#demo-st)
+    - [How streaks are calculated](#how-streaks-are-calculated)
 - [GitHub Extra Pins](#github-extra-pins)
-  - [Usage](#usage)
-  - [Options](#options)
-  - [Demo](#demo)
+    - [Usage](#usage)
+    - [Options](#options)
+    - [Demo](#demo)
 - [GitHub Gist Pins](#github-gist-pins)
-  - [Usage](#usage-1)
-  - [Options](#options-1)
-  - [Demo](#demo-1)
+    - [Usage](#usage-1)
+    - [Options](#options-1)
+    - [Demo](#demo-1)
 - [Top Languages Card](#top-languages-card)
-  - [Usage](#usage-2)
-  - [Options](#options-2)
-  - [Language stats algorithm](#language-stats-algorithm)
-  - [Exclude individual repositories](#exclude-individual-repositories)
-  - [Hide individual languages](#hide-individual-languages)
-  - [Show more languages](#show-more-languages)
-  - [Compact Language Card Layout](#compact-language-card-layout)
-  - [Donut Chart Language Card Layout](#donut-chart-language-card-layout)
-  - [Donut Vertical Chart Language Card Layout](#donut-vertical-chart-language-card-layout)
-  - [Pie Chart Language Card Layout](#pie-chart-language-card-layout)
-  - [Hide Progress Bars](#hide-progress-bars)
-  - [Demo](#demo-2)
+    - [Usage](#usage-2)
+    - [Options](#options-2)
+    - [Language stats algorithm](#language-stats-algorithm)
+    - [Exclude individual repositories](#exclude-individual-repositories)
+    - [Hide individual languages](#hide-individual-languages)
+    - [Show more languages](#show-more-languages)
+    - [Compact Language Card Layout](#compact-language-card-layout)
+    - [Donut Chart Language Card Layout](#donut-chart-language-card-layout)
+    - [Donut Vertical Chart Language Card Layout](#donut-vertical-chart-language-card-layout)
+    - [Pie Chart Language Card Layout](#pie-chart-language-card-layout)
+    - [Hide Progress Bars](#hide-progress-bars)
+    - [Demo](#demo-2)
 - [WakaTime Stats Card](#wakatime-stats-card)
-  - [Options](#options-3)
-  - [Demo](#demo-3)
+    - [Options](#options-3)
+    - [Demo](#demo-3)
 - [All Demos](#all-demos)
   - [Quick Tip (Align The Cards)](#quick-tip-align-the-cards)
     - [Stats and top languages cards](#stats-and-top-languages-cards)
     - [Pinning repositories](#pinning-repositories)
 - [Deploy on your own](#deploy-on-your-own)
   - [On Vercel](#on-vercel)
-    - [:film_projector: Check Out Step By Step Video Tutorial By @codeSTACKr](#film_projector-check-out-step-by-step-video-tutorial-by-codestackr)
+    - [:film\_projector: Check Out Step By Step Video Tutorial By @codeSTACKr](#film_projector-check-out-step-by-step-video-tutorial-by-codestackr)
   - [On other platforms](#on-other-platforms)
   - [Disable rate limit protections](#disable-rate-limit-protections)
   - [Keep your fork up to date](#keep-your-fork-up-to-date)
-- [:sparkling_heart: Support the project](#sparkling_heart-support-the-project)
+- [:sparkling\_heart: Support the project](#sparkling_heart-support-the-project)
 </details>
 
 # GitHub Stats Card
@@ -95,14 +95,14 @@ Change the `?username=` value to your GitHub username.
 > [!WARNING]\
 > I’m using Vercel’s free tier for deployment. Due to limited CPU resources, the cards are cached for a certain period. The exact cache timings are provided below—please refer to them accordingly.
 
-| Card Name          | Example API URL                                               | Cache Duration | Stale-While-Revalidate |
-| ------------------ | ------------------------------------------------------------- | -------------- | ---------------------- |
-| User Stats Card    | `api?username=Pranesh-2005`                                   | 1 day          | 1 day                  |
-| Top Languages Card | `api/top-langs?username=Pranesh-2005`                         | 1 day          | 1 day                  |
-| Streak Card        | `api/streak?username=Pranesh-2005`                            | 1 hour         | 1 hour                 |
-| WakaTime Card      | `api/wakatime?username=PraneshJs`                             | 1 day          | 1 day                  |
-| Repo Pin Card      | `api/pin?username=Pranesh-2005&repo=github-readme-stats-fast` | 7 days         | 7 days                 |
-| Gist Card          | `api/gist?id=1345eef09799d4e6ac4c9cce08805875`                | 7 days         | 7 days                 |
+| Card Name | Example API URL | Cache Duration | Stale-While-Revalidate |
+| --- | --- | --- | --- |
+| User Stats Card | `api?username=Pranesh-2005` | 1 day | 1 day |
+| Top Languages Card | `api/top-langs?username=Pranesh-2005` | 1 day | 1 day |
+| Streak Card | `api/streak?username=Pranesh-2005` | 1 hour | 1 hour |
+| WakaTime Card | `api/wakatime?username=PraneshJs` | 1 day | 1 day |
+| Repo Pin Card | `api/pin?username=Pranesh-2005&repo=github-readme-stats-fast` | 7 days | 7 days |
+| Gist Card | `api/gist?id=1345eef09799d4e6ac4c9cce08805875` | 7 days | 7 days |
 
 > [!NOTE]\
 > The same duration is used for the browser cache (`max-age`) and the CDN cache (`s-maxage`). Once the cache duration expires, the card is still served instantly from cache for the `stale-while-revalidate` window above, while a fresh copy is fetched in the background—so a card can be up to twice the listed duration old before the new version is served.
@@ -158,8 +158,8 @@ You can look at a preview for [all available themes](themes/README.md) or checko
 
 #### Responsive Card Theme
 
-[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-light-mode-only)
 
 Since GitHub will re-upload the cards and serve them from their [CDN](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls), we can not infer the browser/GitHub theme on the server side. There are, however, four methods you can use to create dynamics themes on the client side.
 
@@ -174,11 +174,11 @@ We have included a `transparent` theme that has a transparent background. This t
 <details>
 <summary>:eyes: Show example</summary>
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=transparent)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&theme=transparent)
 
 </details>
 
-##### Add transparent alpha channel to a themes bg_color
+##### Add transparent alpha channel to a themes bg\_color
 
 You can use the `bg_color` parameter to make any of [the available themes](themes/README.md) transparent. This is done by setting the `bg_color` to a color with a transparent alpha channel (i.e. `bg_color=00000000`):
 
@@ -189,7 +189,7 @@ You can use the `bg_color` parameter to make any of [the available themes](theme
 <details>
 <summary>:eyes: Show example</summary>
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&bg_color=00000000)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&bg_color=00000000)
 
 </details>
 
@@ -205,8 +205,8 @@ You can use [GitHub's theme context](https://github.blog/changelog/2021-11-24-sp
 <details>
 <summary>:eyes: Show example</summary>
 
-[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-light-mode-only)
 
 </details>
 
@@ -217,20 +217,14 @@ You can use [GitHub's new media feature](https://github.blog/changelog/2022-05-1
 ```html
 <picture>
   <source
-    srcset="
-      https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark
-    "
+    srcset="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark"
     media="(prefers-color-scheme: dark)"
   />
   <source
-    srcset="
-      https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true
-    "
+    srcset="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true"
     media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
   />
-  <img
-    src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true"
-  />
+  <img src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true" />
 </picture>
 ```
 
@@ -257,22 +251,22 @@ You can customize the appearance of all your cards however you wish with URL par
 
 #### Common Options
 
-| Name            | Description                                                                                                                         | Type                                                              | Default value |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------- |
-| `title_color`   | Card's title color.                                                                                                                 | string (hex color)                                                | `2f80ed`      |
-| `text_color`    | Body text color.                                                                                                                    | string (hex color)                                                | `434d58`      |
-| `icon_color`    | Icons color if available.                                                                                                           | string (hex color)                                                | `4c71f2`      |
-| `border_color`  | Card's border color. Does not apply when `hide_border` is enabled.                                                                  | string (hex color)                                                | `e4e2e2`      |
-| `bg_color`      | Card's background color.                                                                                                            | string (hex color or a gradient in the form of _angle,start,end_) | `fffefe`      |
-| `hide_border`   | Hides the card's border.                                                                                                            | boolean                                                           | `false`       |
-| `theme`         | Name of the theme, choose from [all available themes](themes/README.md).                                                            | enum                                                              | `default`     |
-| `cache_seconds` | Sets the stats card cache duration in seconds (min: 43200, max: 172800). The other card endpoints use fixed durations listed above. | integer                                                           | `86400`       |
-| `locale`        | Sets the language in the card, you can check full list of available locales [here](#available-locales).                             | enum                                                              | `en`          |
-| `border_radius` | Corner rounding on the card.                                                                                                        | number                                                            | `4.5`         |
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `title_color` | Card's title color. | string (hex color) | `2f80ed` |
+| `text_color` | Body text color. | string (hex color) | `434d58` |
+| `icon_color` | Icons color if available. | string (hex color) | `4c71f2` |
+| `border_color` | Card's border color. Does not apply when `hide_border` is enabled. | string (hex color) | `e4e2e2` |
+| `bg_color` | Card's background color. | string (hex color or a gradient in the form of *angle,start,end*) | `fffefe` |
+| `hide_border` | Hides the card's border. | boolean | `false` |
+| `theme` | Name of the theme, choose from [all available themes](themes/README.md). | enum | `default` |
+| `cache_seconds` | Sets the stats card cache duration in seconds (min: 43200, max: 172800). The other card endpoints use fixed durations listed above. | integer | `86400` |
+| `locale` | Sets the language in the card, you can check full list of available locales [here](#available-locales). | enum | `en` |
+| `border_radius` | Corner rounding on the card. | number | `4.5` |
 
-##### Gradient in bg_color
+##### Gradient in bg\_color
 
-You can provide multiple comma-separated values in the bg_color option to render a gradient with the following format:
+You can provide multiple comma-separated values in the bg\_color option to render a gradient with the following format:
 
     &bg_color=DEG,COLOR1,COLOR2,COLOR3...COLOR10
 
@@ -283,50 +277,50 @@ Here is a list of all available locales:
 <table>
 <tr><td>
 
-| Code    | Locale           |
-| ------- | ---------------- |
-| `cn`    | Chinese          |
+| Code | Locale |
+| --- | --- |
+| `cn` | Chinese |
 | `zh-tw` | Chinese (Taiwan) |
-| `ar`    | Arabic           |
-| `cs`    | Czech            |
-| `de`    | German           |
-| `en`    | English          |
-| `bn`    | Bengali          |
-| `es`    | Spanish          |
-| `fr`    | French           |
-| `hu`    | Hungarian        |
-| `it`    | Italian          |
+| `ar` | Arabic |
+| `cs` | Czech |
+| `de` | German |
+| `en` | English |
+| `bn` | Bengali |
+| `es` | Spanish |
+| `fr` | French |
+| `hu` | Hungarian |
+| `it` | Italian |
 
 </td><td>
 
-| Code    | Locale                |
-| ------- | --------------------- |
-| `ja`    | Japanese              |
-| `kr`    | Korean                |
-| `nl`    | Dutch                 |
+| Code | Locale |
+| --- | --- |
+| `ja` | Japanese |
+| `kr` | Korean |
+| `nl` | Dutch |
 | `pt-pt` | Portuguese (Portugal) |
-| `pt-br` | Portuguese (Brazil)   |
-| `np`    | Nepali                |
-| `el`    | Greek                 |
-| `ru`    | Russian               |
-| `uk-ua` | Ukrainian             |
-| `id`    | Indonesian            |
-| `ml`    | Malayalam             |
+| `pt-br` | Portuguese (Brazil) |
+| `np` | Nepali |
+| `el` | Greek |
+| `ru` | Russian |
+| `uk-ua` | Ukrainian |
+| `id` | Indonesian |
+| `ml` | Malayalam |
 
 </td><td>
 
-| Code      | Locale             |
-| --------- | ------------------ |
-| `my`      | Burmese            |
-| `sk`      | Slovak             |
-| `tr`      | Turkish            |
-| `pl`      | Polish             |
-| `uz`      | Uzbek              |
-| `vi`      | Vietnamese         |
-| `se`      | Swedish            |
-| `az`      | Azerbaijani        |
-| `sr`      | Serbian (Cyrillic) |
-| `sr-latn` | Serbian (Latin)    |
+| Code | Locale |
+| --- | --- |
+| `my` | Burmese |
+| `sk` | Slovak |
+| `tr` | Turkish |
+| `pl` | Polish |
+| `uz` | Uzbek |
+| `vi` | Vietnamese |
+| `se` | Swedish |
+| `az` | Azerbaijani |
+| `sr` | Serbian (Cyrillic) |
+| `sr-latn` | Serbian (Latin) |
 
 </td></tr>
 </table>
@@ -335,29 +329,28 @@ If we don't support your language, please consider contributing! You can find mo
 
 #### Stats Card Exclusive Options
 
-| Name                  | Description                                                                                                                                                                            | Type                            | Default value             |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------- |
-| `hide`                | Hides the [specified items](#hiding-individual-stats) from stats.                                                                                                                      | string (comma-separated values) | `null`                    |
-| `hide_title`          | Hides the title of your stats card.                                                                                                                                                    | boolean                         | `false`                   |
-| `card_width`          | Sets the card's width manually.                                                                                                                                                        | number                          | `500px  (approx.)`        |
-| `hide_rank`           | Hides the rank and automatically resizes the card width.                                                                                                                               | boolean                         | `false`                   |
-| `rank_icon`           | Shows alternative rank icon (i.e. `github`, `percentile` or `default`).                                                                                                                | enum                            | `default`                 |
-| `show_icons`          | Shows icons near all stats.                                                                                                                                                            | boolean                         | `false`                   |
-| `include_all_commits` | Count total commits instead of just the current year commits.                                                                                                                          | boolean                         | `false`                   |
-| `line_height`         | Sets the line height between text.                                                                                                                                                     | integer                         | `25`                      |
-| `exclude_repo`        | Excludes specified repositories.                                                                                                                                                       | string (comma-separated values) | `null`                    |
-| `custom_title`        | Sets a custom title for the card.                                                                                                                                                      | string                          | `<username> GitHub Stats` |
-| `text_bold`           | Uses bold text.                                                                                                                                                                        | boolean                         | `true`                    |
-| `disable_animations`  | Disables all animations in the card.                                                                                                                                                   | boolean                         | `false`                   |
-| `ring_color`          | Color of the rank circle.                                                                                                                                                              | string (hex color)              | `2f80ed`                  |
-| `number_format`       | Switches between two available formats for displaying the card values `short` (i.e. `6.6k`) and `long` (i.e. `6626`).                                                                  | enum                            | `short`                   |
-| `show`                | Shows [additional items](#showing-additional-individual-stats) on stats card (i.e. `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` or `prs_merged_percentage`). | string (comma-separated values) | `null`                    |
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `hide` | Hides the [specified items](#hiding-individual-stats) from stats. | string (comma-separated values) | `null` |
+| `hide_title` | Hides the title of your stats card. | boolean | `false` |
+| `card_width` | Sets the card's width manually. | number | `500px  (approx.)` |
+| `hide_rank` | Hides the rank and automatically resizes the card width. | boolean | `false` |
+| `rank_icon` | Shows alternative rank icon (i.e. `github`, `percentile` or `default`). | enum | `default` |
+| `show_icons` | Shows icons near all stats. | boolean | `false` |
+| `include_all_commits` | Count total commits instead of just the current year commits. | boolean | `false` |
+| `line_height` | Sets the line height between text. | integer | `25` |
+| `exclude_repo` | Excludes specified repositories. | string (comma-separated values) | `null` |
+| `custom_title` | Sets a custom title for the card. | string | `<username> GitHub Stats` |
+| `text_bold` | Uses bold text. | boolean | `true` |
+| `disable_animations` | Disables all animations in the card. | boolean | `false` |
+| `ring_color` | Color of the rank circle. | string (hex color) | `2f80ed` |
+| `number_format` | Switches between two available formats for displaying the card values `short` (i.e. `6.6k`) and `long` (i.e. `6626`). | enum | `short` |
+| `show` | Shows [additional items](#showing-additional-individual-stats) on stats card (i.e. `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` or `prs_merged_percentage`). | string (comma-separated values) | `null` |
 
 > [!NOTE]\
-> When hide_rank=`true`, the minimum card width is 270 px + the title length and padding.
+> When hide\_rank=`true`, the minimum card width is 270 px + the title length and padding.
 
----
-
+***
 # GitHub Streak Card
 
 The GitHub Streak Card displays your current and longest contribution streaks on GitHub.
@@ -374,14 +367,15 @@ Change the `?username=` value to your GitHub username.
 
 You can customize the appearance of the streak card using the `theme` parameter.
 
-| Option       | Description                                                      | Type               | Default                                                    |
-| ------------ | ---------------------------------------------------------------- | ------------------ | ---------------------------------------------------------- |
-| `ring_color` | Color of the ring, the fire icon and the "Current Streak" label. | string (hex color) | the theme's `icon_color`, or `orange` on the default theme |
-| `icon_color` | Accent color used when `ring_color` is not set.                  | string (hex color) | the theme's `icon_color`                                   |
+| Name   | Description                | Type   | Default value |
+|--------|----------------------------|--------|--------------|
+| theme  | Name of the card theme. Choose from [all available themes](#themes). | enum   | default      |
+| ring_color | Color of the ring, the fire icon and the "Current Streak" label. | string (hex color) | the theme's `icon_color`, or `orange` on the default theme |
+| icon_color | Accent color used when `ring_color` is not set. | string (hex color) | the theme's `icon_color` |
 
-| Name  | Description                                                          | Type | Default value |
-| ----- | -------------------------------------------------------------------- | ---- | ------------- |
-| theme | Name of the card theme. Choose from [all available themes](#themes). | enum | default       |
+A named theme now uses its own `icon_color` for the ring, the fire icon and the
+"Current Streak" label, so an existing themed card changes color once. The
+`default` theme keeps `orange`.
 
 **Example with theme:**
 
@@ -402,7 +396,7 @@ You can customize the appearance of the streak card using the `theme` parameter.
 - **Days are in UTC:** "today" and "yesterday" are UTC calendar days, and each year's calendar is fetched from 1 January 00:00 UTC to 31 December 23:59 UTC. If you are far from UTC, a commit made late in your evening (or early in your morning) may land on a different day than you expect. There is no timezone option yet.
 - **Updates are not instant:** the streak card is cached for 1 hour (`cache_seconds` is not supported for this card), and after that a stale copy can still be served while a fresh one is fetched in the background (see the [cache durations](#github-stats-card) table above). A new contribution usually shows up within an hour, but can take up to about two hours.
 
----
+***
 
 # GitHub Extra Pins
 
@@ -424,18 +418,18 @@ Endpoint: `api/pin?username=Pranesh-2005&repo=github-readme-stats`
 
 You can customize the appearance and behavior of the pinned repository card using the [common options](#common-options) and exclusive options listed in the table below.
 
-| Name                      | Description                                                                                                                                                                                                                                      | Type    | Default value |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ------------- |
-| `show_owner`              | Shows the repo's owner name.                                                                                                                                                                                                                     | boolean | `false`       |
-| `description_lines_count` | Manually set the number of lines for the description. Specified value will be clamped between 1 and 3. If this parameter is not specified, the number of lines will be automatically adjusted according to the actual length of the description. | number  | `null`        |
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `show_owner` | Shows the repo's owner name. | boolean | `false` |
+| `description_lines_count` | Manually set the number of lines for the description. Specified value will be clamped between 1 and 3. If this parameter is not specified, the number of lines will be automatically adjusted according to the actual length of the description. | number | `null` |
 
 ### Demo
 
-![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats)
+![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005\&repo=github-readme-stats)
 
 Use `show_owner` query option to include the repo's owner username
 
-![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats&show_owner=true)
+![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005\&repo=github-readme-stats\&show_owner=true)
 
 # GitHub Gist Pins
 
@@ -455,9 +449,9 @@ Endpoint: `api/gist?id=bbfce31e0217a3689c8d961a356cb10d`
 
 You can customize the appearance and behavior of the gist card using the [common options](#common-options) and exclusive options listed in the table below.
 
-| Name         | Description                  | Type    | Default value |
-| ------------ | ---------------------------- | ------- | ------------- |
-| `show_owner` | Shows the gist's owner name. | boolean | `false`       |
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `show_owner` | Shows the gist's owner name. | boolean | `false` |
 
 ### Demo
 
@@ -465,7 +459,7 @@ You can customize the appearance and behavior of the gist card using the [common
 
 Use `show_owner` query option to include the gist's owner username
 
-![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875&show_owner=true)
+![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875\&show_owner=true)
 
 # Top Languages Card
 
@@ -497,19 +491,19 @@ Endpoint: `api/top-langs?username=Pranesh-2005`
 
 You can customize the appearance and behavior of the top languages card using the [common options](#common-options) and exclusive options listed in the table below.
 
-| Name                 | Description                                                                                        | Type                            | Default value                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------- | --------------------------------------------------- |
-| `hide`               | Hides the [specified languages](#hide-individual-languages) from card.                             | string (comma-separated values) | `null`                                              |
-| `hide_title`         | Hides the title of your card.                                                                      | boolean                         | `false`                                             |
-| `layout`             | Switches between five available layouts `normal` & `compact` & `donut` & `donut-vertical` & `pie`. | enum                            | `normal`                                            |
-| `card_width`         | Sets the card's width manually.                                                                    | number                          | `300`                                               |
-| `langs_count`        | Shows more languages on the card, between 1-20.                                                    | integer                         | `5` for `normal` and `donut`, `6` for other layouts |
-| `exclude_repo`       | Excludes specified repositories.                                                                   | string (comma-separated values) | `null`                                              |
-| `custom_title`       | Sets a custom title for the card.                                                                  | string                          | `Most Used Languages`                               |
-| `disable_animations` | Disables all animations in the card.                                                               | boolean                         | `false`                                             |
-| `hide_progress`      | Uses the compact layout option, hides percentages, and removes the bars.                           | boolean                         | `false`                                             |
-| `size_weight`        | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)).   | integer                         | `1`                                                 |
-| `count_weight`       | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)).   | integer                         | `0`                                                 |
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `hide` | Hides the [specified languages](#hide-individual-languages) from card. | string (comma-separated values) | `null` |
+| `hide_title` | Hides the title of your card. | boolean | `false` |
+| `layout` | Switches between five available layouts `normal` & `compact` & `donut` & `donut-vertical` & `pie`. | enum | `normal` |
+| `card_width` | Sets the card's width manually. | number | `300` |
+| `langs_count` | Shows more languages on the card, between 1-20. | integer | `5` for `normal` and `donut`, `6` for other layouts |
+| `exclude_repo` | Excludes specified repositories. | string (comma-separated values) | `null` |
+| `custom_title` | Sets a custom title for the card. | string | `Most Used Languages` |
+| `disable_animations` | Disables all animations in the card. | boolean | `false` |
+| `hide_progress` | Uses the compact layout option, hides percentages, and removes the bars. | boolean | `false` |
+| `size_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | integer | `1` |
+| `count_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | integer | `0` |
 
 > [!WARNING]\
 > Language names should be URI-escaped, as specified in [Percent Encoding](https://en.wikipedia.org/wiki/Percent-encoding)
@@ -521,14 +515,14 @@ You can customize the appearance and behavior of the top languages card using th
 We use the following algorithm to calculate the languages percentages on the language card:
 
 ```js
-ranking_index = (byte_count ^ size_weight) * (repo_count ^ count_weight);
+ranking_index = (byte_count ^ size_weight) * (repo_count ^ count_weight)
 ```
 
 By default, only the byte count is used for determining the languages percentages shown on the language card (i.e. `size_weight=1` and `count_weight=0`). You can, however, use the `&size_weight=` and `&count_weight=` options to weight the language usage calculation. The values must be positive real numbers. [More details about the algorithm can be found here](https://github.com/Pranesh-2005/github-readme-stats/issues/1600#issuecomment-1046056305).
 
-- `&size_weight=1&count_weight=0` - _(default)_ Orders by byte count.
-- `&size_weight=0.5&count_weight=0.5` - _(recommended)_ Uses both byte and repo count for ranking
-- `&size_weight=0&count_weight=1` - Orders by repo count
+*   `&size_weight=1&count_weight=0` - *(default)* Orders by byte count.
+*   `&size_weight=0.5&count_weight=0.5` - *(recommended)* Uses both byte and repo count for ranking
+*   `&size_weight=0&count_weight=1` - Orders by repo count
 
 ```md
 ![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&size_weight=0.5&count_weight=0.5)
@@ -602,25 +596,25 @@ You can use the `&hide_progress=true` option to hide the percentages and the pro
 
 ![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005)
 
-- Compact layout
+*   Compact layout
 
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact)
+![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005\&layout=compact)
 
-- Donut Chart layout
+*   Donut Chart layout
 
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005\&layout=donut)](https://github.com/Pranesh-2005/github-readme-stats)
 
-- Donut Vertical Chart layout
+*   Donut Vertical Chart layout
 
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut-vertical)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005\&layout=donut-vertical)](https://github.com/Pranesh-2005/github-readme-stats)
 
-- Pie Chart layout
+*   Pie Chart layout
 
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=pie)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005\&layout=pie)](https://github.com/Pranesh-2005/github-readme-stats)
 
-- Hidden progress bars
+*   Hidden progress bars
 
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&hide_progress=true)
+![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005\&hide_progress=true)
 
 # WakaTime Stats Card
 
@@ -637,104 +631,104 @@ Change the `?username=` value to your [WakaTime](https://wakatime.com) username.
 
 You can customize the appearance and behavior of the WakaTime stats card using the [common options](#common-options) and exclusive options listed in the table below.
 
-| Name                 | Description                                                                                                                                                | Type                            | Default value    |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ---------------- |
-| `hide`               | Hides the languages specified from the card.                                                                                                               | string (comma-separated values) | `null`           |
-| `hide_title`         | Hides the title of your card.                                                                                                                              | boolean                         | `false`          |
-| `line_height`        | Sets the line height between text.                                                                                                                         | integer                         | `25`             |
-| `hide_progress`      | Hides the progress bar and percentage.                                                                                                                     | boolean                         | `false`          |
-| `custom_title`       | Sets a custom title for the card.                                                                                                                          | string                          | `WakaTime Stats` |
-| `layout`             | Switches between two available layouts `default` & `compact`.                                                                                              | enum                            | `default`        |
-| `langs_count`        | Limits the number of languages on the card, defaults to all reported languages.                                                                            | integer                         | `null`           |
-| `api_domain`         | Sets a custom API domain for the card, e.g. to use services like [Hakatime](https://github.com/mujx/hakatime) or [Wakapi](https://github.com/muety/wakapi) | string                          | `wakatime.com`   |
-| `display_format`     | Sets the WakaTime stats display format. Choose `time` to display time-based stats or `percent` to show percentages.                                        | enum                            | `time`           |
-| `disable_animations` | Disables all animations in the card.                                                                                                                       | boolean                         | `false`          |
+| Name | Description | Type | Default value |
+| --- | --- | --- | --- |
+| `hide` | Hides the languages specified from the card. | string (comma-separated values) | `null` |
+| `hide_title` | Hides the title of your card. | boolean | `false` |
+| `line_height` | Sets the line height between text. | integer | `25` |
+| `hide_progress` | Hides the progress bar and percentage. | boolean | `false` |
+| `custom_title` | Sets a custom title for the card. | string | `WakaTime Stats` |
+| `layout` | Switches between two available layouts `default` & `compact`. | enum | `default` |
+| `langs_count` | Limits the number of languages on the card, defaults to all reported languages. | integer | `null` |
+| `api_domain` | Sets a custom API domain for the card, e.g. to use services like [Hakatime](https://github.com/mujx/hakatime) or [Wakapi](https://github.com/muety/wakapi) | string | `wakatime.com` |
+| `display_format` | Sets the WakaTime stats display format. Choose `time` to display time-based stats or `percent` to show percentages. | enum | `time` |
+| `disable_animations` | Disables all animations in the card. | boolean | `false` |
 
 ### Demo
 
 ![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs)
 
-![Harlok's WakaTime stats](https://github-readme-stats.vercel.app/api/wakatime?username=PraneshJs&hide_progress=true)
+![Harlok's WakaTime stats](https://github-readme-stats.vercel.app/api/wakatime?username=PraneshJs\&hide_progress=true)
 
-- Compact layout
+*   Compact layout
 
-![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs&layout=compact)
+![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs\&layout=compact)
 
----
+***
 
 # All Demos
 
-- Default
+*   Default
 
 ![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005)
 
-- Hiding specific stats
+*   Hiding specific stats
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&hide=contribs,issues)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&hide=contribs,issues)
 
-- Showing additional stats
+*   Showing additional stats
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage)
 
-- Showing icons
+*   Showing icons
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&hide=issues&show_icons=true)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&hide=issues\&show_icons=true)
 
-- Shows GitHub logo instead rank level
+*   Shows GitHub logo instead rank level
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&rank_icon=github)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&rank_icon=github)
 
-- Shows user rank percentile instead of rank level
+*   Shows user rank percentile instead of rank level
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&rank_icon=percentile)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&rank_icon=percentile)
 
-- Customize Border Color
+*   Customize Border Color
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&border_color=2e4058)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&border_color=2e4058)
 
-- Include All Commits
+*   Include All Commits
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&include_all_commits=true)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&include_all_commits=true)
 
-- Themes
+*   Themes
 
 Choose from any of the [default themes](#themes)
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=radical)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&theme=radical)
 
-- Gradient
+*   Gradient
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&bg_color=30,e96443,904e95&title_color=fff&text_color=fff)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&bg_color=30,e96443,904e95\&title_color=fff\&text_color=fff)
 
-- Customizing stats card
+*   Customizing stats card
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&title_color=fff&icon_color=79ff97&text_color=9f9f9f&bg_color=151515)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&show_icons=true\&title_color=fff\&icon_color=79ff97\&text_color=9f9f9f\&bg_color=151515)
 
-- Setting card locale
+*   Setting card locale
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&locale=es)
+![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005\&locale=es)
 
-- Customizing repo card
+*   Customizing repo card
 
-![Customized Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats&title_color=fff&icon_color=f9f9f9&text_color=9f9f9f&bg_color=151515)
+![Customized Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005\&repo=github-readme-stats\&title_color=fff\&icon_color=f9f9f9\&text_color=9f9f9f\&bg_color=151515)
 
-- Gist card
+*   Gist card
 
 ![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875)
 
-- Customizing gist card
+*   Customizing gist card
 
 ![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875&theme=calm)
 
-- Top languages
+*   Top languages
 
 ![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=pranesh-2005)
 
-- WakaTime card
+*   WakaTime card
 
 ![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs)
 
----
+***
 
 ## Quick Tip (Align The Cards)
 
@@ -744,18 +738,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 
 ```html
 <a href="https://github.com/Pranesh-2005/github-readme-stats">
-  <img
-    height="200"
-    align="center"
-    src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005"
-  />
+  <img height=200 align="center" src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005" />
 </a>
 <a href="https://github.com/Pranesh-2005/convoychat">
-  <img
-    height="200"
-    align="center"
-    src="https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact&langs_count=8&card_width=320"
-  />
+  <img height=200 align="center" src="https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact&langs_count=8&card_width=320" />
 </a>
 ```
 
@@ -775,16 +761,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 
 ```html
 <a href="https://github.com/Pranesh-2005/github-readme-stats">
-  <img
-    align="center"
-    src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats-fast"
-  />
+  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats-fast" />
 </a>
 <a href="https://github.com/Pranesh-2005/convoychat">
-  <img
-    align="center"
-    src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=AI-Generated-Video-Detector"
-  />
+  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=AI-Generated-Video-Detector" />
 </a>
 ```
 
@@ -804,7 +784,8 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 
 ## On Vercel
 
-### :film_projector: [Check Out Step By Step Video Tutorial By @codeSTACKr](https://youtu.be/n6d4KHSKqGk?t=107)
+### :film\_projector: [Check Out Step By Step Video Tutorial By @codeSTACKr](https://youtu.be/n6d4KHSKqGk?t=107)
+
 
 [![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/Pranesh-2005/github-readme-stats-fast)
 
@@ -851,7 +832,7 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 
 You can keep your fork, and thus your private Vercel instance up to date with the upstream using GitHub's [Sync Fork button](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork). You can also use the [pull](https://github.com/wei/pull) package created by [@wei](https://github.com/wei) to automate this process.
 
-# :sparkling_heart: Support the project
+# :sparkling\_heart: Support the project
 
 I open-source almost everything I can and try to reply to everyone needing help using these projects. Obviously,
 this takes time. You can use this service for free.
@@ -866,7 +847,8 @@ If this project helped you, you can support its development here:
 
 Thanks! :heart:
 
----
+***
+
 
 Contributions are welcome! <3 See [CONTRIBUTING.md](CONTRIBUTING.md) and pick a [good first issue](https://github.com/Pranesh-2005/github-readme-stats-fast/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
