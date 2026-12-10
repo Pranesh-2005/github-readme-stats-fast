@@ -1,4 +1,5 @@
-import { getCardColors } from "../common/utils.js";
+import { getCardColors, isValidHexColor } from "../common/utils.js";
+import themes from "../../themes/index.js";
 
 /**
  * Render the streak card SVG.
@@ -19,18 +20,36 @@ import { getCardColors } from "../common/utils.js";
  *   title_color?: string,
  *   text_color?: string,
  *   bg_color?: string,
- *   border_color?: string
+ *   border_color?: string,
+ *   ring_color?: string,
+ *   icon_color?: string
  * }} options - Card customization options
  * @returns {string} SVG card markup
  */
 export function renderStreakCard(username, streak, options) {
-  const { textColor, bgColor, borderColor } = getCardColors({
+  const { textColor, bgColor, borderColor, iconColor, ringColor } = getCardColors({
     title_color: options.title_color,
     text_color: options.text_color,
     bg_color: options.bg_color,
     border_color: options.border_color,
+    ring_color: typeof options.ring_color === "string" ? options.ring_color : undefined,
+    icon_color: typeof options.icon_color === "string" ? options.icon_color : undefined,
     theme: options.theme || "default",
   });
+
+  // Default theme keeps the orange accent so existing cards do not change;
+  // every other theme uses its icon color. `ring_color` wins when it is valid.
+  // An unknown theme falls back to the default theme, so it keeps orange too.
+  const usesDefaultTheme =
+    !options.theme || options.theme === "default" || !themes[options.theme];
+  const accentColor =
+    typeof options.ring_color === "string" && isValidHexColor(options.ring_color)
+      ? ringColor
+      : typeof options.icon_color === "string" && isValidHexColor(options.icon_color)
+        ? iconColor
+        : usesDefaultTheme
+          ? "orange"
+          : iconColor;
 
   const formatRange = (start, end) => {
     if (!start || !end) { return ""; }
@@ -86,13 +105,13 @@ export function renderStreakCard(username, streak, options) {
           80% { font-size: 34px; opacity: 1; }
           100% { font-size: 28px; opacity: 1; }
         }
-        .header-fire { font: 600 20px 'Segoe UI', Ubuntu, Sans-Serif; fill: orange; filter: url(#glow); animation: glowPulse 2s infinite; }
+        .header-fire { font: 600 20px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${accentColor}; filter: url(#glow); animation: glowPulse 2s infinite; }
         .header-text { font: 600 20px 'Segoe UI', Ubuntu, Sans-Serif; fill: black; }
         .stat { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; animation: fadein 0.6s forwards; }
         .label { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0; animation: fadein 0.8s forwards; }
         .range { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0; animation: fadein 1s forwards; }
-        .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: orange; text-anchor: middle; dominant-baseline: middle; filter: url(#glow); animation: currstreak 0.6s forwards; }
-        .ring { stroke: orange; filter: url(#glow); animation: glowPulse 2s infinite; }
+        .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${accentColor}; text-anchor: middle; dominant-baseline: middle; filter: url(#glow); animation: currstreak 0.6s forwards; }
+        .ring { stroke: ${accentColor}; filter: url(#glow); animation: glowPulse 2s infinite; }
         .divider { stroke: ${textColor}; stroke-opacity: 0.4; stroke-width: 1; }
       </style>
       
@@ -120,12 +139,12 @@ export function renderStreakCard(username, streak, options) {
       <g transform="translate(247.5, ${fireIconY})" style="opacity: 0; animation: fadein 0.5s linear forwards 0.6s">
         <path d="M -12 -0.5 L 15 -0.5 L 15 23.5 L -12 23.5 Z" fill="none"/>
         <path d="M 1.5 0.67 C 1.5 0.67 2.24 3.32 2.24 5.47 C 2.24 7.53 0.89 9.2 -1.17 9.2 C -3.23 9.2 -4.79 7.53 -4.79 5.47 L -4.76 5.11 C -6.78 7.51 -8 10.62 -8 13.99 C -8 18.41 -4.42 22 0 22 C 4.42 22 8 18.41 8 13.99 C 8 8.6 5.41 3.79 1.5 0.67 Z M -0.29 19 C -2.07 19 -3.51 17.6 -3.51 15.86 C -3.51 14.24 -2.46 13.1 -0.7 12.74 C 1.07 12.38 2.9 11.53 3.92 10.16 C 4.31 11.45 4.51 12.81 4.51 14.2 C 4.51 16.85 2.36 19 -0.29 19 Z" 
-          fill="orange" filter="url(#glow)"/>
+          fill="${accentColor}" filter="url(#glow)"/>
       </g>
 
       <!-- Current Streak number -->
       <text x="247.5" y="${circleNumberY}" class="circle-label">${streak.currentStreak}</text>
-      <text x="247.5" y="${circleLabelY}" class="label"  style="fill: orange">Current Streak</text>
+      <text x="247.5" y="${circleLabelY}" class="label"  style="fill: ${accentColor}">Current Streak</text>
       <text x="247.5" y="${circleRangeY}" class="range">${
         streak.currentStreakStart && streak.currentStreakEnd
           ? formatRange(streak.currentStreakStart, streak.currentStreakEnd)

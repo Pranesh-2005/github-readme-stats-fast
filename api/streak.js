@@ -34,6 +34,8 @@ export default track("streak", async (req, res) => {
     text_color,
     bg_color,
     border_color,
+    ring_color,
+    icon_color,
   } = req.query;
 
   res.setHeader("Content-Type", "image/svg+xml");
@@ -90,6 +92,8 @@ export default track("streak", async (req, res) => {
       text_color,
       bg_color,
       border_color,
+      ring_color,
+      icon_color,
     });
     const svgKey = `streak-svg:${dataKey}:${JSON.stringify(normalizedParams)}`;
     const svg = await svgCacheGetOrSet(svgKey, () =>
@@ -100,6 +104,8 @@ export default track("streak", async (req, res) => {
         text_color,
         bg_color,
         border_color,
+        ring_color,
+        icon_color,
       })
     );
     return res.send(svg);

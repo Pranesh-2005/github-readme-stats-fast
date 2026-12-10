@@ -346,6 +346,20 @@ describe("Safety", () => {
     expect(netCalls()).toBe(0);
   });
 
+  it("passes icon_color through the streak endpoint", async () => {
+    const out = await faker(streakApi, { username: uniq("ic"), icon_color: "00ff00" });
+    expect(out).toContain("stroke: #00ff00");
+  });
+
+  it("survives a repeated icon_color on the streak card", async () => {
+    const out = await faker(streakApi, {
+      username: uniq("ir"),
+      icon_color: ["00ff00", "ff0000"],
+    });
+    expect(isSvg(out)).toBe(true);
+    expect(isErrorCard(out)).toBe(false);
+  });
+
   it("short-circuits blacklisted usernames on the wakatime card", async () => {
     const out = await faker(wakatimeApi, { username: "renovate-bot" });
     expect(out).toContain("This username is blacklisted");
