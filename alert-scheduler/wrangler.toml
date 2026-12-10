@@ -1,0 +1,14 @@
+name = "readme-stats-traffic-alert"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false   # cron only, no public URL
+
+[triggers]
+crons = ["17 * * * *"]   # hourly at :17 UTC, after Vercel's hourly usage has settled
+
+[vars]
+REPO = "Pranesh-2005/github-readme-stats-fast"
+BRANCH = "main"
+
+# Secret (not in this file): npx wrangler secret put GH_TOKEN
+# Fine-grained PAT, this repo only, permission "Actions: Read and write".
