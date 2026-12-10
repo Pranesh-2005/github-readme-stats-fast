@@ -346,6 +346,15 @@ describe("Safety", () => {
     expect(netCalls()).toBe(0);
   });
 
+  it("returns an error card for invalid exclude_days on the streak card", async () => {
+    const out = await faker(streakApi, {
+      username: uniq("excl"),
+      exclude_days: "Saturday",
+    });
+    expect(out).toContain("Invalid `exclude_days` parameter");
+    expect(netCalls()).toBe(0);
+  });
+
   it("short-circuits blacklisted usernames on the wakatime card", async () => {
     const out = await faker(wakatimeApi, { username: "renovate-bot" });
     expect(out).toContain("This username is blacklisted");

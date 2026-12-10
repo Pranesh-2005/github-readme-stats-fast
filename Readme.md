@@ -370,6 +370,7 @@ You can customize the appearance of the streak card using the `theme` parameter.
 | Name   | Description                | Type   | Default value |
 |--------|----------------------------|--------|--------------|
 | theme  | Name of the card theme. Choose from [all available themes](#themes). | enum   | default      |
+| exclude_days | Comma-separated three-letter English weekday names to exclude from streak calculations (e.g. `Sat,Sun`). | string (comma-separated values) | `null` |
 
 **Example with theme:**
 
@@ -388,6 +389,7 @@ You can customize the appearance of the streak card using the `theme` parameter.
 - **Current streak:** counted backwards from today. If you have not contributed yet today, the streak still counts as long as you contributed yesterday; it only resets to 0 once a full day has passed with no contributions.
 - **Longest streak:** the longest run of consecutive contribution days in your whole history.
 - **Days are in UTC by default:** "today" and "yesterday" are UTC calendar days unless you add `&timezone=` with an IANA time zone name, such as `&timezone=Asia/Kolkata` or `&timezone=America/Los_Angeles`. With it, the current streak follows your own day, so it no longer drops to 0 in your evening before your day is over. An unknown name shows an error card. Each year's calendar is still fetched from 1 January 00:00 UTC to 31 December 23:59 UTC, so a commit made close to midnight may still land on a different day than you expect.
+- **Excluding days of the week:** add `&exclude_days=Sat,Sun` (comma-separated three-letter English weekday names: `Sun`, `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`) to skip specific weekdays. Excluded days neither extend nor break a streak, while contributions made on excluded days still count toward your total contributions. An unknown day name shows an error card.
 - **Updates are not instant:** the streak card is cached for 1 hour (`cache_seconds` is not supported for this card), and after that a stale copy can still be served while a fresh one is fetched in the background (see the [cache durations](#github-stats-card) table above). A new contribution usually shows up within an hour, but can take up to about two hours.
 
 ***
