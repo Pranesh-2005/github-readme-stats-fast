@@ -27,17 +27,15 @@ import themes from "../../themes/index.js";
  * @returns {string} SVG card markup
  */
 export function renderStreakCard(username, streak, options) {
-  const { textColor, bgColor, borderColor, iconColor, ringColor } =
-    getCardColors({
-      title_color: options.title_color,
-      text_color: options.text_color,
-      bg_color: options.bg_color,
-      border_color: options.border_color,
-      ring_color:
-        typeof options.ring_color === "string" ? options.ring_color : undefined,
-      icon_color: options.icon_color,
-      theme: options.theme || "default",
-    });
+  const { textColor, bgColor, borderColor, iconColor, ringColor } = getCardColors({
+    title_color: options.title_color,
+    text_color: options.text_color,
+    bg_color: options.bg_color,
+    border_color: options.border_color,
+    ring_color: typeof options.ring_color === "string" ? options.ring_color : undefined,
+    icon_color: typeof options.icon_color === "string" ? options.icon_color : undefined,
+    theme: options.theme || "default",
+  });
 
   // Default theme keeps the orange accent so existing cards do not change;
   // every other theme uses its icon color. `ring_color` wins when it is valid.
@@ -45,42 +43,36 @@ export function renderStreakCard(username, streak, options) {
   const usesDefaultTheme =
     !options.theme || options.theme === "default" || !themes[options.theme];
   const accentColor =
-    typeof options.ring_color === "string" &&
-    isValidHexColor(options.ring_color)
+    typeof options.ring_color === "string" && isValidHexColor(options.ring_color)
       ? ringColor
-      : typeof options.icon_color === "string" &&
-          isValidHexColor(options.icon_color)
+      : typeof options.icon_color === "string" && isValidHexColor(options.icon_color)
         ? iconColor
         : usesDefaultTheme
           ? "orange"
           : iconColor;
 
   const formatRange = (start, end) => {
-    if (!start || !end) {
-      return "";
-    }
-    if (start === end) {
-      return start;
-    }
+    if (!start || !end) { return ""; }
+    if (start === end) { return start; }
     return `${start} - ${end}`;
   };
 
   // Move everything up since title is removed
-  const statsY = 85; // Was 100
-  const labelsY = 115; // Was 130
-  const rangeY = 145; // Was 150
-  const circleY = 79; // Was 110
+  const statsY = 85;        // Was 100
+  const labelsY = 115;      // Was 130
+  const rangeY = 145;       // Was 150
+  const circleY = 79;       // Was 110
   const circleNumberY = 84; // Was 115
-  const circleLabelY = 144; // Was 170
-  const circleRangeY = 168; // Was 189
-  const fireIconY = 23.5; // Was 49.5
-
+  const circleLabelY = 144;  // Was 170
+  const circleRangeY = 168;  // Was 189
+  const fireIconY = 23.5;    // Was 49.5
+  
   // Divider line coordinates - also moved up
-  const lineTop = 30; // Was 45
-  const lineBottom = 165; // Was 180
-  const line1X = 171; // Position of first vertical line (between Total and Current)
-  const line2X = 324; // Position of second vertical line (between Current and Longest)
-
+  const lineTop = 30;       // Was 45
+  const lineBottom = 165;   // Was 180
+  const line1X = 171;       // Position of first vertical line (between Total and Current)
+  const line2X = 324;       // Position of second vertical line (between Current and Longest)
+  
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
       <defs>
