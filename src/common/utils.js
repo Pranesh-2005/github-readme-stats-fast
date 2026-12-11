@@ -591,6 +591,62 @@ const dateDiff = (d1, d2) => {
   return Math.round(diff / (1000 * 60));
 };
 
+const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAY_MAP = new Map(
+  WEEKDAY_NAMES.map((name, idx) => [name.toLowerCase(), idx]),
+);
+
+/**
+ * Parse comma-separated or array of three-letter English weekday names.
+ *
+ * @param {string | string[] | undefined} excludeDays Weekday names to exclude.
+ * @returns {{ excludedIndices: Set<number>, excludedLabels: string[], invalidTokens: string[] }} Parsed weekdays.
+ */
+const parseExcludeDays = (excludeDays) => {
+  const excludedIndices = new Set();
+  const excludedLabels = [];
+  const invalidTokens = [];
+
+  if (!excludeDays) {
+    return { excludedIndices, excludedLabels, invalidTokens };
+  }
+
+  const tokens = Array.isArray(excludeDays)
+    ? excludeDays.flatMap((item) => String(item).split(","))
+    : String(excludeDays).split(",");
+
+  for (const raw of tokens) {
+    const trimmed = String(raw).trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (!WEEKDAY_MAP.has(key)) {
+      invalidTokens.push(trimmed);
+      continue;
+    }
+    const idx = WEEKDAY_MAP.get(key);
+    if (!excludedIndices.has(idx)) {
+      excludedIndices.add(idx);
+      excludedLabels.push(WEEKDAY_NAMES[idx]);
+    }
+  }
+
+  return { excludedIndices, excludedLabels, invalidTokens };
+};
+
+/**
+ * Whether `excludeDays` contains only valid three-letter English weekday names
+ * (Sun, Mon, Tue, Wed, Thu, Fri, Sat).
+ *
+ * @param {string | string[] | undefined} excludeDays Weekday names to validate.
+ * @returns {boolean} True if all specified weekday names are valid.
+ */
+const isValidExcludeDays = (excludeDays) => {
+  if (excludeDays === undefined || excludeDays === null || excludeDays === "") {
+    return true;
+  }
+  return parseExcludeDays(excludeDays).invalidTokens.length === 0;
+};
+
 function getGithubToken() {
   return process.env.PAT_1 || process.env.GITHUB_TOKEN;
 }
@@ -622,4 +678,6 @@ export {
   parseEmojis,
   dateDiff,
   getGithubToken,
+  parseExcludeDays,
+  isValidExcludeDays,
 };

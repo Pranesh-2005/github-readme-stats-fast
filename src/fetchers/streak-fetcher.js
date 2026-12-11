@@ -1,4 +1,4 @@
-import { request, CustomError, logger } from "../common/utils.js";
+import { request, CustomError, logger, parseExcludeDays } from "../common/utils.js";
 
 /**
  * Fetch all years the user has contributed.
@@ -129,13 +129,63 @@ function dateInTimeZone(date, timeZone) {
 }
 
 /**
+ * Check if a YYYY-MM-DD date string falls on an excluded weekday.
+ *
+ * @param {string} dateStr Date string in YYYY-MM-DD format.
+ * @param {Set<number>} excludedIndices Set of excluded UTC weekday indices (0-6).
+ * @returns {boolean} True if the date falls on an excluded weekday.
+ */
+function isExcludedDate(dateStr, excludedIndices) {
+  if (excludedIndices.size === 0) return false;
+  return excludedIndices.has(new Date(dateStr + "T00:00:00Z").getUTCDay());
+}
+
+/**
+ * Check if two dates are consecutive when skipping excluded weekdays.
+ *
+ * @param {string} prevDate Earlier date string in YYYY-MM-DD format.
+ * @param {string} currDate Later date string in YYYY-MM-DD format.
+ * @param {Set<number>} excludedIndices Set of excluded UTC weekday indices (0-6).
+ * @returns {boolean} True if only excluded weekdays lie between the two dates.
+ */
+function isConsecutiveWithExclusions(prevDate, currDate, excludedIndices) {
+  const d = new Date(prevDate + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + 1);
+  while (true) {
+    const nextStr = d.toISOString().split("T")[0];
+    if (nextStr === currDate) return true;
+    if (nextStr > currDate) return false;
+    if (!isExcludedDate(nextStr, excludedIndices)) return false;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+}
+
+/**
  * Calculate streaks and totals from all contribution days. "Today" and
  * "yesterday" are the calendar days in `timeZone` (UTC by default).
- * @param {Record<string, number>} contributions
- * @param {string} [timeZone]
- * @param {Date} [now]
+ *
+ * @param {Record<string, number>} contributions Map of YYYY-MM-DD dates to contribution counts.
+ * @param {string} [timeZone] IANA time zone name.
+ * @param {Date} [now] Reference timestamp for "today".
+ * @param {string | string[]} [excludeDays] Weekday names to exclude from streak calculations.
+ * @returns {{
+ *   currentStreak: number,
+ *   longestStreak: number,
+ *   totalContributions: number,
+ *   firstContribution: string,
+ *   currentStreakStart: string,
+ *   currentStreakEnd: string,
+ *   longestStreakStart: string,
+ *   longestStreakEnd: string,
+ * }} Calculated streak statistics.
  */
-export function calculateStreaks(contributions, timeZone = "UTC", now = new Date()) {
+export function calculateStreaks(
+  contributions,
+  timeZone = "UTC",
+  now = new Date(),
+  excludeDays = [],
+) {
+  const { excludedIndices } = parseExcludeDays(excludeDays);
   const dates = Object.keys(contributions).sort();
   if (dates.length === 0) {
     return {
@@ -164,31 +214,35 @@ export function calculateStreaks(contributions, timeZone = "UTC", now = new Date
   // find first contribution date
   const firstContribution = dates.find((d) => contributions[d] > 0);
 
-  // today and yesterday in the requested time zone
+  // today in the requested time zone
   const today = dateInTimeZone(now, timeZone);
-  const yesterdayDate = new Date(today + "T00:00:00Z");
-  yesterdayDate.setUTCDate(yesterdayDate.getUTCDate() - 1);
-  const yesterday = yesterdayDate.toISOString().split("T")[0];
 
   for (const date of dates) totalContributions += contributions[date];
 
-  // Determine current streak starting point
-  const todayCount = contributions[today] || 0;
-  const yesterdayCount = contributions[yesterday] || 0;
-  let startDate = todayCount > 0 ? today : yesterdayCount > 0 ? yesterday : null;
-
-  // Walk backward for current streak
-  if (startDate) {
-    let d = new Date(startDate + "T00:00:00Z");
+  // Walk backward for current streak from today
+  if (firstContribution && excludedIndices.size < 7) {
+    const d = new Date(today + "T00:00:00Z");
     while (true) {
       const dateStr = d.toISOString().split("T")[0];
-      const count = contributions[dateStr];
-      if (count && count > 0) {
+      if (dateStr < firstContribution) break;
+
+      const count = contributions[dateStr] || 0;
+      if (isExcludedDate(dateStr, excludedIndices)) {
+        d.setUTCDate(d.getUTCDate() - 1);
+        continue;
+      }
+
+      if (count > 0) {
         currentStreak++;
         currentStreakEnd ??= dateStr;
         currentStreakStart = dateStr;
         d.setUTCDate(d.getUTCDate() - 1);
-      } else break;
+      } else if (dateStr === today && currentStreak === 0) {
+        // Today hasn't ended yet; check if streak ended on the previous non-excluded day
+        d.setUTCDate(d.getUTCDate() - 1);
+      } else {
+        break;
+      }
     }
   }
 
@@ -199,12 +253,15 @@ export function calculateStreaks(contributions, timeZone = "UTC", now = new Date
 
   for (const date of dates) {
     const count = contributions[date];
+    if (isExcludedDate(date, excludedIndices)) {
+      continue;
+    }
     if (count > 0) {
-      const gap =
-        prevDate == null
-          ? 1
-          : (new Date(date) - new Date(prevDate)) / (1000 * 60 * 60 * 24);
-      if (tempStreak === 0 || gap !== 1) {
+      if (
+        prevDate == null ||
+        tempStreak === 0 ||
+        !isConsecutiveWithExclusions(prevDate, date, excludedIndices)
+      ) {
         tempStreak = 1;
         tempStreakStart = date;
       } else {
