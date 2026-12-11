@@ -7,6 +7,7 @@ import {
   parseArray,
   parseBoolean,
   renderError,
+  errorCacheControl,
 } from "../src/common/utils.js";
 import { fetchWakatimeStats } from "../src/fetchers/wakatime.js";
 import { isLocaleAvailable } from "../src/translations.js";
@@ -132,12 +133,7 @@ export default track("wakatime", async (req, res) => {
     );
     return res.send(svg);
   } catch (err) {
-    res.setHeader(
-      "Cache-Control",
-      `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${
-        CONSTANTS.ERROR_CACHE_SECONDS
-      }, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
-    ); // Use lower cache period for errors.
+    res.setHeader("Cache-Control", errorCacheControl(err));
     return res.send(
       renderError(err.message, err.secondaryMessage, {
         title_color,

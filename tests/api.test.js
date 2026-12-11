@@ -202,7 +202,7 @@ describe("Test /api/", () => {
     ]);
   });
 
-  it("should set shorter cache when error", async () => {
+  it("should cache a user-not-found error for a day", async () => {
     const { req, res } = faker({}, error);
     await api(req, res);
 
@@ -210,8 +210,8 @@ describe("Test /api/", () => {
       ["Content-Type", "image/svg+xml"],
       [
         "Cache-Control",
-        `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${
-          CONSTANTS.ERROR_CACHE_SECONDS
+        `max-age=${CONSTANTS.ONE_DAY / 2}, s-maxage=${
+          CONSTANTS.ONE_DAY
         }, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
       ],
     ]);

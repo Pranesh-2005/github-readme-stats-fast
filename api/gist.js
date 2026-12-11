@@ -4,6 +4,7 @@ import {
   CONSTANTS,
   renderError,
   parseBoolean,
+  errorCacheControl,
 } from "../src/common/utils.js";
 import { isLocaleAvailable } from "../src/translations.js";
 import { renderGistCard } from "../src/cards/gist.js";
@@ -89,12 +90,7 @@ export default track("gist", async (req, res) => {
     );
     return res.send(svg);
   } catch (err) {
-    res.setHeader(
-      "Cache-Control",
-      `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${
-        CONSTANTS.ERROR_CACHE_SECONDS
-      }, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
-    ); // Use lower cache period for errors.
+    res.setHeader("Cache-Control", errorCacheControl(err));
     return res.send(
       renderError(err.message, err.secondaryMessage, {
         title_color,

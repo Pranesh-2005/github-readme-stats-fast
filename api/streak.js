@@ -1,7 +1,7 @@
 import { track } from "../src/common/analytics.js";
 import { renderStreakCard } from "../src/cards/streak-card.js";
 import { blacklist } from "../src/common/blacklist.js";
-import { CONSTANTS, renderError, parseBoolean } from "../src/common/utils.js";
+import { renderError, parseBoolean, assertValidGithubParams, errorCacheControl } from "../src/common/utils.js";
 import { svgCacheGetOrSet } from "../src/common/svgCache.js";
 import { normalizeParams } from "../src/common/normalizeparam.js";
 import { fetchContributions, calculateStreaks, isValidTimeZone } from "../src/fetchers/streak-fetcher.js";
@@ -76,6 +76,7 @@ export default track("streak", async (req, res) => {
   }
 
   try {
+    assertValidGithubParams({ username });
     const token = getNextToken();
     if (!token) {
       return res.send(
@@ -120,10 +121,7 @@ export default track("streak", async (req, res) => {
     );
     return res.send(svg);
   } catch (err) {
-    res.setHeader(
-      "Cache-Control",
-      `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${CONSTANTS.ERROR_CACHE_SECONDS}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
-    );
+    res.setHeader("Cache-Control", errorCacheControl(err));
     return res.send(
       renderError(
         err.message || "Something went wrong",
