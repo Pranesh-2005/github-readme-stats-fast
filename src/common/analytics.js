@@ -15,7 +15,19 @@ export const note = (key, value) => {
   if (store) store[key] = value;
 };
 
+// Markdown written as "username=X\&theme=dark" reaches us as "X\" outside GitHub.
+// Drop that trailing backslash so the visitor gets the card, not an error.
+export const stripEscapes = (query) => {
+  for (const key in query) {
+    const value = query[key];
+    if (typeof value === "string" && value.endsWith("\\")) {
+      query[key] = value.replace(/\\+$/, "");
+    }
+  }
+};
+
 export const track = (card, handler) => async (req, res) => {
+  stripEscapes(req.query); // every card endpoint passes through here
   if (!process.env.ANALYTICS_URL) return handler(req, res); // disabled: no wrapper cost
   const t = Date.now();
   const store = {};

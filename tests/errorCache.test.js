@@ -73,7 +73,7 @@ describe("assertValidGithubParams", () => {
 describe("invalid name end to end", () => {
   it("answers with a day-cached error card and never calls GitHub", async () => {
     const mock = new MockAdapter(axios);
-    const req = { query: { username: "Pranesh-2005\\", repo: "x" } };
+    const req = { query: { username: "Pranesh 2005", repo: "x" } };
     const res = { setHeader: jest.fn(), send: jest.fn() };
 
     await pin(req, res);
@@ -81,6 +81,39 @@ describe("invalid name end to end", () => {
     expect(mock.history.post.length).toBe(0);
     expect(res.setHeader).toBeCalledWith("Cache-Control", DAY);
     expect(res.send.mock.calls[0][0]).toContain("Invalid username");
+    mock.restore();
+  });
+});
+
+describe("escaped markdown URLs", () => {
+  it("renders the real card when params end in a backslash", async () => {
+    const mock = new MockAdapter(axios);
+    mock.onPost("https://api.github.com/graphql").reply(200, {
+      data: {
+        user: {
+          repository: {
+            name: "x",
+            nameWithOwner: "Pranesh-2005/x",
+            isPrivate: false,
+            description: "d",
+            primaryLanguage: null,
+            stargazerCount: 1,
+            forkCount: 1,
+          },
+        },
+        organization: null,
+      },
+    });
+    const req = { query: { username: "Pranesh-2005\\", repo: "x\\" } };
+    const res = { setHeader: jest.fn(), send: jest.fn() };
+
+    await pin(req, res);
+
+    expect(JSON.parse(mock.history.post[0].data).variables).toMatchObject({
+      login: "Pranesh-2005",
+      repo: "x",
+    });
+    expect(res.send.mock.calls[0][0]).not.toContain("Something went wrong");
     mock.restore();
   });
 });
