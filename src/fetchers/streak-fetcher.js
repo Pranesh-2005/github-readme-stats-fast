@@ -256,7 +256,7 @@ const fetchContributions = async (username, token) => {
     // 2. single query for all years (alias-based)
     return await fetchAllYearsCalendar(username, years, token);
   } catch (err) {
-    logger.error(err);
+    logger.error(err?.message);
     throw new CustomError(
       err?.message || "Could not fetch streak data.",
       CustomError.GRAPHQL_ERROR,

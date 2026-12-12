@@ -1,4 +1,4 @@
-import axios from "axios";
+import { http } from "../common/http.js";
 import { CustomError, MissingParamError } from "../common/utils.js";
 
 /**
@@ -13,7 +13,7 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
   }
 
   try {
-    const { data } = await axios.get(
+    const { data } = await http(
       `https://${
         api_domain ? api_domain.replace(/\/$/gi, "") : "wakatime.com"
       }/api/v1/users/${username}/stats?is_including_today=true`,

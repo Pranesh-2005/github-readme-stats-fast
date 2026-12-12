@@ -1,8 +1,8 @@
 // @ts-check
-import axios from "axios";
 import toEmoji from "emoji-name-map";
 import wrap from "word-wrap";
 import { themes } from "../../themes/index.js";
+import { http } from "./http.js";
 
 const TRY_AGAIN_LATER = "Please try again later";
 
@@ -232,9 +232,8 @@ const fallbackColor = (color, fallbackColor) => {
  * @returns {Promise<any>} Request response.
  */
 const request = (data, headers) => {
-  return axios({
-    url: "https://api.github.com/graphql",
-    method: "post",
+  return http("https://api.github.com/graphql", {
+    method: "POST",
     headers,
     data,
   });

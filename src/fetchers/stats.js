@@ -1,8 +1,7 @@
 // @ts-check
-import axios from "axios";
-import * as dotenv from "dotenv";
 import githubUsernameRegex from "github-username-regex";
 import { calculateRank } from "../calculateRank.js";
+import { http } from "../common/http.js";
 import { retryer } from "../common/retryer.js";
 import {
   CustomError,
@@ -11,8 +10,6 @@ import {
   request,
   wrapTextMultiline,
 } from "../common/utils.js";
-
-dotenv.config();
 
 // GraphQL queries.
 const GRAPHQL_REPOS_FIELD = `
@@ -183,9 +180,7 @@ const totalCommitsFetcher = async (username) => {
    */
   const fetchTotalCommits = (variables, token) => {
     const { login } = /** @type {{ login: string }} */ (variables);
-    return axios({
-      method: "get",
-      url: `https://api.github.com/search/commits?q=author:${login}`,
+    return http(`https://api.github.com/search/commits?q=author:${login}`, {
       headers: {
         "Content-Type": "application/json",
         Accept: "application/vnd.github.cloak-preview",
@@ -198,7 +193,7 @@ const totalCommitsFetcher = async (username) => {
   try {
     res = await retryer(fetchTotalCommits, { login: username });
   } catch (err) {
-    logger.log(err);
+    logger.log(err?.message);
     // String(err) matches what `new Error(err)` produced before: the Error
     // constructor stringifies a non-string argument the same way.
     throw new Error(String(err));

@@ -2,9 +2,12 @@
 // Never awaited on the request path: the response is already sent when emit() runs,
 // and the POST is handed to Vercel's waitUntil so it finishes after the response.
 import { AsyncLocalStorage } from "node:async_hooks";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 const als = new AsyncLocalStorage();
+
+// One id per function instance: distinct values per day = cold starts per day.
+const BOOT = randomUUID().slice(0, 8);
 
 // In-process cache layers call this to report hit/miss for the current request.
 export const note = (key, value) => {
@@ -70,6 +73,7 @@ function emit(card, req, res, t, store) {
         : "", // same hash = same exact URL
       edge,
       region: process.env.VERCEL_REGION || "", // where the function ran
+      boot: BOOT,
     };
     // Axiom: ANALYTICS_AUTH="Bearer <token>" + ANALYTICS_BATCH=1 (array body).
     // Own Cloudflare collector: ANALYTICS_KEY (sent as x-key), plain object body.
