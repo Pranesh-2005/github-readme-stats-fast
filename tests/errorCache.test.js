@@ -4,6 +4,7 @@ import MockAdapter from "axios-mock-adapter";
 import pin from "../api/pin.js";
 import stats from "../api/index.js";
 import wakatime from "../api/wakatime.js";
+import streak from "../api/streak.js";
 import {
   assertValidGithubParams,
   errorCacheControl,
@@ -190,5 +191,67 @@ describe("upstream failures", () => {
     expect((await at(404)).cache).toBe(DAY);
     expect((await at(503)).cache).toBe(SHORT);
     expect((await at(429)).cache).toBe(SHORT);
+  });
+
+  it("shows 0 commits and 0% merged instead of an error or NaN", async () => {
+    const query = {
+      username: "a",
+      include_all_commits: "true",
+      show: "prs_merged_percentage",
+    };
+    const zero = {
+      ...user,
+      pullRequests: { totalCount: 0 },
+      mergedPullRequests: { totalCount: 0 },
+    };
+    const reply = (search) => (m) => {
+      m.onPost(GRAPHQL).reply(200, { data: { user: zero } });
+      m.onGet(SEARCH).reply(200, search);
+    };
+    const { svg } = await call(stats, query, reply({ total_count: 0 }));
+    expect(svg).not.toContain("NaN");
+    expect(svg).not.toContain("Something went wrong");
+
+    const gaveUp = { total_count: 0, incomplete_results: true };
+    const fresh = { ...query, exclude_repo: "z" }; // skip the data cache
+    const partial = await call(stats, fresh, reply(gaveUp));
+    expect(partial.cache).toBe(SHORT);
+  });
+
+  it("rejects a bad api_domain without calling it", async () => {
+    for (const api_domain of ["127.0.0.1:1", "localhost", "a@b.com", "b.com/x?y="]) {
+      const { svg, cache } = await call(
+        wakatime,
+        { username: "a", api_domain },
+        (m) => m.onGet().reply(200, {}),
+      );
+      expect(svg).toContain("Invalid api_domain");
+      expect(cache).toBe(DAY);
+    }
+  });
+
+  it("streak: day-caches a missing user, never shows a partial total", async () => {
+    process.env.PAT_1 ||= "test";
+    const missing = await call(streak, { username: "a" }, (m) =>
+      m.onPost(GRAPHQL).reply(200, {
+        data: { user: null },
+        errors: [{ type: "NOT_FOUND", message: "nope" }],
+      }),
+    );
+    expect(missing.cache).toBe(DAY);
+
+    const years = { contributionYears: [2025, 2026] };
+    const partial = await call(streak, { username: "a" }, (m) =>
+      m
+        .onPost(GRAPHQL)
+        .replyOnce(200, { data: { user: { contributionsCollection: years } } })
+        .onPost(GRAPHQL)
+        .reply(200, {
+          data: { user: { y2025: null, y2026: null } },
+          errors: [{ message: "Something went wrong" }],
+        }),
+    );
+    expect(partial.svg).toContain("GitHub timed out or is busy");
+    expect(partial.cache).toBe(SHORT);
   });
 });

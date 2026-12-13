@@ -1,6 +1,9 @@
 import { http } from "../common/http.js";
 import { CustomError, MissingParamError } from "../common/utils.js";
 
+// host[:port][/path] of a public name: no IPs, localhost, credentials or query.
+const API_DOMAIN = /^([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/[\w.~-]+)*\/?$/i;
+
 /**
  * WakaTime data fetcher.
  *
@@ -12,11 +15,16 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
     throw new MissingParamError(["username"]);
   }
 
+  if (api_domain && !API_DOMAIN.test(api_domain)) {
+    throw new CustomError("Invalid api_domain", CustomError.INVALID_PARAM);
+  }
+
   try {
     const { data } = await http(
       `https://${
         api_domain ? api_domain.replace(/\/$/gi, "") : "wakatime.com"
-      }/api/v1/users/${username}/stats?is_including_today=true`,
+      }/api/v1/users/${encodeURIComponent(username)}/stats?is_including_today=true`,
+      { timeout: 10000 }, // api_domain can be any server: don't let a slow one hold us
     );
 
     return data.data;

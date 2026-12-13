@@ -210,7 +210,11 @@ const totalCommitsFetcher = async (username) => {
   }
 
   const totalCount = res.data.total_count;
-  if (!totalCount || isNaN(totalCount)) {
+  // 0 is a valid answer, unless GitHub gave up before finishing the search.
+  if (
+    typeof totalCount !== "number" ||
+    (totalCount === 0 && res.data.incomplete_results)
+  ) {
     throw new CustomError(
       "Could not fetch total commits.",
       CustomError.GITHUB_REST_API_ERROR,
@@ -304,7 +308,9 @@ const fetchStats = async (
   if (include_merged_pull_requests) {
     stats.totalPRsMerged = user.mergedPullRequests.totalCount;
     stats.mergedPRsPercentage =
-      (user.mergedPullRequests.totalCount / user.pullRequests.totalCount) * 100;
+      (user.mergedPullRequests.totalCount /
+        (user.pullRequests.totalCount || 1)) *
+      100;
   }
   stats.totalReviews =
     user.contributionsCollection.totalPullRequestReviewContributions;

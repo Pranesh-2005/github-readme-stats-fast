@@ -18,7 +18,7 @@ const SECONDARY_ERROR_MESSAGES = {
   COMMITS_NOT_SEARCHABLE:
     "Remove include_all_commits=true from the card URL to fix this",
   WAKATIME_USER_NOT_FOUND: "Make sure you have a public WakaTime profile",
-  INVALID_PARAM: "GitHub names use only letters, digits, '-', '_' and '.'",
+  INVALID_PARAM: "Please check the values in the card URL",
 };
 
 /**

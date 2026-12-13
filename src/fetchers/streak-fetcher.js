@@ -1,6 +1,19 @@
 import { request, CustomError, logger } from "../common/utils.js";
 
 /**
+ * The `user` of a GraphQL reply. Any error means the data may be partial (a year
+ * that timed out comes back null), so fail instead of showing a total that is too low.
+ */
+function userFrom(res) {
+  const { data, errors } = res.data;
+  if (errors?.[0]?.type === "NOT_FOUND")
+    throw new CustomError("Could not fetch user.", CustomError.USER_NOT_FOUND);
+  if (errors?.length || !data?.user)
+    throw new CustomError("GitHub timed out or is busy", CustomError.GRAPHQL_ERROR);
+  return data.user;
+}
+
+/**
  * Fetch all years the user has contributed.
  * @param {string} username
  * @param {string} token
@@ -20,9 +33,7 @@ async function fetchContributionYears(username, token) {
     { query, variables: { login: username } },
     { Authorization: `bearer ${token}` },
   );
-  const user = res?.data?.user || res?.data?.data?.user;
-  if (!user)
-    throw new CustomError("Could not fetch user.", CustomError.USER_NOT_FOUND);
+  const user = userFrom(res);
   return user.contributionsCollection.contributionYears;
 }
 
@@ -62,9 +73,7 @@ async function fetchAllYearsCalendar(username, years, token) {
     { Authorization: `bearer ${token}` },
   );
 
-  const user = res?.data?.user || res?.data?.data?.user;
-  if (!user)
-    throw new CustomError("Could not fetch user.", CustomError.USER_NOT_FOUND);
+  const user = userFrom(res);
 
   const contributions = {};
   for (const year of years) {
@@ -257,6 +266,7 @@ const fetchContributions = async (username, token) => {
     return await fetchAllYearsCalendar(username, years, token);
   } catch (err) {
     logger.error(err?.message);
+    if (err instanceof CustomError) throw err; // keeps its type, so its cache time
     throw new CustomError(
       err?.message || "Could not fetch streak data.",
       CustomError.GRAPHQL_ERROR,

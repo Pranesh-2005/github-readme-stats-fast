@@ -5,10 +5,10 @@
 
 /**
  * @param {string} url Request URL.
- * @param {{ method?: string, headers?: Record<string, string>, data?: any }} options Request options; `data` is sent as JSON.
+ * @param {{ method?: string, headers?: Record<string, string>, data?: any, timeout?: number }} options Request options; `data` is sent as JSON, `timeout` is in ms.
  * @returns {Promise<{ data: any, status: number, statusText: string }>} Parsed response.
  */
-export const http = async (url, { method = "GET", headers, data } = {}) => {
+export const http = async (url, { method = "GET", headers, data, timeout } = {}) => {
   const res = await fetch(url, {
     method,
     headers:
@@ -16,6 +16,7 @@ export const http = async (url, { method = "GET", headers, data } = {}) => {
         ? headers
         : { "Content-Type": "application/json", ...headers },
     body: data === undefined ? undefined : JSON.stringify(data),
+    signal: timeout ? AbortSignal.timeout(timeout) : undefined,
   });
   const text = await res.text();
   let body = text;
