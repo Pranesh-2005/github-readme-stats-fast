@@ -21,7 +21,11 @@ export const http = async (url, { method = "GET", headers, data } = {}) => {
   let body = text;
   try {
     body = JSON.parse(text);
-  } catch {} // not JSON (e.g. an HTML 502 page): keep the text, like axios
+  } catch {
+    // An error page (HTML 502) keeps its text, like axios. But GitHub can also
+    // answer 200 with an empty body when a query times out: that is a failure.
+    if (res.ok) throw new Error("Empty or invalid response");
+  }
   const response = {
     data: body,
     status: res.status,

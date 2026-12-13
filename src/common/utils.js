@@ -14,6 +14,9 @@ const SECONDARY_ERROR_MESSAGES = {
   USER_NOT_FOUND: "Make sure the provided username is not an organization",
   GRAPHQL_ERROR: TRY_AGAIN_LATER,
   GITHUB_REST_API_ERROR: TRY_AGAIN_LATER,
+  WAKATIME_ERROR: TRY_AGAIN_LATER,
+  COMMITS_NOT_SEARCHABLE:
+    "Remove include_all_commits=true from the card URL to fix this",
   WAKATIME_USER_NOT_FOUND: "Make sure you have a public WakaTime profile",
   INVALID_PARAM: "GitHub names use only letters, digits, '-', '_' and '.'",
 };
@@ -39,6 +42,7 @@ class CustomError extends Error {
   static GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
   static WAKATIME_ERROR = "WAKATIME_ERROR";
   static INVALID_PARAM = "INVALID_PARAM";
+  static COMMITS_NOT_SEARCHABLE = "COMMITS_NOT_SEARCHABLE";
 }
 
 /**
@@ -619,6 +623,7 @@ const assertValidGithubParams = ({ username, repo }) => {
 const PERMANENT_ERROR_TYPES = new Set([
   CustomError.USER_NOT_FOUND,
   CustomError.INVALID_PARAM,
+  CustomError.COMMITS_NOT_SEARCHABLE,
   "WAKATIME_USER_NOT_FOUND",
 ]);
 const PERMANENT_ERROR_MESSAGES =

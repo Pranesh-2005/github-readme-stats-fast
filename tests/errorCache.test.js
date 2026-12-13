@@ -2,6 +2,8 @@ import { jest, expect, it, describe } from "@jest/globals";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import pin from "../api/pin.js";
+import stats from "../api/index.js";
+import wakatime from "../api/wakatime.js";
 import {
   assertValidGithubParams,
   errorCacheControl,
@@ -115,5 +117,78 @@ describe("escaped markdown URLs", () => {
     });
     expect(res.send.mock.calls[0][0]).not.toContain("Something went wrong");
     mock.restore();
+  });
+});
+
+describe("upstream failures", () => {
+  const GRAPHQL = "https://api.github.com/graphql";
+  const SEARCH = "https://api.github.com/search/commits?q=author:a";
+  const call = async (handler, query, setup) => {
+    const mock = new MockAdapter(axios);
+    setup(mock);
+    const res = { setHeader: jest.fn(), send: jest.fn() };
+    await handler({ query }, res);
+    mock.restore();
+    const cache = res.setHeader.mock.calls.find((c) => c[0] === "Cache-Control");
+    return { svg: res.send.mock.calls[0][0], cache: cache[1] };
+  };
+
+  it.each([
+    ["504 page", (m) => m.onPost(GRAPHQL).reply(504, "<html></html>")],
+    ["empty 200", (m) => m.onPost(GRAPHQL).reply(200, "")],
+    ["network error", (m) => m.onPost(GRAPHQL).networkError()],
+    ["rate limit", (m) => m.onPost(GRAPHQL).reply(403, { message: "limit" })],
+  ])("GitHub %s: clear message, short cache", async (_, setup) => {
+    for (const handler of [stats, pin]) {
+      const { svg, cache } = await call(
+        handler,
+        { username: "a", repo: "x" },
+        setup,
+      );
+      expect(svg).toContain("GitHub timed out or is busy");
+      expect(svg).toContain("Please try again later");
+      expect(cache).toBe(SHORT);
+    }
+  });
+
+  const user = {
+    name: "a",
+    login: "a",
+    contributionsCollection: {
+      totalCommitContributions: 1,
+      totalPullRequestReviewContributions: 1,
+    },
+    repositoriesContributedTo: { totalCount: 1 },
+    pullRequests: { totalCount: 1 },
+    openIssues: { totalCount: 1 },
+    closedIssues: { totalCount: 1 },
+    followers: { totalCount: 1 },
+    repositories: { totalCount: 0, nodes: [], pageInfo: {} },
+  };
+
+  it("caches an unsearchable user's all-commits card for a day", async () => {
+    const query = { username: "a", include_all_commits: "true" };
+    const ok = (m) => m.onPost(GRAPHQL).reply(200, { data: { user } });
+    const hidden = await call(stats, query, (m) => {
+      ok(m);
+      m.onGet(SEARCH).reply(422, { message: "Validation Failed" });
+    });
+    expect(hidden.svg).toContain("include_all_commits=true");
+    expect(hidden.cache).toBe(DAY);
+
+    const outage = await call(stats, query, (m) => {
+      ok(m);
+      m.onGet(SEARCH).reply(502, "");
+    });
+    expect(outage.svg).toContain("GitHub timed out or is busy");
+    expect(outage.cache).toBe(SHORT);
+  });
+
+  it("only day-caches WakaTime errors that mean a missing user", async () => {
+    const at = (status) =>
+      call(wakatime, { username: "a" }, (m) => m.onGet().reply(status, {}));
+    expect((await at(404)).cache).toBe(DAY);
+    expect((await at(503)).cache).toBe(SHORT);
+    expect((await at(429)).cache).toBe(SHORT);
   });
 });

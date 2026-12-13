@@ -194,9 +194,19 @@ const totalCommitsFetcher = async (username) => {
     res = await retryer(fetchTotalCommits, { login: username });
   } catch (err) {
     logger.log(err?.message);
+    if (err instanceof CustomError) throw err; // keeps its "try again" hint
     // String(err) matches what `new Error(err)` produced before: the Error
     // constructor stringifies a non-string argument the same way.
     throw new Error(String(err));
+  }
+
+  // GitHub refuses to search some accounts' commits. The user exists (the main
+  // query already succeeded), so retrying every few minutes won't help.
+  if (res.status === 422) {
+    throw new CustomError(
+      "GitHub doesn't allow counting all commits for this user",
+      CustomError.COMMITS_NOT_SEARCHABLE,
+    );
   }
 
   const totalCount = res.data.total_count;

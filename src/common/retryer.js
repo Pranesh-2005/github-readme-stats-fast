@@ -54,11 +54,12 @@ const retryer = async (fetcher, variables, retries = 0) => {
     // finally return the response
     return response;
   } catch (err) {
+    const status = err.response?.status;
     // prettier-ignore
     // also checking for bad credentials if any tokens gets invalidated
-    const isBadCredential = err.response.data && err.response.data.message === "Bad credentials";
+    const isBadCredential = err.response?.data && err.response.data.message === "Bad credentials";
     const isAccountSuspended =
-      err.response.data &&
+      err.response?.data &&
       err.response.data.message === "Sorry. Your account was suspended.";
 
     if (isBadCredential || isAccountSuspended) {
@@ -66,6 +67,12 @@ const retryer = async (fetcher, variables, retries = 0) => {
       retries++;
       // directly return from the function
       return retryer(fetcher, variables, retries);
+    } else if (!status || status >= 500 || status === 403 || status === 429) {
+      // No usable body: network failure, GitHub timeout or a secondary rate limit.
+      throw new CustomError(
+        "GitHub timed out or is busy",
+        CustomError.GRAPHQL_ERROR,
+      );
     } else {
       return err.response;
     }
