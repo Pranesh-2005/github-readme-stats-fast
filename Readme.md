@@ -158,8 +158,8 @@ You can look at a preview for [all available themes](themes/README.md) or checko
 
 #### Responsive Card Theme
 
-[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-light-mode-only)
 
 Since GitHub will re-upload the cards and serve them from their [CDN](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls), we can not infer the browser/GitHub theme on the server side. There are, however, four methods you can use to create dynamics themes on the client side.
 
@@ -174,7 +174,7 @@ We have included a `transparent` theme that has a transparent background. This t
 <details>
 <summary>:eyes: Show example</summary>
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=transparent)
+![Pranesh's GitHub stats](.github/cards/stats-show-icons-transparent.svg)
 
 </details>
 
@@ -189,7 +189,7 @@ You can use the `bg_color` parameter to make any of [the available themes](theme
 <details>
 <summary>:eyes: Show example</summary>
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&bg_color=00000000)
+![Pranesh's GitHub stats](.github/cards/stats-show-icons-bg-color-00000000.svg)
 
 </details>
 
@@ -205,8 +205,8 @@ You can use [GitHub's theme context](https://github.blog/changelog/2021-11-24-sp
 <details>
 <summary>:eyes: Show example</summary>
 
-[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-light-mode-only)
 
 </details>
 
@@ -233,14 +233,14 @@ You can use [GitHub's new media feature](https://github.blog/changelog/2022-05-1
 
 <picture>
   <source
-    srcset="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark"
+    srcset=".github/cards/stats-show-icons-dark.svg"
     media="(prefers-color-scheme: dark)"
   />
   <source
-    srcset="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true"
+    srcset=".github/cards/stats-show-icons.svg"
     media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
   />
-  <img src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true" />
+  <img src=".github/cards/stats-show-icons.svg" />
 </picture>
 
 </details>
@@ -379,7 +379,7 @@ You can customize the appearance of the streak card using the `theme` parameter.
 
 ## Demo-st
 
-![GitHub Streak](https://github-readme-stats-fast.vercel.app/api/streak?username=pranesh-2005)
+![GitHub Streak](.github/cards/streak.svg)
 
 ## How streaks are calculated
 
@@ -419,11 +419,11 @@ You can customize the appearance and behavior of the pinned repository card usin
 
 ### Demo
 
-![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats)
+![Readme Card](.github/cards/pin-github-readme-stats.svg)
 
 Use `show_owner` query option to include the repo's owner username
 
-![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats&show_owner=true)
+![Readme Card](.github/cards/pin-github-readme-stats-show-owner.svg)
 
 # GitHub Gist Pins
 
@@ -449,11 +449,11 @@ You can customize the appearance and behavior of the gist card using the [common
 
 ### Demo
 
-![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875)
+![Gist Card](.github/cards/gist.svg)
 
 Use `show_owner` query option to include the gist's owner username
 
-![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875&show_owner=true)
+![Gist Card](.github/cards/gist-show-owner.svg)
 
 # Top Languages Card
 
@@ -588,27 +588,27 @@ You can use the `&hide_progress=true` option to hide the percentages and the pro
 
 ### Demo
 
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005)
+![Top Langs](.github/cards/top-langs.svg)
 
 *   Compact layout
 
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact)
+![Top Langs](.github/cards/top-langs-compact.svg)
 
 *   Donut Chart layout
 
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](.github/cards/top-langs-donut.svg)](https://github.com/Pranesh-2005/github-readme-stats)
 
 *   Donut Vertical Chart layout
 
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut-vertical)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](.github/cards/top-langs-donut-vertical.svg)](https://github.com/Pranesh-2005/github-readme-stats)
 
 *   Pie Chart layout
 
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=pie)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](.github/cards/top-langs-pie.svg)](https://github.com/Pranesh-2005/github-readme-stats)
 
 *   Hidden progress bars
 
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&hide_progress=true)
+![Top Langs](.github/cards/top-langs-hide-progress.svg)
 
 # WakaTime Stats Card
 
@@ -640,13 +640,13 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 
 ### Demo
 
-![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs)
+![Harlok's WakaTime stats](.github/cards/wakatime.svg)
 
 ![Harlok's WakaTime stats](https://github-readme-stats.vercel.app/api/wakatime?username=PraneshJs&hide_progress=true)
 
 *   Compact layout
 
-![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs&layout=compact)
+![Harlok's WakaTime stats](.github/cards/wakatime-compact.svg)
 
 ***
 
@@ -654,73 +654,73 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 
 *   Default
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005)
+![Pranesh's GitHub stats](.github/cards/stats.svg)
 
 *   Hiding specific stats
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&hide=contribs,issues)
+![Pranesh's GitHub stats](.github/cards/stats-hide-contribs-issues.svg)
 
 *   Showing additional stats
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage)
+![Pranesh's GitHub stats](.github/cards/stats-show-icons-show-reviews-discussions-started-discussion.svg)
 
 *   Showing icons
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&hide=issues&show_icons=true)
+![Pranesh's GitHub stats](.github/cards/stats-hide-issues-show-icons.svg)
 
 *   Shows GitHub logo instead rank level
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&rank_icon=github)
+![Pranesh's GitHub stats](.github/cards/stats-rank-icon-github.svg)
 
 *   Shows user rank percentile instead of rank level
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&rank_icon=percentile)
+![Pranesh's GitHub stats](.github/cards/stats-rank-icon-percentile.svg)
 
 *   Customize Border Color
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&border_color=2e4058)
+![Pranesh's GitHub stats](.github/cards/stats-border-color-2e4058.svg)
 
 *   Include All Commits
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&include_all_commits=true)
+![Pranesh's GitHub stats](.github/cards/stats-include-all-commits.svg)
 
 *   Themes
 
 Choose from any of the [default themes](#themes)
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=radical)
+![Pranesh's GitHub stats](.github/cards/stats-show-icons-radical.svg)
 
 *   Gradient
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&bg_color=30,e96443,904e95&title_color=fff&text_color=fff)
+![Pranesh's GitHub stats](.github/cards/stats-bg-color-30-e96443-904e95-title-color-fff-text-color-f.svg)
 
 *   Customizing stats card
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&title_color=fff&icon_color=79ff97&text_color=9f9f9f&bg_color=151515)
+![Pranesh's GitHub stats](.github/cards/stats-show-icons-title-color-fff-icon-color-79ff97-text-colo.svg)
 
 *   Setting card locale
 
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&locale=es)
+![Pranesh's GitHub stats](.github/cards/stats-locale-es.svg)
 
 *   Customizing repo card
 
-![Customized Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats&title_color=fff&icon_color=f9f9f9&text_color=9f9f9f&bg_color=151515)
+![Customized Card](.github/cards/pin-github-readme-stats-title-color-fff-icon-color-f9f9f9-te.svg)
 
 *   Gist card
 
-![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875)
+![Gist Card](.github/cards/gist.svg)
 
 *   Customizing gist card
 
-![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875&theme=calm)
+![Gist Card](.github/cards/gist-calm.svg)
 
 *   Top languages
 
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=pranesh-2005)
+![Top Langs](.github/cards/top-langs.svg)
 
 *   WakaTime card
 
-![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs)
+![Harlok's WakaTime stats](.github/cards/wakatime.svg)
 
 ***
 
@@ -743,10 +743,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 <summary>:eyes: Show example</summary>
 
 <a href="https://github.com/Pranesh-2005/github-readme-stats">
-  <img height=200 align="center" src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005" />
+  <img height=200 align="center" src=".github/cards/stats.svg" />
 </a>
 <a href="https://github.com/Pranesh-2005/convoychat">
-  <img height=200 align="center" src="https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact&langs_count=8&card_width=320" />
+  <img height=200 align="center" src=".github/cards/top-langs-compact-langs-count-8-card-width-320.svg" />
 </a>
 
 </details>
@@ -766,10 +766,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 <summary>:eyes: Show example</summary>
 
 <a href="https://github.com/Pranesh-2005/github-readme-stats">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats-fast" />
+  <img align="center" src=".github/cards/pin-github-readme-stats-fast.svg" />
 </a>
 <a href="https://github.com/Pranesh-2005/convoychat">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=ai-generated-video-detector" />
+  <img align="center" src=".github/cards/pin-ai-generated-video-detector.svg" />
 </a>
 
 </details>
