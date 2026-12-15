@@ -1,8 +1,10 @@
 import { jest, describe, it, expect, afterEach } from "@jest/globals";
 import { track, note } from "../src/common/analytics.js";
+import { transport } from "../src/common/http.js";
 import { svgCacheGetOrSet, svgCache } from "../src/common/svgCache.js";
 import { microCache, microCacheStore } from "../src/common/microCache.js";
 
+const realSend = transport.send;
 const CTX = Symbol.for("@vercel/request-context");
 const req = { query: { username: "octocat" }, headers: { host: "h.vercel.app" } };
 const mkRes = () => ({ statusCode: 200, send: jest.fn() });
@@ -19,15 +21,15 @@ afterEach(() => {
   svgCache.clear();
   microCacheStore.clear();
   delete globalThis[CTX];
-  delete global.fetch;
+  transport.send = realSend;
 });
 
 describe("analytics track()", () => {
   it("is a no-op and returns the handler result when ANALYTICS_URL is unset", async () => {
-    global.fetch = jest.fn();
+    transport.send = jest.fn();
     const out = await track("stats", async () => "done")(req, mkRes());
     expect(out).toBe("done");
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(transport.send).not.toHaveBeenCalled();
   });
 
   it("posts one event via waitUntil after the handler finishes", async () => {
@@ -35,26 +37,26 @@ describe("analytics track()", () => {
     process.env.ANALYTICS_KEY = "k";
     const waitUntil = jest.fn();
     globalThis[CTX] = { get: () => ({ waitUntil }) };
-    global.fetch = jest.fn(() => Promise.resolve());
+    transport.send = jest.fn(() => Promise.resolve());
     const order = [];
     await track("stats", async () => { order.push("handler"); })(req, mkRes());
     expect(order).toEqual(["handler"]);
     expect(waitUntil).toHaveBeenCalledTimes(1);
-    const body = JSON.parse(global.fetch.mock.calls[0][1].body);
+    const body = JSON.parse(transport.send.mock.calls[0][1].body);
     expect(body).toMatchObject({ card: "stats", user: "octocat", host: "h.vercel.app", status: 200, w: 1 });
   });
 
   it("skips (never blocks) when there is no waitUntil", async () => {
     process.env.ANALYTICS_URL = "https://collector";
-    global.fetch = jest.fn();
+    transport.send = jest.fn();
     await track("stats", async () => {})(req, mkRes());
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(transport.send).not.toHaveBeenCalled();
   });
 
-  it("never breaks the card if fetch throws, and still rethrows handler errors", async () => {
+  it("never breaks the card if sending throws, and still rethrows handler errors", async () => {
     process.env.ANALYTICS_URL = "https://collector";
     globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
-    global.fetch = jest.fn(() => { throw new Error("boom"); });
+    transport.send = jest.fn(() => { throw new Error("boom"); });
     await expect(track("stats", async () => "ok")(req, mkRes())).resolves.toBe("ok");
     await expect(track("stats", async () => { throw new Error("h"); })(req, mkRes())).rejects.toThrow("h");
   });
@@ -63,7 +65,7 @@ describe("analytics track()", () => {
     process.env.ANALYTICS_URL = "https://collector";
     process.env.ANALYTICS_APP = "acc2";
     globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
-    global.fetch = jest.fn(() => Promise.resolve());
+    transport.send = jest.fn(() => Promise.resolve());
     const res = { ...mkRes(), getHeader: () => "max-age=86400, s-maxage=86400" };
     const run = () =>
       track("stats", async () => {
@@ -72,7 +74,7 @@ describe("analytics track()", () => {
       })(req, res);
     await run(); // cold
     await run(); // warm
-    const [cold, warm] = global.fetch.mock.calls.map((c) => JSON.parse(c[1].body));
+    const [cold, warm] = transport.send.mock.calls.map((c) => JSON.parse(c[1].body));
     expect(cold).toMatchObject({ app: "acc2", ttl: 86400, svg: "miss", data: "miss" });
     expect(warm).toMatchObject({ svg: "hit", data: "hit" });
   });
@@ -86,9 +88,9 @@ describe("analytics track()", () => {
     process.env.ANALYTICS_AUTH = "Bearer t0k";
     process.env.ANALYTICS_BATCH = "1";
     globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
-    global.fetch = jest.fn(() => Promise.resolve());
+    transport.send = jest.fn(() => Promise.resolve());
     await track("stats", async () => {})(req, mkRes());
-    const [, init] = global.fetch.mock.calls[0];
+    const [, init] = transport.send.mock.calls[0];
     expect(init.headers.authorization).toBe("Bearer t0k");
     expect(init.headers["x-key"]).toBeUndefined();
     expect(Array.isArray(JSON.parse(init.body))).toBe(true);
@@ -97,11 +99,11 @@ describe("analytics track()", () => {
   it("labels each deployment by itself: ANALYTICS_APP, else Vercel production URL, else host", async () => {
     process.env.ANALYTICS_URL = "https://collector";
     globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
-    global.fetch = jest.fn(() => Promise.resolve());
+    transport.send = jest.fn(() => Promise.resolve());
     const app = async () => {
-      global.fetch.mockClear();
+      transport.send.mockClear();
       await track("stats", async () => {})(req, mkRes());
-      return JSON.parse(global.fetch.mock.calls[0][1].body).app;
+      return JSON.parse(transport.send.mock.calls[0][1].body).app;
     };
     expect(await app()).toBe("h.vercel.app");
     process.env.VERCEL_PROJECT_PRODUCTION_URL = "proj-1.vercel.app";
@@ -114,21 +116,21 @@ describe("analytics track()", () => {
     process.env.ANALYTICS_URL = "https://collector";
     process.env.ANALYTICS_HOSTS = "main.vercel.app, other.example.com";
     globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
-    global.fetch = jest.fn(() => Promise.resolve());
+    transport.send = jest.fn(() => Promise.resolve());
     const run = (host) => track("stats", async () => {})({ ...req, headers: { host } }, mkRes());
     await run("main.vercel.app");
     await run("MAIN.vercel.app:443");
-    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect(transport.send).toHaveBeenCalledTimes(2);
     await run("github-readme-stats-fast-1.vercel.app");
     await run("");
-    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect(transport.send).toHaveBeenCalledTimes(2);
   });
 
   it("records repo, a stable query hash and the Vercel regions", async () => {
     process.env.ANALYTICS_URL = "https://collector";
     process.env.VERCEL_REGION = "iad1";
     globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
-    global.fetch = jest.fn(() => Promise.resolve());
+    transport.send = jest.fn(() => Promise.resolve());
     const mk = (url) => ({
       query: { username: "u", repo: "r" },
       url,
@@ -137,7 +139,7 @@ describe("analytics track()", () => {
     await track("pin", async () => {})(mk("/api/pin?username=u&repo=r"), mkRes());
     await track("pin", async () => {})(mk("/api/pin?username=u&repo=r"), mkRes());
     await track("pin", async () => {})(mk("/api/pin?username=u&repo=r2"), mkRes());
-    const [a, b, c] = global.fetch.mock.calls.map((x) => JSON.parse(x[1].body));
+    const [a, b, c] = transport.send.mock.calls.map((x) => JSON.parse(x[1].body));
     expect(a).toMatchObject({ repo: "r", edge: "sin1", region: "iad1" });
     expect(a.q).toMatch(/^[0-9a-f]{10}$/);
     expect(a.q).toBe(b.q); // same URL, same hash

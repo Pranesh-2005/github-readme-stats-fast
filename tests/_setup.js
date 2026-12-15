@@ -14,15 +14,16 @@
  *    first one's cached result — error-path tests in particular never see
  *    their error. Clear both before every test.
  *
- * The app uses native fetch; tests mock HTTP with axios-mock-adapter. Route
- * fetch through axios here so those mocks keep working.
+ * The app uses node:https; tests mock HTTP with axios-mock-adapter. Route
+ * requests through axios here so those mocks keep working.
  */
 import { beforeEach } from "@jest/globals";
 import axios from "axios";
+import { transport } from "../src/common/http.js";
 import { microCacheStore } from "../src/common/microCache.js";
 import { svgCache } from "../src/common/svgCache.js";
 
-globalThis.fetch = async (url, { method = "GET", headers, body } = {}) => {
+transport.send = async (url, { method = "GET", headers, body } = {}) => {
   const res = await axios({
     url,
     method,
@@ -34,7 +35,7 @@ globalThis.fetch = async (url, { method = "GET", headers, body } = {}) => {
     ok: res.status >= 200 && res.status < 300,
     status: res.status,
     statusText: res.statusText,
-    text: async () =>
+    text:
       typeof res.data === "string" ? res.data : JSON.stringify(res.data ?? ""),
   };
 };

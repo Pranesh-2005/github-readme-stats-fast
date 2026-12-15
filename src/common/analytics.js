@@ -3,6 +3,7 @@
 // and the POST is handed to Vercel's waitUntil so it finishes after the response.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash, randomUUID } from "node:crypto";
+import { transport } from "./http.js";
 
 const als = new AsyncLocalStorage();
 
@@ -91,17 +92,19 @@ function emit(card, req, res, t, store) {
     // Own Cloudflare collector: ANALYTICS_KEY (sent as x-key), plain object body.
     const auth = process.env.ANALYTICS_AUTH;
     ctx.waitUntil(
-      fetch(process.env.ANALYTICS_URL, {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          ...(auth
-            ? { authorization: auth }
-            : { "x-key": process.env.ANALYTICS_KEY || "" }),
-        },
-        body: JSON.stringify(process.env.ANALYTICS_BATCH ? [event] : event),
-        signal: AbortSignal.timeout(2000),
-      }).catch(() => {}),
+      transport
+        .send(process.env.ANALYTICS_URL, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(auth
+              ? { authorization: auth }
+              : { "x-key": process.env.ANALYTICS_KEY || "" }),
+          },
+          body: JSON.stringify(process.env.ANALYTICS_BATCH ? [event] : event),
+          timeout: 2000,
+        })
+        .catch(() => {}),
     );
   } catch {} // analytics must never break a card
 }
