@@ -1,8 +1,7 @@
 // @ts-check
-import axios from "axios";
-import * as dotenv from "dotenv";
 import githubUsernameRegex from "github-username-regex";
 import { calculateRank } from "../calculateRank.js";
+import { http } from "../common/http.js";
 import { retryer } from "../common/retryer.js";
 import {
   CustomError,
@@ -11,8 +10,6 @@ import {
   request,
   wrapTextMultiline,
 } from "../common/utils.js";
-
-dotenv.config();
 
 // GraphQL queries.
 const GRAPHQL_REPOS_FIELD = `
@@ -183,9 +180,7 @@ const totalCommitsFetcher = async (username) => {
    */
   const fetchTotalCommits = (variables, token) => {
     const { login } = /** @type {{ login: string }} */ (variables);
-    return axios({
-      method: "get",
-      url: `https://api.github.com/search/commits?q=author:${login}`,
+    return http(`https://api.github.com/search/commits?q=author:${login}`, {
       headers: {
         "Content-Type": "application/json",
         Accept: "application/vnd.github.cloak-preview",
@@ -198,14 +193,28 @@ const totalCommitsFetcher = async (username) => {
   try {
     res = await retryer(fetchTotalCommits, { login: username });
   } catch (err) {
-    logger.log(err);
+    logger.log(err?.message);
+    if (err instanceof CustomError) throw err; // keeps its "try again" hint
     // String(err) matches what `new Error(err)` produced before: the Error
     // constructor stringifies a non-string argument the same way.
     throw new Error(String(err));
   }
 
+  // GitHub refuses to search some accounts' commits. The user exists (the main
+  // query already succeeded), so retrying every few minutes won't help.
+  if (res.status === 422) {
+    throw new CustomError(
+      "GitHub doesn't allow counting all commits for this user",
+      CustomError.COMMITS_NOT_SEARCHABLE,
+    );
+  }
+
   const totalCount = res.data.total_count;
-  if (!totalCount || isNaN(totalCount)) {
+  // 0 is a valid answer, unless GitHub gave up before finishing the search.
+  if (
+    typeof totalCount !== "number" ||
+    (totalCount === 0 && res.data.incomplete_results)
+  ) {
     throw new CustomError(
       "Could not fetch total commits.",
       CustomError.GITHUB_REST_API_ERROR,
@@ -299,7 +308,9 @@ const fetchStats = async (
   if (include_merged_pull_requests) {
     stats.totalPRsMerged = user.mergedPullRequests.totalCount;
     stats.mergedPRsPercentage =
-      (user.mergedPullRequests.totalCount / user.pullRequests.totalCount) * 100;
+      (user.mergedPullRequests.totalCount /
+        (user.pullRequests.totalCount || 1)) *
+      100;
   }
   stats.totalReviews =
     user.contributionsCollection.totalPullRequestReviewContributions;

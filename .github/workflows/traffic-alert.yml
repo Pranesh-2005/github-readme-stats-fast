@@ -1,0 +1,30 @@
+name: traffic-alert
+
+on:
+  workflow_dispatch: # fired hourly, on time, by the Cloudflare Worker in alert-scheduler/
+  schedule:
+    - cron: "29 */6 * * *" # fallback only: GitHub's own cron runs late or skips runs
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: traffic-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Pranesh-2005/github-readme-stats-fast' # never run in forks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check traffic
+        run: node scripts/traffic-alert.mjs
+        env:
+          VERCEL_TOKENS: ${{ secrets.VERCEL_TOKENS }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

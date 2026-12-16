@@ -1,0 +1,275 @@
+name: Update README cards
+
+# Saves the example cards in Readme.md as files, so reading the README costs no
+# function runs. Weekly on purpose: each run is a commit, and Vercel's deploy
+# skip only sees the last 10 commits.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&theme=dark
+          path: .github/cards/stats-show-icons-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&theme=default
+          path: .github/cards/stats-show-icons-default.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&theme=transparent
+          path: .github/cards/stats-show-icons-transparent.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&bg_color=00000000
+          path: .github/cards/stats-show-icons-bg-color-00000000.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true
+          path: .github/cards/stats-show-icons.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: streak
+          options: username=pranesh-2005
+          path: .github/cards/streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: pin
+          options: username=Pranesh-2005&repo=github-readme-stats
+          path: .github/cards/pin-github-readme-stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: pin
+          options: username=Pranesh-2005&repo=github-readme-stats&show_owner=true
+          path: .github/cards/pin-github-readme-stats-show-owner.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: gist
+          options: id=1345eef09799d4e6ac4c9cce08805875
+          path: .github/cards/gist.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: gist
+          options: id=1345eef09799d4e6ac4c9cce08805875&show_owner=true
+          path: .github/cards/gist-show-owner.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005
+          path: .github/cards/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005&layout=compact
+          path: .github/cards/top-langs-compact.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005&layout=donut
+          path: .github/cards/top-langs-donut.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005&layout=donut-vertical
+          path: .github/cards/top-langs-donut-vertical.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005&layout=pie
+          path: .github/cards/top-langs-pie.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005&hide_progress=true
+          path: .github/cards/top-langs-hide-progress.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: wakatime
+          options: username=PraneshJs
+          path: .github/cards/wakatime.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: wakatime
+          options: username=PraneshJs&layout=compact
+          path: .github/cards/wakatime-compact.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005
+          path: .github/cards/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&hide=contribs,issues
+          path: .github/cards/stats-hide-contribs-issues.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage
+          path: .github/cards/stats-show-icons-show-reviews-discussions-started-discussion.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&hide=issues&show_icons=true
+          path: .github/cards/stats-hide-issues-show-icons.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&rank_icon=github
+          path: .github/cards/stats-rank-icon-github.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&rank_icon=percentile
+          path: .github/cards/stats-rank-icon-percentile.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&border_color=2e4058
+          path: .github/cards/stats-border-color-2e4058.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&include_all_commits=true
+          path: .github/cards/stats-include-all-commits.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&theme=radical
+          path: .github/cards/stats-show-icons-radical.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&bg_color=30,e96443,904e95&title_color=fff&text_color=fff
+          path: .github/cards/stats-bg-color-30-e96443-904e95-title-color-fff-text-color-f.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&show_icons=true&title_color=fff&icon_color=79ff97&text_color=9f9f9f&bg_color=151515
+          path: .github/cards/stats-show-icons-title-color-fff-icon-color-79ff97-text-colo.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: stats
+          options: username=Pranesh-2005&locale=es
+          path: .github/cards/stats-locale-es.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: pin
+          options: username=Pranesh-2005&repo=github-readme-stats&title_color=fff&icon_color=f9f9f9&text_color=9f9f9f&bg_color=151515
+          path: .github/cards/pin-github-readme-stats-title-color-fff-icon-color-f9f9f9-te.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: gist
+          options: id=1345eef09799d4e6ac4c9cce08805875&theme=calm
+          path: .github/cards/gist-calm.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=Pranesh-2005&layout=compact&langs_count=8&card_width=320
+          path: .github/cards/top-langs-compact-langs-count-8-card-width-320.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: pin
+          options: username=Pranesh-2005&repo=github-readme-stats-fast
+          path: .github/cards/pin-github-readme-stats-fast.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: pin
+          options: username=Pranesh-2005&repo=ai-generated-video-detector
+          path: .github/cards/pin-ai-generated-video-detector.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          # Keep last week's card where rendering failed.
+          grep -l "Something went wrong" .github/cards/*.svg | xargs -r git checkout --
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/cards
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(readme): update example cards"
+          git pull --rebase
+          git push

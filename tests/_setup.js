@@ -3,7 +3,7 @@
  *
  * Two things make the ported upstream tests non-hermetic in this fork:
  *
- * 1. `.env` is loaded by dotenv at import time, and a local CACHE_SECONDS
+ * 1. `.env` can be loaded by a test (pat-info), and a local CACHE_SECONDS
  *    overrides every computed Cache-Control value. CI has no .env, a dev
  *    machine usually does — so tests would pass or fail depending on whose
  *    machine they run on. Drop it.
@@ -13,14 +13,34 @@
  *    username, so without a reset the second test in a file is served the
  *    first one's cached result — error-path tests in particular never see
  *    their error. Clear both before every test.
+ *
+ * The app uses native fetch; tests mock HTTP with axios-mock-adapter. Route
+ * fetch through axios here so those mocks keep working.
  */
 import { beforeEach } from "@jest/globals";
+import axios from "axios";
 import { microCacheStore } from "../src/common/microCache.js";
 import { svgCache } from "../src/common/svgCache.js";
 
+globalThis.fetch = async (url, { method = "GET", headers, body } = {}) => {
+  const res = await axios({
+    url,
+    method,
+    headers,
+    data: body,
+    validateStatus: () => true,
+  });
+  return {
+    ok: res.status >= 200 && res.status < 300,
+    status: res.status,
+    statusText: res.statusText,
+    text: async () =>
+      typeof res.data === "string" ? res.data : JSON.stringify(res.data ?? ""),
+  };
+};
+
 beforeEach(() => {
-  // Deleted per-test, not once: the fetchers call dotenv.config() at module
-  // import time, which re-injects .env values after this file first runs.
+  // Deleted per-test, not once: a test file may load .env after this file runs.
   delete process.env.CACHE_SECONDS;
 
   microCacheStore.clear();

@@ -236,7 +236,7 @@ describe("Test /api/top-langs", () => {
     );
   });
 
-  it("should use a short browser cache for error cards", async () => {
+  it("should cache a user-not-found error card for a day", async () => {
     const req = { query: { username: "anuraghazra" } };
     const res = { setHeader: jest.fn(), send: jest.fn() };
     mock.onPost("https://api.github.com/graphql").reply(200, error);
@@ -245,7 +245,7 @@ describe("Test /api/top-langs", () => {
 
     expect(res.setHeader).toBeCalledWith(
       "Cache-Control",
-      `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${CONSTANTS.ERROR_CACHE_SECONDS}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
+      `max-age=${CONSTANTS.ONE_DAY / 2}, s-maxage=${CONSTANTS.ONE_DAY}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
     );
   });
 });

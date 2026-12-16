@@ -7,6 +7,8 @@ import {
   parseArray,
   parseBoolean,
   renderError,
+  assertValidGithubParams,
+  errorCacheControl,
 } from "../src/common/utils.js";
 import { svgCacheGetOrSet } from "../src/common/svgCache.js";
 import { normalizeParams } from "../src/common/normalizeparam.js";
@@ -69,6 +71,7 @@ export default track("stats", async (req, res) => {
   }
 
   try {
+    assertValidGithubParams({ username });
     const showStats = parseArray(show);
     // Data key must cover every arg fetchStats receives, incl. `show`
     const dataKey = `stats:${username}:${include_all_commits}:${exclude_repo}:${showStats.join(",")}`;
@@ -158,12 +161,7 @@ export default track("stats", async (req, res) => {
   );
   return res.send(svg);
   } catch (err) {
-    res.setHeader(
-      "Cache-Control",
-      `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${
-        CONSTANTS.ERROR_CACHE_SECONDS
-      }, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
-    ); // Use lower cache period for errors.
+    res.setHeader("Cache-Control", errorCacheControl(err));
     return res.send(
       renderError(err.message, err.secondaryMessage, {
         title_color,

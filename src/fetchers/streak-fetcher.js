@@ -14,6 +14,19 @@ function userFrom(res) {
 }
 
 /**
+ * The `user` of a GraphQL reply. Any error means the data may be partial (a year
+ * that timed out comes back null), so fail instead of showing a total that is too low.
+ */
+function userFrom(res) {
+  const { data, errors } = res.data;
+  if (errors?.[0]?.type === "NOT_FOUND")
+    throw new CustomError("Could not fetch user.", CustomError.USER_NOT_FOUND);
+  if (errors?.length || !data?.user)
+    throw new CustomError("GitHub timed out or is busy", CustomError.GRAPHQL_ERROR);
+  return data.user;
+}
+
+/**
  * Fetch all years the user has contributed.
  * @param {string} username
  * @param {string} token

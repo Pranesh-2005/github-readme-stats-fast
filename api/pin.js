@@ -6,6 +6,8 @@ import {
   CONSTANTS,
   parseBoolean,
   renderError,
+  assertValidGithubParams,
+  errorCacheControl,
 } from "../src/common/utils.js";
 import { fetchRepo } from "../src/fetchers/repo.js";
 import { isLocaleAvailable } from "../src/translations.js";
@@ -58,6 +60,7 @@ export default track("pin", async (req, res) => {
   }
 
   try {
+    assertValidGithubParams({ username, repo });
     const dataKey = `pin:${username}/${repo}`;
     const repoData = await microCache(dataKey, () => fetchRepo(username, repo));
 
@@ -106,12 +109,7 @@ export default track("pin", async (req, res) => {
     );
     return res.send(svg);
   } catch (err) {
-    res.setHeader(
-      "Cache-Control",
-      `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${
-        CONSTANTS.ERROR_CACHE_SECONDS
-      }, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
-    ); // Use lower cache period for errors.
+    res.setHeader("Cache-Control", errorCacheControl(err));
     return res.send(
       renderError(err.message, err.secondaryMessage, {
         title_color,
