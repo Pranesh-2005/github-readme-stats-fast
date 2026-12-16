@@ -1,8 +1,8 @@
 // @ts-check
-import axios from "axios";
 import toEmoji from "emoji-name-map";
 import wrap from "word-wrap";
 import { themes } from "../../themes/index.js";
+import { http } from "./http.js";
 
 const TRY_AGAIN_LATER = "Please try again later";
 
@@ -14,7 +14,11 @@ const SECONDARY_ERROR_MESSAGES = {
   USER_NOT_FOUND: "Make sure the provided username is not an organization",
   GRAPHQL_ERROR: TRY_AGAIN_LATER,
   GITHUB_REST_API_ERROR: TRY_AGAIN_LATER,
+  WAKATIME_ERROR: TRY_AGAIN_LATER,
+  COMMITS_NOT_SEARCHABLE:
+    "Remove include_all_commits=true from the card URL to fix this",
   WAKATIME_USER_NOT_FOUND: "Make sure you have a public WakaTime profile",
+  INVALID_PARAM: "Please check the values in the card URL",
 };
 
 /**
@@ -37,6 +41,8 @@ class CustomError extends Error {
   static GRAPHQL_ERROR = "GRAPHQL_ERROR";
   static GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
   static WAKATIME_ERROR = "WAKATIME_ERROR";
+  static INVALID_PARAM = "INVALID_PARAM";
+  static COMMITS_NOT_SEARCHABLE = "COMMITS_NOT_SEARCHABLE";
 }
 
 /**
@@ -230,9 +236,8 @@ const fallbackColor = (color, fallbackColor) => {
  * @returns {Promise<any>} Request response.
  */
 const request = (data, headers) => {
-  return axios({
-    url: "https://api.github.com/graphql",
-    method: "post",
+  return http("https://api.github.com/graphql", {
+    method: "POST",
     headers,
     data,
   });
@@ -651,6 +656,52 @@ function getGithubToken() {
   return process.env.PAT_1 || process.env.GITHUB_TOKEN;
 }
 
+// ponytail: loose on purpose. Logins are letters, digits and hyphens (plus "_"
+// for enterprise-managed users); this only rejects clear junk like "\\", "/", spaces.
+const GITHUB_LOGIN = /^[\w-]{1,64}$/;
+const GITHUB_REPO = /^[A-Za-z0-9._-]{1,100}$/;
+
+/**
+ * Reject malformed names before any GitHub call. Missing values are left to the
+ * fetchers, which already explain which param is missing.
+ *
+ * @param {{ username?: any, repo?: any }} params Query params to check.
+ */
+const assertValidGithubParams = ({ username, repo }) => {
+  if (username !== undefined && !GITHUB_LOGIN.test(String(username))) {
+    throw new CustomError("Invalid username", CustomError.INVALID_PARAM);
+  }
+  if (repo !== undefined && !GITHUB_REPO.test(String(repo))) {
+    throw new CustomError("Invalid repo name", CustomError.INVALID_PARAM);
+  }
+};
+
+const PERMANENT_ERROR_TYPES = new Set([
+  CustomError.USER_NOT_FOUND,
+  CustomError.INVALID_PARAM,
+  CustomError.COMMITS_NOT_SEARCHABLE,
+  "WAKATIME_USER_NOT_FOUND",
+]);
+const PERMANENT_ERROR_MESSAGES =
+  /^((User|Organization) Repository )?Not found$|^Gist not found$/;
+
+/**
+ * Cache-Control for an error card. Errors that won't fix themselves soon (bad
+ * name, missing user/repo/gist) are cached a day so the CDN answers repeats;
+ * anything else (rate limits, GitHub hiccups) keeps the short error TTL.
+ *
+ * @param {any} err The caught error.
+ * @returns {string} Cache-Control header value.
+ */
+const errorCacheControl = (err) => {
+  const permanent =
+    err instanceof MissingParamError ||
+    PERMANENT_ERROR_TYPES.has(err?.type) ||
+    PERMANENT_ERROR_MESSAGES.test(err?.message || "");
+  const seconds = permanent ? CONSTANTS.ONE_DAY : CONSTANTS.ERROR_CACHE_SECONDS;
+  return `max-age=${seconds / 2}, s-maxage=${seconds}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`;
+};
+
 export {
   ERROR_CARD_LENGTH,
   renderError,
@@ -672,6 +723,8 @@ export {
   CONSTANTS,
   CustomError,
   MissingParamError,
+  assertValidGithubParams,
+  errorCacheControl,
   measureText,
   lowercaseTrim,
   chunkArray,
