@@ -1,4 +1,4 @@
-import { getCardColors } from "../common/utils.js";
+import { getCardColors, parseExcludeDays } from "../common/utils.js";
 
 /**
  * Render the streak card SVG.
@@ -19,7 +19,8 @@ import { getCardColors } from "../common/utils.js";
  *   title_color?: string,
  *   text_color?: string,
  *   bg_color?: string,
- *   border_color?: string
+ *   border_color?: string,
+ *   exclude_days?: string | string[]
  * }} options - Card customization options
  * @returns {string} SVG card markup
  */
@@ -31,6 +32,12 @@ export function renderStreakCard(username, streak, options) {
     border_color: options.border_color,
     theme: options.theme || "default",
   });
+
+  const { excludedLabels } = parseExcludeDays(options?.exclude_days);
+  const excludeNote =
+    excludedLabels.length > 0
+      ? `<text x="247.5" y="186" class="exclude-note">Excluding ${excludedLabels.join(", ")}</text>`
+      : "";
 
   const formatRange = (start, end) => {
     if (!start || !end) { return ""; }
@@ -91,6 +98,7 @@ export function renderStreakCard(username, streak, options) {
         .stat { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; animation: fadein 0.6s forwards; }
         .label { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0; animation: fadein 0.8s forwards; }
         .range { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0; animation: fadein 1s forwards; }
+        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0.7; }
         .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: orange; text-anchor: middle; dominant-baseline: middle; filter: url(#glow); animation: currstreak 0.6s forwards; }
         .ring { stroke: orange; filter: url(#glow); animation: glowPulse 2s infinite; }
         .divider { stroke: ${textColor}; stroke-opacity: 0.4; stroke-width: 1; }
@@ -140,6 +148,7 @@ export function renderStreakCard(username, streak, options) {
           ? formatRange(streak.longestStreakStart, streak.longestStreakEnd)
           : ""
       }</text>
+      ${excludeNote}
     </svg>
   `;
 }
