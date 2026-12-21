@@ -467,3 +467,62 @@ describe("Streak options share one data fetch", () => {
     expect(out).toContain("1 janv. 2024 - Présent");
   });
 });
+
+describe("Streak validation errors are cached like other bad params", () => {
+  it.each([
+    { timezone: "Not/AZone" },
+    { exclude_days: "Saturday" },
+    { locale: "xx" },
+    { locale: ["fr", "de"] },
+  ])("sets a one-day Cache-Control for %j", async (q) => {
+    const res = { setHeader: jest.fn(), send: jest.fn() };
+    await streakApi({ query: { username: uniq("cc"), ...q } }, res);
+    expect(isErrorCard(res.send.mock.calls[0][0])).toBe(true);
+    expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", expect.stringContaining("s-maxage=86400"));
+  });
+});
+
+describe("Colour params cannot inject markup or crash the handler", () => {
+  const payload = "><script>alert(1)</script>,fff,000";
+  const endpoints = [
+    [statsApi, {}],
+    [streakApi, {}],
+    [topLangsApi, {}],
+    [pinApi, { repo: "repoA" }],
+  ];
+
+  it.each(endpoints.map((e, i) => [i, ...e]))("endpoint %i drops a script payload in bg_color", async (_i, api, extra) => {
+    for (const key of ["bg_color", "title_color", "text_color", "border_color"]) {
+      const out = await faker(api, { username: uniq("xss"), ...extra, [key]: payload });
+      expect(out).not.toContain("<script");
+    }
+  });
+
+  it("the error card drops a script payload too", async () => {
+    const out = await faker(streakApi, { bg_color: payload, title_color: payload });
+    expect(isErrorCard(out)).toBe(true);
+    expect(out).not.toContain("<script");
+  });
+
+  it.each(endpoints.map((e, i) => [i, ...e]))("endpoint %i survives repeated and gradient-shaped colours", async (_i, api, extra) => {
+    for (const q of [
+      { bg_color: ["fff", "000"], title_color: ["fff", "000"], text_color: ["fff", "000"], border_color: ["fff", "000"] },
+      { title_color: "35,fff,000", text_color: "x,fff,000", border_color: "35,fff,000" },
+    ]) {
+      const out = await faker(api, { username: uniq("rep"), ...extra, ...q });
+      expect(isSvg(out)).toBe(true);
+      expect(isErrorCard(out)).toBe(false);
+    }
+  });
+
+  it("keeps a valid gradient background", async () => {
+    const out = await faker(statsApi, { username: uniq("g"), bg_color: "35,4158d0,c850c0,ffcc70" });
+    expect(out).toContain('gradientTransform="rotate(35)"');
+  });
+
+  it("streak ignores a gradient-shaped ring_color and unknown theme names like constructor", async () => {
+    const out = await faker(streakApi, { username: uniq("rc"), ring_color: "x,fff,000", theme: "constructor" });
+    expect(isErrorCard(out)).toBe(false);
+    expect(out).toContain("stroke: orange");
+  });
+});
