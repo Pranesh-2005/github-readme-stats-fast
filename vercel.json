@@ -1,5 +1,5 @@
 {
-  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':!scripts' ':!tests' ':!alert-scheduler' ':!.github' ':!*.md'",
+  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':!scripts' ':!tests' ':!alert-scheduler' ':!.github' ':!*.md' || exit 1",
   "rewrites": [
     { "source": "/api/", "destination": "/api" },
     { "source": "/api/:card/", "destination": "/api/:card" }
