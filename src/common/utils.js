@@ -198,6 +198,7 @@ const clampValue = (number, min, max) => {
 const isValidGradient = (colors) => {
   return (
     colors.length > 2 &&
+    /^-?\d+(\.\d+)?$/.test(colors[0]) &&
     colors.slice(1).every((color) => isValidHexColor(color))
   );
 };
@@ -211,6 +212,9 @@ const isValidGradient = (colors) => {
  */
 const fallbackColor = (color, fallbackColor) => {
   let gradient = null;
+
+  // a repeated query param arrives as an array: treat any non-string as unset
+  if (typeof color !== "string") color = "";
 
   let colors = color ? color.split(",") : [];
   if (colors.length > 1 && isValidGradient(colors)) {
@@ -279,29 +283,43 @@ const getCardColors = ({
   theme,
   fallbackTheme = "default",
 }) => {
+  // non-string (repeated) query values count as not given
+  const str = (v) => (typeof v === "string" ? v : "");
+  title_color = str(title_color);
+  text_color = str(text_color);
+  icon_color = str(icon_color);
+  bg_color = str(bg_color);
+  border_color = str(border_color);
+  ring_color = str(ring_color);
+  // a gradient is only allowed for the background
+  const solid = (color, fallback) => {
+    const c = fallbackColor(color, fallback);
+    return typeof c === "string" ? c : fallback;
+  };
+
   const defaultTheme = themes[fallbackTheme];
-  const selectedTheme = themes[theme] || defaultTheme;
+  const selectedTheme = Object.hasOwn(themes, theme) ? themes[theme] : defaultTheme;
   const defaultBorderColor =
     selectedTheme.border_color || defaultTheme.border_color;
 
   // get the color provided by the user else the theme color
   // finally if both colors are invalid fallback to default theme
-  const titleColor = fallbackColor(
+  const titleColor = solid(
     title_color || selectedTheme.title_color,
     "#" + defaultTheme.title_color,
   );
 
   // get the color provided by the user else the theme color
   // finally if both colors are invalid we use the titleColor
-  const ringColor = fallbackColor(
+  const ringColor = solid(
     ring_color || selectedTheme.ring_color,
     titleColor,
   );
-  const iconColor = fallbackColor(
+  const iconColor = solid(
     icon_color || selectedTheme.icon_color,
     "#" + defaultTheme.icon_color,
   );
-  const textColor = fallbackColor(
+  const textColor = solid(
     text_color || selectedTheme.text_color,
     "#" + defaultTheme.text_color,
   );
@@ -310,7 +328,7 @@ const getCardColors = ({
     "#" + defaultTheme.bg_color,
   );
 
-  const borderColor = fallbackColor(
+  const borderColor = solid(
     border_color || defaultBorderColor,
     "#" + defaultBorderColor,
   );
