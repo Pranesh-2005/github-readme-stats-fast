@@ -311,7 +311,7 @@ Here is a list of all available locales:
 
 | Code | Locale |
 | --- | --- |
-| `my` | Burmese |
+| `my` | Malay |
 | `sk` | Slovak |
 | `tr` | Turkish |
 | `pl` | Polish |
