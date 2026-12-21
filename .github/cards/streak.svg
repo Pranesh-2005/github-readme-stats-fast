@@ -47,7 +47,7 @@
       <line x1="324" y1="30" x2="324" y2="165" class="divider" />
 
       <!-- Total Contributions -->
-      <text x="95" y="85" class="stat">2,685</text>
+      <text x="95" y="85" class="stat">2,750</text>
       <text x="95" y="115" class="label">Total Contributions</text>
       <text x="95" y="145" class="range">Jul 10, 2023 - Present</text>
 
@@ -64,9 +64,9 @@
       </g>
 
       <!-- Current Streak number -->
-      <text x="247.5" y="84" class="circle-label">10</text>
+      <text x="247.5" y="84" class="circle-label">4</text>
       <text x="247.5" y="144" class="label"  style="fill: orange">Current Streak</text>
-      <text x="247.5" y="168" class="range">Dec 5, 2026 - Dec 14</text>
+      <text x="247.5" y="168" class="range">Dec 18, 2026 - Dec 21</text>
 
       <!-- Longest Streak -->
       <text x="400" y="85" class="stat">472</text>

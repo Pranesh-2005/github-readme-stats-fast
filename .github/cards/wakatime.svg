@@ -126,11 +126,11 @@
         class="stat"
         x="350"
         y="12.5"
-      >221 hrs 15 mins</text>
+      >221 hrs 18 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="37.63%">
+      <svg data-testid="lang-progress" width="36.59%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -149,11 +149,11 @@
         class="stat"
         x="350"
         y="12.5"
-      >82 hrs 27 mins</text>
+      >88 hrs 39 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="14.02%">
+      <svg data-testid="lang-progress" width="14.66%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -176,7 +176,7 @@
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="10.92%">
+      <svg data-testid="lang-progress" width="10.61%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -195,11 +195,11 @@
         class="stat"
         x="350"
         y="12.5"
-      >52 hrs 58 mins</text>
+      >57 hrs 55 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="9.01%">
+      <svg data-testid="lang-progress" width="9.58%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -218,11 +218,11 @@
         class="stat"
         x="350"
         y="12.5"
-      >38 hrs 22 mins</text>
+      >41 hrs 48 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="6.53%">
+      <svg data-testid="lang-progress" width="6.91%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -245,7 +245,7 @@
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="4.24%">
+      <svg data-testid="lang-progress" width="4.12%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -259,16 +259,16 @@
     </g>
   </g><g transform="translate(0, 150)">
     <g class="stagger" style="animation-delay: 1350ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="JSON">JSON:</text>
+      <text class="stat bold" y="12.5" data-testid="HTML">HTML:</text>
       <text
         class="stat"
         x="350"
         y="12.5"
-      >22 hrs 16 mins</text>
+      >23 hrs 13 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="3.79%">
+      <svg data-testid="lang-progress" width="3.84%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -282,16 +282,16 @@
     </g>
   </g><g transform="translate(0, 175)">
     <g class="stagger" style="animation-delay: 1500ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="HTML">HTML:</text>
+      <text class="stat bold" y="12.5" data-testid="JSON">JSON:</text>
       <text
         class="stat"
         x="350"
         y="12.5"
-      >22 hrs 12 mins</text>
+      >22 hrs 30 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
-      <svg data-testid="lang-progress" width="3.78%">
+      <svg data-testid="lang-progress" width="3.72%">
         <rect
             height="8"
             fill="#2f80ed"
@@ -310,7 +310,7 @@
         class="stat"
         x="350"
         y="12.5"
-      >17 hrs 33 mins</text>
+      >18 hrs 6 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
@@ -333,7 +333,7 @@
         class="stat"
         x="350"
         y="12.5"
-      >7 hrs 41 mins</text>
+      >7 hrs 44 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
@@ -425,7 +425,7 @@
         class="stat"
         x="350"
         y="12.5"
-      >4 hrs 31 mins</text>
+      >4 hrs 42 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
@@ -448,7 +448,7 @@
         class="stat"
         x="350"
         y="12.5"
-      >2 hrs 10 mins</text>
+      >2 hrs 21 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
@@ -558,12 +558,12 @@
     </g>
   </g><g transform="translate(0, 475)">
     <g class="stagger" style="animation-delay: 3300ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="SSH Config">SSH Config:</text>
+      <text class="stat bold" y="12.5" data-testid="Image (svg)">Image (svg):</text>
       <text
         class="stat"
         x="350"
         y="12.5"
-      >25 mins</text>
+      >26 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
@@ -581,12 +581,12 @@
     </g>
   </g><g transform="translate(0, 500)">
     <g class="stagger" style="animation-delay: 3450ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="Image (svg)">Image (svg):</text>
+      <text class="stat bold" y="12.5" data-testid="SSH Config">SSH Config:</text>
       <text
         class="stat"
         x="350"
         y="12.5"
-      >23 mins</text>
+      >25 mins</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#434d58"></rect>
