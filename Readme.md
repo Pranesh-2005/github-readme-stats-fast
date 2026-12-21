@@ -372,6 +372,10 @@ You can customize the appearance of the streak card using the `theme` parameter.
 | theme  | Name of the card theme. Choose from [all available themes](#themes). | enum   | default      |
 | `border_radius` | Corner rounding on the card. | number | `4.5` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
+| `ring_color` | Color of the ring, the fire icon and the "Current Streak" label. | string (hex color) | the theme's `icon_color`, or `orange` on the default theme |
+| `icon_color` | Accent color used when `ring_color` is not set. | string (hex color) | the theme's `icon_color` |
+
+Named themes use their own `icon_color` for the ring, fire icon and "Current Streak" label; the `default` theme keeps orange.
 
 **Example with theme:**
 
