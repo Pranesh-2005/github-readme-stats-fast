@@ -1,7 +1,7 @@
 import { track } from "../src/common/analytics.js";
 import { renderStreakCard } from "../src/cards/streak-card.js";
 import { blacklist } from "../src/common/blacklist.js";
-import { renderError, parseBoolean, assertValidGithubParams, errorCacheControl, isValidExcludeDays } from "../src/common/utils.js";
+import { renderError, parseBoolean, assertValidGithubParams, errorCacheControl, isValidExcludeDays, CustomError } from "../src/common/utils.js";
 import { svgCacheGetOrSet } from "../src/common/svgCache.js";
 import { normalizeParams } from "../src/common/normalizeparam.js";
 import { fetchContributions, calculateStreaks, isValidTimeZone } from "../src/fetchers/streak-fetcher.js";
@@ -46,6 +46,14 @@ export default track("streak", async (req, res) => {
 
   res.setHeader("Content-Type", "image/svg+xml");
 
+  // bad query values never change on retry, so let the CDN cache them for a day
+  const invalidParam = (message) => {
+    res.setHeader("Cache-Control", errorCacheControl(new CustomError("", CustomError.INVALID_PARAM)));
+    return res.send(
+      renderError("Something went wrong", message, { title_color, text_color, bg_color, border_color, theme }),
+    );
+  };
+
   if (!username) {
     return res.send(
       renderError("Something went wrong", "Missing `username` parameter", {
@@ -70,41 +78,11 @@ export default track("streak", async (req, res) => {
     );
   }
 
-  if (!isValidTimeZone(timezone)) {
-    return res.send(
-      renderError("Something went wrong", "Invalid `timezone` parameter", {
-        title_color,
-        text_color,
-        bg_color,
-        border_color,
-        theme,
-      }),
-    );
-  }
+  if (!isValidTimeZone(timezone)) return invalidParam("Invalid `timezone` parameter");
 
-  if (!isValidExcludeDays(exclude_days)) {
-    return res.send(
-      renderError("Something went wrong", "Invalid `exclude_days` parameter", {
-        title_color,
-        text_color,
-        bg_color,
-        border_color,
-        theme,
-      }),
-    );
-  }
+  if (!isValidExcludeDays(exclude_days)) return invalidParam("Invalid `exclude_days` parameter");
 
-  if (locale && (typeof locale !== "string" || !isLocaleAvailable(locale))) {
-    return res.send(
-      renderError("Something went wrong", "Language not found", {
-        title_color,
-        text_color,
-        bg_color,
-        border_color,
-        theme,
-      }),
-    );
-  }
+  if (locale && (typeof locale !== "string" || !isLocaleAvailable(locale))) return invalidParam("Language not found");
 
   try {
     assertValidGithubParams({ username });
