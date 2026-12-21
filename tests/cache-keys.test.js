@@ -410,3 +410,60 @@ describe("Streak PAT rotation", () => {
     expect(auths.size).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe("Streak options share one data fetch", () => {
+  it("different locale, exclude_days and timezone fetch GitHub once and render different SVGs", async () => {
+    const username = uniq("opts");
+    const base = await faker(streakApi, { username });
+    const calls = netCalls();
+    const variants = [{ locale: "fr" }, { locale: "de" }, { exclude_days: "Mon" }];
+    const seen = new Set([base]);
+    for (const v of variants) {
+      const out = await faker(streakApi, { username, ...v });
+      expect(isSvg(out)).toBe(true);
+      expect(isErrorCard(out)).toBe(false);
+      expect(seen.has(out)).toBe(false);
+      seen.add(out);
+    }
+    // the fixture streak ended long ago, so the time zone only changes the cache key, not the SVG
+    expect(isSvg(await faker(streakApi, { username, timezone: "Asia/Kolkata" }))).toBe(true);
+    expect(netCalls()).toBe(calls);
+  });
+
+  it("renders an error card (no throw) for a repeated locale parameter", async () => {
+    const out = await faker(streakApi, { username: uniq("loc"), locale: ["fr", "de"] });
+    expect(out).toContain("Language not found");
+    expect(netCalls()).toBe(0);
+  });
+
+  it.each(["Infinity", "-5", "abc"])("falls back to rx=4.5 for border_radius=%s", async (border_radius) => {
+    const out = await faker(streakApi, { username: uniq("br"), border_radius });
+    expect(out).toContain('rx="4.5"');
+  });
+
+  it("renders every option together without leftovers", async () => {
+    const out = await faker(streakApi, {
+      username: uniq("all"),
+      theme: "dark",
+      locale: "fr",
+      timezone: "Asia/Kolkata",
+      exclude_days: "Sat,Sun",
+      border_radius: "8",
+      disable_animations: "true",
+      hide_border: "true",
+    });
+    expect(isSvg(out)).toBe(true);
+    expect(isErrorCard(out)).toBe(false);
+    for (const bad of ["orange", "undefined", "NaN", "animation:", "@keyframes"]) {
+      expect(out).not.toContain(bad);
+    }
+    expect(out).not.toMatch(/opacity:\s*0(?:\s|;|")/);
+    expect(out).toContain("Série actuelle");
+    expect(out).toContain("Excluding Sat, Sun");
+  });
+
+  it("formats dates in the requested locale", async () => {
+    const out = await faker(streakApi, { username: uniq("fr"), locale: "fr" });
+    expect(out).toContain("1 janv. 2024 - Présent");
+  });
+});
