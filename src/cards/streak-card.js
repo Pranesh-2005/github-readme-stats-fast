@@ -3,6 +3,9 @@ import { getCardColors, isValidHexColor, parseExcludeDays } from "../common/util
 import { streakCardLocales } from "../translations.js";
 import themes from "../../themes/index.js";
 
+// only a plain hex colour may style the accent (no arrays, no gradients)
+const validHex = (c) => (typeof c === "string" && isValidHexColor(c) ? c : undefined);
+
 /**
  * Render the streak card SVG.
  * @param {string} username - GitHub username
@@ -36,8 +39,8 @@ export function renderStreakCard(username, streak, options) {
     text_color: options.text_color,
     bg_color: options.bg_color,
     border_color: options.border_color,
-    ring_color: typeof options.ring_color === "string" ? options.ring_color : undefined,
-    icon_color: typeof options.icon_color === "string" ? options.icon_color : undefined,
+    ring_color: validHex(options.ring_color),
+    icon_color: validHex(options.icon_color),
     theme: options.theme || "default",
   });
 
@@ -45,11 +48,11 @@ export function renderStreakCard(username, streak, options) {
   // every other theme uses its icon color. `ring_color` wins when it is valid.
   // An unknown theme falls back to the default theme, so it keeps orange too.
   const usesDefaultTheme =
-    !options.theme || options.theme === "default" || !themes[options.theme];
+    !options.theme || options.theme === "default" || !Object.hasOwn(themes, options.theme);
   const accentColor =
-    typeof options.ring_color === "string" && isValidHexColor(options.ring_color)
+    validHex(options.ring_color)
       ? ringColor
-      : typeof options.icon_color === "string" && isValidHexColor(options.icon_color)
+      : validHex(options.icon_color)
         ? iconColor
         : usesDefaultTheme
           ? "orange"
