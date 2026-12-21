@@ -99,6 +99,11 @@ const LOCALE_TO_BCP47 = {
   en: "en-US",
 };
 
+// Locales whose short month names are too wide for the card columns use numeric months.
+const NUMERIC_MONTH_LOCALES = new Set([
+  "pt-br", "kr", "ru", "ar", "bn", "cn", "zh-tw", "de", "hu", "ja", "np", "uk-ua", "ml", "vi",
+]);
+
 /**
  * Format a date for display (YYYY-MM-DD to "MMM D" or "MMM D, YYYY").
  */
@@ -109,7 +114,7 @@ function formatDateForDisplay(dateString, includeYear = false, locale = "en") {
   const bcp47 = LOCALE_TO_BCP47[normalized] || locale || "en-US";
   const options = {
     timeZone: "UTC",
-    month: "short",
+    month: NUMERIC_MONTH_LOCALES.has(normalized) ? "numeric" : "short",
     day: "numeric",
     ...(includeYear ? { year: "numeric" } : {}),
   };
