@@ -32,3 +32,22 @@ describe("renderStreakCard", () => {
     expect(svgZero).toContain('rx="0"');
   });
 });
+
+describe("renderStreakCard disable_animations", () => {
+  it("renders animations by default", () => {
+    const svg = renderStreakCard("octocat", sampleStreak, { theme: "default" });
+    expect(svg).toContain("animation:");
+    expect(svg).toContain("@keyframes fadein");
+  });
+
+  it("drops animations and sets full opacity when disable_animations is true", () => {
+    const svg = renderStreakCard("octocat", sampleStreak, {
+      theme: "default",
+      disable_animations: true,
+    });
+    expect(svg).not.toContain("animation:");
+    expect(svg).not.toContain("@keyframes");
+    expect(svg).not.toMatch(/(?:^|[;\s])opacity:\s*0(?:\s|;|$)/);
+    expect(svg).toContain("opacity: 1");
+  });
+});

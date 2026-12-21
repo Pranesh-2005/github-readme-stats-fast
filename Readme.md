@@ -371,6 +371,7 @@ You can customize the appearance of the streak card using the `theme` parameter.
 |--------|----------------------------|--------|--------------|
 | theme  | Name of the card theme. Choose from [all available themes](#themes). | enum   | default      |
 | `border_radius` | Corner rounding on the card. | number | `4.5` |
+| `disable_animations` | Disables all animations in the card. | boolean | `false` |
 
 **Example with theme:**
 
