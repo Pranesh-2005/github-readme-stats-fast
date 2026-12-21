@@ -169,3 +169,27 @@ describe("FetchTopLanguages", () => {
     );
   });
 });
+
+describe("FetchTopLanguages repo count", () => {
+  it("should count repositories per language when count_weight is used", async () => {
+    const edge = (name) => ({ size: 100, node: { color: "#0f0", name } });
+    mock.onPost("https://api.github.com/graphql").reply(200, {
+      data: {
+        user: {
+          repositories: {
+            nodes: [
+              { name: "r1", languages: { edges: [edge("A"), edge("B")] } },
+              { name: "r2", languages: { edges: [edge("B"), edge("A")] } },
+              { name: "r3", languages: { edges: [edge("A")] } },
+            ],
+          },
+        },
+      },
+    });
+
+    const repo = await fetchTopLanguages("anuraghazra", [], 0, 1);
+
+    expect(repo.A.size).toBe(3);
+    expect(repo.B.size).toBe(2);
+  });
+});
