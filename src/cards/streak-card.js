@@ -58,7 +58,7 @@ export function renderStreakCard(username, streak, options) {
   const { excludedLabels } = parseExcludeDays(options?.exclude_days);
   const excludeNote =
     excludedLabels.length > 0
-      ? `<text x="247.5" y="186" class="exclude-note">Excluding ${excludedLabels.join(", ")}</text>`
+      ? `\n      <text x="247.5" y="186" class="exclude-note">Excluding ${excludedLabels.join(", ")}</text>`
       : "";
 
   const i18n = new I18n({
@@ -136,8 +136,7 @@ export function renderStreakCard(username, streak, options) {
         .stat { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle;${disableAnimations ? "" : " animation: fadein 0.6s forwards;"} }
         .label { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: ${disableAnimations ? "1" : "0"};${disableAnimations ? "" : " animation: fadein 0.8s forwards;"} }
         .range { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: ${disableAnimations ? "1" : "0"};${disableAnimations ? "" : " animation: fadein 1s forwards;"} }
-        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0.7; }
-        .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${accentColor}; text-anchor: middle; dominant-baseline: middle; filter: url(#glow);${disableAnimations ? "" : " animation: currstreak 0.6s forwards;"} }
+${excludeNote ? `        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0.7; }\n` : ""}        .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${accentColor}; text-anchor: middle; dominant-baseline: middle; filter: url(#glow);${disableAnimations ? "" : " animation: currstreak 0.6s forwards;"} }
         .ring { stroke: ${accentColor}; filter: url(#glow);${disableAnimations ? "" : " animation: glowPulse 2s infinite;"} }
         .divider { stroke: ${textColor}; stroke-opacity: 0.4; stroke-width: 1; }
       </style>
@@ -185,8 +184,7 @@ export function renderStreakCard(username, streak, options) {
         streak.longestStreakStart && streak.longestStreakEnd
           ? formatRange(streak.longestStreakStart, streak.longestStreakEnd)
           : ""
-      }</text>
-      ${excludeNote}
+      }</text>${excludeNote}
     </svg>
   `;
 }
