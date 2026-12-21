@@ -898,7 +898,7 @@ const streakCardLocales = {
     "pt-br": "Presente",
     np: "हाल",
     el: "Σήμερα",
-    ru: "Настоящее время",
+    ru: "сейчас",
     "uk-ua": "Тепер",
     id: "Sekarang",
     ml: "ഇപ്പോൾ",

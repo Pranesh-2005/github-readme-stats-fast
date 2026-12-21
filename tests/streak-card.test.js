@@ -1,5 +1,6 @@
 import { describe, it, expect } from "@jest/globals";
 import { renderStreakCard } from "../src/cards/streak-card.js";
+import { calculateStreaks } from "../src/fetchers/streak-fetcher.js";
 import { availableLocales, streakCardLocales } from "../src/translations.js";
 
 const sampleStreak = {
@@ -152,5 +153,30 @@ describe("renderStreakCard locale", () => {
       expect(streakCardLocales["streakcard.longeststreak"][locale]).toBeTruthy();
       expect(streakCardLocales["streakcard.present"][locale]).toBeTruthy();
     }
+  });
+});
+
+describe("renderStreakCard wide locales", () => {
+  const contributions = { "2023-11-20": 1, "2023-11-21": 1 };
+  const now = new Date("2026-12-20T12:00:00Z");
+  const dates = (locale) => calculateStreaks(contributions, "UTC", now, [], locale);
+
+  it("uses numeric months for wide locales and short months elsewhere", () => {
+    expect(dates("de").firstContribution).toBe("20.11.2023");
+    expect(dates("en").firstContribution).toBe("Nov 20, 2023");
+    expect(dates("fr").firstContribution).toBe("20 nov. 2023");
+  });
+
+  it("says сейчас in Russian", () => {
+    const svg = renderStreakCard("octocat", { ...mockStreak, firstContribution: "x" }, { locale: "ru" });
+    expect(svg).toContain("x - сейчас");
+  });
+
+  it("shrinks labels for ml and ja only, and sets rtl for ar ranges only", () => {
+    expect(renderStreakCard("o", mockStreak, { locale: "ml" })).toContain(".label { font-size: 12px; }");
+    expect(renderStreakCard("o", mockStreak, { locale: "ja" })).toContain(".label { font-size: 13px; }");
+    expect(renderStreakCard("o", mockStreak, { locale: "fr" })).not.toContain("font-size: 1");
+    expect(renderStreakCard("o", mockStreak, { locale: "ar" })).toContain('class="range" direction="rtl"');
+    expect(renderStreakCard("o", mockStreak, { locale: "fr" })).not.toContain("direction=");
   });
 });

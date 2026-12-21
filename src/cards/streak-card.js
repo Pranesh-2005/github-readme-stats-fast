@@ -6,6 +6,9 @@ import themes from "../../themes/index.js";
 // only a plain hex colour may style the accent (no arrays, no gradients)
 const validHex = (c) => (typeof c === "string" && isValidHexColor(c) ? c : undefined);
 
+// Labels in these locales are wider than their column at 14px.
+const SMALL_LABEL_SIZE = new Map([["ml", 12], ["ja", 13]]);
+
 /**
  * Render the streak card SVG.
  * @param {string} username - GitHub username
@@ -68,6 +71,10 @@ export function renderStreakCard(username, streak, options) {
     locale: typeof options.locale === "string" ? options.locale.toLowerCase() : "en",
     translations: streakCardLocales,
   });
+  // Arabic ranges need the right-to-left base direction, or the dates come out scrambled
+  const rtl = i18n.locale === "ar" ? ' direction="rtl"' : "";
+  const labelSize = SMALL_LABEL_SIZE.get(i18n.locale);
+
 
   const formatRange = (start, end) => {
     if (!start || !end) { return ""; }
@@ -139,7 +146,7 @@ export function renderStreakCard(username, streak, options) {
         .stat { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle;${disableAnimations ? "" : " animation: fadein 0.6s forwards;"} }
         .label { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: ${disableAnimations ? "1" : "0"};${disableAnimations ? "" : " animation: fadein 0.8s forwards;"} }
         .range { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: ${disableAnimations ? "1" : "0"};${disableAnimations ? "" : " animation: fadein 1s forwards;"} }
-${excludeNote ? `        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0.7; }\n` : ""}        .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${accentColor}; text-anchor: middle; dominant-baseline: middle; filter: url(#glow);${disableAnimations ? "" : " animation: currstreak 0.6s forwards;"} }
+${labelSize ? `        .label { font-size: ${labelSize}px; }\n` : ""}${excludeNote ? `        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; text-anchor: middle; opacity: 0.7; }\n` : ""}        .circle-label { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${accentColor}; text-anchor: middle; dominant-baseline: middle; filter: url(#glow);${disableAnimations ? "" : " animation: currstreak 0.6s forwards;"} }
         .ring { stroke: ${accentColor}; filter: url(#glow);${disableAnimations ? "" : " animation: glowPulse 2s infinite;"} }
         .divider { stroke: ${textColor}; stroke-opacity: 0.4; stroke-width: 1; }
       </style>
@@ -155,7 +162,7 @@ ${excludeNote ? `        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans
       <!-- Total Contributions -->
       <text x="95" y="${statsY}" class="stat">${streak.totalContributions.toLocaleString()}</text>
       <text x="95" y="${labelsY}" class="label">${i18n.t("streakcard.totalcontributions")}</text>
-      <text x="95" y="${rangeY}" class="range">${
+      <text x="95" y="${rangeY}" class="range"${rtl}>${
         streak.firstContribution ? `${streak.firstContribution} - ${i18n.t("streakcard.present")}` : ""
       }</text>
 
@@ -174,7 +181,7 @@ ${excludeNote ? `        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans
       <!-- Current Streak number -->
       <text x="247.5" y="${circleNumberY}" class="circle-label">${streak.currentStreak}</text>
       <text x="247.5" y="${circleLabelY}" class="label"  style="fill: ${accentColor}">${i18n.t("streakcard.currentstreak")}</text>
-      <text x="247.5" y="${circleRangeY}" class="range">${
+      <text x="247.5" y="${circleRangeY}" class="range"${rtl}>${
         streak.currentStreakStart && streak.currentStreakEnd
           ? formatRange(streak.currentStreakStart, streak.currentStreakEnd)
           : ""
@@ -183,7 +190,7 @@ ${excludeNote ? `        .exclude-note { font: 400 10px 'Segoe UI', Ubuntu, Sans
       <!-- Longest Streak -->
       <text x="400" y="${statsY}" class="stat">${streak.longestStreak}</text>
       <text x="400" y="${labelsY}" class="label">${i18n.t("streakcard.longeststreak")}</text>
-      <text x="400" y="${rangeY}" class="range">${
+      <text x="400" y="${rangeY}" class="range"${rtl}>${
         streak.longestStreakStart && streak.longestStreakEnd
           ? formatRange(streak.longestStreakStart, streak.longestStreakEnd)
           : ""
