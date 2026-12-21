@@ -35,16 +35,7 @@ export function renderStreakCard(username, streak, options) {
   const formatRange = (start, end) => {
     if (!start || !end) { return ""; }
     if (start === end) { return start; }
-    const parsedRadius = Number(options?.border_radius);
-  const borderRadius =
-    options?.border_radius !== undefined &&
-    options?.border_radius !== null &&
-    options?.border_radius !== "" &&
-    !Number.isNaN(parsedRadius)
-      ? parsedRadius
-      : 4.5;
-
-  return `${start} - ${end}`;
+    return `${start} - ${end}`;
   };
 
   // Move everything up since title is removed
@@ -63,14 +54,11 @@ export function renderStreakCard(username, streak, options) {
   const line1X = 171;       // Position of first vertical line (between Total and Current)
   const line2X = 324;       // Position of second vertical line (between Current and Longest)
   
-  const parsedRadius = Number(options?.border_radius);
-  const borderRadius =
-    options?.border_radius !== undefined &&
-    options?.border_radius !== null &&
-    options?.border_radius !== "" &&
-    !Number.isNaN(parsedRadius)
-      ? parsedRadius
-      : 4.5;
+  // Use the radius only if it is a finite number >= 0 (so 0 works); otherwise 4.5.
+  const radius = options?.border_radius;
+  const isNumeric = (typeof radius === "number" || typeof radius === "string") && String(radius).trim() !== "";
+  const parsedRadius = isNumeric ? Number(radius) : NaN;
+  const borderRadius = Number.isFinite(parsedRadius) && parsedRadius >= 0 ? parsedRadius : 4.5;
 
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
