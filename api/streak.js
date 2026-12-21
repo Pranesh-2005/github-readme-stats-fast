@@ -6,6 +6,7 @@ import { svgCacheGetOrSet } from "../src/common/svgCache.js";
 import { normalizeParams } from "../src/common/normalizeparam.js";
 import { fetchContributions, calculateStreaks, isValidTimeZone } from "../src/fetchers/streak-fetcher.js";
 import { microCache } from "../src/common/microCache.js";
+import { isLocaleAvailable } from "../src/translations.js";
 
 // Module scope so rotation survives across requests on a warm instance
 let tokenIndex = 0;
@@ -40,6 +41,7 @@ export default track("streak", async (req, res) => {
     ring_color,
     icon_color,
     exclude_days,
+    locale,
   } = req.query;
 
   res.setHeader("Content-Type", "image/svg+xml");
@@ -92,6 +94,18 @@ export default track("streak", async (req, res) => {
     );
   }
 
+  if (locale && (typeof locale !== "string" || !isLocaleAvailable(locale))) {
+    return res.send(
+      renderError("Something went wrong", "Language not found", {
+        title_color,
+        text_color,
+        bg_color,
+        border_color,
+        theme,
+      }),
+    );
+  }
+
   try {
     assertValidGithubParams({ username });
     const token = getNextToken();
@@ -110,7 +124,8 @@ export default track("streak", async (req, res) => {
     // The contributions are the same in every time zone, so fetch them once per user.
     const dataKey = `streak:${username}`;
     const contributions = await microCache(dataKey, () => fetchContributions(username, token));
-    const streak = calculateStreaks(contributions, timezone, new Date(), exclude_days);
+    const normalizedLocale = locale ? locale.toLowerCase() : undefined;
+    const streak = calculateStreaks(contributions, timezone, new Date(), exclude_days, normalizedLocale);
 
     // Streaks are pinned to a fixed 1 hour CDN cache; `cache_seconds` is
     // deliberately not honoured here.
@@ -129,6 +144,7 @@ export default track("streak", async (req, res) => {
       ring_color,
       icon_color,
       exclude_days,
+      locale: normalizedLocale,
     });
     const svgKey = `streak-svg:${dataKey}:${JSON.stringify(normalizedParams)}`;
     const svg = await svgCacheGetOrSet(svgKey, () =>
@@ -144,6 +160,7 @@ export default track("streak", async (req, res) => {
         ring_color,
         icon_color,
         exclude_days,
+        locale: normalizedLocale,
       })
     );
     return res.send(svg);

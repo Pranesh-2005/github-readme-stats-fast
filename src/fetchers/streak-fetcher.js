@@ -90,18 +90,34 @@ async function fetchAllYearsCalendar(username, years, token) {
   return contributions;
 }
 
+const LOCALE_TO_BCP47 = {
+  cn: "zh-CN",
+  kr: "ko-KR",
+  np: "ne-NP",
+  se: "sv-SE",
+  my: "ms-MY", // "my" is Malay in translations.js, not Burmese
+  en: "en-US",
+};
+
 /**
  * Format a date for display (YYYY-MM-DD to "MMM D" or "MMM D, YYYY").
  */
-function formatDateForDisplay(dateString, includeYear = false) {
+function formatDateForDisplay(dateString, includeYear = false, locale = "en") {
   if (!dateString) return "";
   const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
+  const normalized = (locale || "en").toLowerCase();
+  const bcp47 = LOCALE_TO_BCP47[normalized] || locale || "en-US";
+  const options = {
     timeZone: "UTC",
     month: "short",
     day: "numeric",
     ...(includeYear ? { year: "numeric" } : {}),
-  });
+  };
+  try {
+    return date.toLocaleDateString(bcp47, options);
+  } catch {
+    return date.toLocaleDateString("en-US", options);
+  }
 }
 
 /**
@@ -177,6 +193,7 @@ function isConsecutiveWithExclusions(prevDate, currDate, excludedIndices) {
  * @param {string} [timeZone] IANA time zone name.
  * @param {Date} [now] Reference timestamp for "today".
  * @param {string | string[]} [excludeDays] Weekday names to exclude from streak calculations.
+ * @param {string} [locale] Locale used only to format the displayed dates.
  * @returns {{
  *   currentStreak: number,
  *   longestStreak: number,
@@ -193,6 +210,7 @@ export function calculateStreaks(
   timeZone = "UTC",
   now = new Date(),
   excludeDays = [],
+  locale = "en",
 ) {
   const { excludedIndices } = parseExcludeDays(excludeDays);
   const dates = Object.keys(contributions).sort();
@@ -295,11 +313,11 @@ export function calculateStreaks(
     currentStreak,
     longestStreak,
     totalContributions,
-    firstContribution: formatDateForDisplay(firstContribution, true),
-    currentStreakStart: formatDateForDisplay(currentStreakStart, true),
-    currentStreakEnd: formatDateForDisplay(currentStreakEnd),
-    longestStreakStart: formatDateForDisplay(longestStreakStart, true),
-    longestStreakEnd: formatDateForDisplay(longestStreakEnd, longestEndIncludeYear),
+    firstContribution: formatDateForDisplay(firstContribution, true, locale),
+    currentStreakStart: formatDateForDisplay(currentStreakStart, true, locale),
+    currentStreakEnd: formatDateForDisplay(currentStreakEnd, false, locale),
+    longestStreakStart: formatDateForDisplay(longestStreakStart, true, locale),
+    longestStreakEnd: formatDateForDisplay(longestStreakEnd, longestEndIncludeYear, locale),
   };
 }
 

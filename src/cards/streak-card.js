@@ -1,4 +1,6 @@
+import { I18n } from "../common/I18n.js";
 import { getCardColors, isValidHexColor, parseExcludeDays } from "../common/utils.js";
+import { streakCardLocales } from "../translations.js";
 import themes from "../../themes/index.js";
 
 /**
@@ -23,7 +25,8 @@ import themes from "../../themes/index.js";
  *   border_color?: string,
  *   ring_color?: string,
  *   icon_color?: string,
- *   exclude_days?: string | string[]
+ *   exclude_days?: string | string[],
+ *   locale?: string
  * }} options - Card customization options
  * @returns {string} SVG card markup
  */
@@ -57,6 +60,11 @@ export function renderStreakCard(username, streak, options) {
     excludedLabels.length > 0
       ? `<text x="247.5" y="186" class="exclude-note">Excluding ${excludedLabels.join(", ")}</text>`
       : "";
+
+  const i18n = new I18n({
+    locale: typeof options.locale === "string" ? options.locale.toLowerCase() : "en",
+    translations: streakCardLocales,
+  });
 
   const formatRange = (start, end) => {
     if (!start || !end) { return ""; }
@@ -144,9 +152,9 @@ export function renderStreakCard(username, streak, options) {
 
       <!-- Total Contributions -->
       <text x="95" y="${statsY}" class="stat">${streak.totalContributions.toLocaleString()}</text>
-      <text x="95" y="${labelsY}" class="label">Total Contributions</text>
+      <text x="95" y="${labelsY}" class="label">${i18n.t("streakcard.totalcontributions")}</text>
       <text x="95" y="${rangeY}" class="range">${
-        streak.firstContribution ? `${streak.firstContribution} - Present` : ""
+        streak.firstContribution ? `${streak.firstContribution} - ${i18n.t("streakcard.present")}` : ""
       }</text>
 
       <!-- Current Streak with glowing circle -->
@@ -163,7 +171,7 @@ export function renderStreakCard(username, streak, options) {
 
       <!-- Current Streak number -->
       <text x="247.5" y="${circleNumberY}" class="circle-label">${streak.currentStreak}</text>
-      <text x="247.5" y="${circleLabelY}" class="label"  style="fill: ${accentColor}">Current Streak</text>
+      <text x="247.5" y="${circleLabelY}" class="label"  style="fill: ${accentColor}">${i18n.t("streakcard.currentstreak")}</text>
       <text x="247.5" y="${circleRangeY}" class="range">${
         streak.currentStreakStart && streak.currentStreakEnd
           ? formatRange(streak.currentStreakStart, streak.currentStreakEnd)
@@ -172,7 +180,7 @@ export function renderStreakCard(username, streak, options) {
 
       <!-- Longest Streak -->
       <text x="400" y="${statsY}" class="stat">${streak.longestStreak}</text>
-      <text x="400" y="${labelsY}" class="label">Longest Streak</text>
+      <text x="400" y="${labelsY}" class="label">${i18n.t("streakcard.longeststreak")}</text>
       <text x="400" y="${rangeY}" class="range">${
         streak.longestStreakStart && streak.longestStreakEnd
           ? formatRange(streak.longestStreakStart, streak.longestStreakEnd)
