@@ -525,4 +525,22 @@ describe("Colour params cannot inject markup or crash the handler", () => {
     expect(isErrorCard(out)).toBe(false);
     expect(out).toContain("stroke: orange");
   });
+
+describe("Repeated locale", () => {
+  it.each([
+    ["stats", () => statsApi],
+    ["top-langs", () => topLangsApi],
+    ["pin", () => pinApi],
+    ["gist", () => gistApi],
+    ["wakatime", () => wakatimeApi],
+  ])("shows an error card instead of throwing on %s", async (_, api) => {
+    const out = await faker(api(), {
+      username: uniq("loc"),
+      repo: "r",
+      id: "1",
+      locale: ["fr", "de"],
+    });
+    expect(out).toMatch(/(Language|Locale) not found/);
+  });
+});
 });
