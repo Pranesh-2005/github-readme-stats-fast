@@ -15,6 +15,11 @@
 > This is [Github Readme Stats](https://github.com/anuraghazra/github-readme-stats) Version with Extra Streak Card and Svg caching.
 
 <p align="center">
+  <b>⭐ If these cards are on your profile, please star this repo.</b><br/>
+  It is free and runs on free servers; stars help more people find it.
+</p>
+
+<p align="center">
   <a href="https://vercel.com?utm_source=github_readme_stats_team&utm_campaign=oss">
     <img src="./powered-by-vercel.svg"/>
   </a>
@@ -117,7 +122,7 @@ You can pass a query parameter `&hide=` to hide any specific stats with comma-se
 > Options: `&hide=stars,commits,prs,issues,contribs`
 
 ```md
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=pranesh-2005&hide=contribs,prs)
+[![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=pranesh-2005&hide=contribs,prs)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Showing additional individual stats
@@ -127,7 +132,7 @@ You can pass a query parameter `&show=` to show any specific additional stats wi
 > Options: `&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage`
 
 ```md
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=pranesh-2005&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage)
+[![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=pranesh-2005&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Showing icons
@@ -135,7 +140,7 @@ You can pass a query parameter `&show=` to show any specific additional stats wi
 To enable icons, you can pass `&show_icons=true` in the query param, like so:
 
 ```md
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true)
+[![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Themes
@@ -145,7 +150,7 @@ With inbuilt themes, you can customize the look of the card without doing any [m
 Use `&theme=THEME_NAME` parameter like so :
 
 ```md
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=radical)
+[![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=radical)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 #### All inbuilt themes
@@ -158,8 +163,8 @@ You can look at a preview for [all available themes](themes/README.md) or checko
 
 #### Responsive Card Theme
 
-[![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#responsive-card-theme#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#responsive-card-theme#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#responsive-card-theme#gh-light-mode-only)
 
 Since GitHub will re-upload the cards and serve them from their [CDN](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls), we can not infer the browser/GitHub theme on the server side. There are, however, four methods you can use to create dynamics themes on the client side.
 
@@ -168,7 +173,7 @@ Since GitHub will re-upload the cards and serve them from their [CDN](https://do
 We have included a `transparent` theme that has a transparent background. This theme is optimized to look good on GitHub's dark and light default themes. You can enable this theme using the `&theme=transparent` parameter like so:
 
 ```md
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=transparent)
+[![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=transparent)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 <details>
@@ -183,7 +188,7 @@ We have included a `transparent` theme that has a transparent background. This t
 You can use the `bg_color` parameter to make any of [the available themes](themes/README.md) transparent. This is done by setting the `bg_color` to a color with a transparent alpha channel (i.e. `bg_color=00000000`):
 
 ```md
-![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&bg_color=00000000)
+[![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&bg_color=00000000)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 <details>
@@ -198,15 +203,15 @@ You can use the `bg_color` parameter to make any of [the available themes](theme
 You can use [GitHub's theme context](https://github.blog/changelog/2021-11-24-specify-theme-context-for-images-in-markdown/) tags to switch the theme based on the user GitHub theme automatically. This is done by appending `#gh-dark-mode-only` or `#gh-light-mode-only` to the end of an image URL. This tag will define whether the image specified in the markdown is only shown to viewers using a light or a dark GitHub theme:
 
 ```md
-[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=default#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#gh-light-mode-only)
 ```
 
 <details>
 <summary>:eyes: Show example</summary>
 
-[![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-dark-mode-only)
-[![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats#gh-light-mode-only)
+[![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#gh-dark-mode-only)
+[![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#gh-light-mode-only)
 
 </details>
 
@@ -215,6 +220,7 @@ You can use [GitHub's theme context](https://github.blog/changelog/2021-11-24-sp
 You can use [GitHub's new media feature](https://github.blog/changelog/2022-05-19-specify-theme-context-for-images-in-markdown-beta/) in HTML to specify whether to display images for light or dark themes. This is done using the HTML `<picture>` element in combination with the `prefers-color-scheme` media feature.
 
 ```html
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
 <picture>
   <source
     srcset="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark"
@@ -226,6 +232,7 @@ You can use [GitHub's new media feature](https://github.blog/changelog/2022-05-1
   />
   <img src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true" />
 </picture>
+</a>
 ```
 
 <details>
@@ -414,7 +421,7 @@ Copy-paste this code into your readme and change the links.
 Endpoint: `api/pin?username=Pranesh-2005&repo=github-readme-stats`
 
 ```md
-[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Options
@@ -487,7 +494,7 @@ Copy-paste this code into your readme and change the links.
 Endpoint: `api/top-langs?username=Pranesh-2005`
 
 ```md
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Options
@@ -528,7 +535,7 @@ By default, only the byte count is used for determining the languages percentage
 *   `&size_weight=0&count_weight=1` - Orders by repo count
 
 ```md
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&size_weight=0.5&count_weight=0.5)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&size_weight=0.5&count_weight=0.5)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Exclude individual repositories
@@ -536,7 +543,7 @@ By default, only the byte count is used for determining the languages percentage
 You can use the `&exclude_repo=repo1,repo2` parameter to exclude individual repositories.
 
 ```md
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&exclude_repo=github-readme-stats,Pranesh-2005.github.io)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&exclude_repo=github-readme-stats,Pranesh-2005.github.io)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Hide individual languages
@@ -544,7 +551,7 @@ You can use the `&exclude_repo=repo1,repo2` parameter to exclude individual repo
 You can use `&hide=language1,language2` parameter to hide individual languages.
 
 ```md
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&hide=javascript,html)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&hide=javascript,html)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Show more languages
@@ -552,7 +559,7 @@ You can use `&hide=language1,language2` parameter to hide individual languages.
 You can use the `&langs_count=` option to increase or decrease the number of languages shown on the card. Valid values are integers between 1 and 20 (inclusive). By default it was set to `5` for `normal` & `donut` and `6` for other layouts.
 
 ```md
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&langs_count=8)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&langs_count=8)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Compact Language Card Layout
@@ -560,7 +567,7 @@ You can use the `&langs_count=` option to increase or decrease the number of lan
 You can use the `&layout=compact` option to change the card design.
 
 ```md
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Donut Chart Language Card Layout
@@ -568,7 +575,7 @@ You can use the `&layout=compact` option to change the card design.
 You can use the `&layout=donut` option to change the card design.
 
 ```md
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Donut Vertical Chart Language Card Layout
@@ -576,7 +583,7 @@ You can use the `&layout=donut` option to change the card design.
 You can use the `&layout=donut-vertical` option to change the card design.
 
 ```md
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut-vertical)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=donut-vertical)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Pie Chart Language Card Layout
@@ -584,7 +591,7 @@ You can use the `&layout=donut-vertical` option to change the card design.
 You can use the `&layout=pie` option to change the card design.
 
 ```md
-[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=pie)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=pie)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Hide Progress Bars
@@ -592,7 +599,7 @@ You can use the `&layout=pie` option to change the card design.
 You can use the `&hide_progress=true` option to hide the percentages and the progress bars (layout will be automatically set to `compact`).
 
 ```md
-![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&hide_progress=true)
+[![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&hide_progress=true)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Demo
@@ -605,15 +612,15 @@ You can use the `&hide_progress=true` option to hide the percentages and the pro
 
 *   Donut Chart layout
 
-[![Top Langs](.github/cards/top-langs-donut.svg)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](.github/cards/top-langs-donut.svg)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 
 *   Donut Vertical Chart layout
 
-[![Top Langs](.github/cards/top-langs-donut-vertical.svg)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](.github/cards/top-langs-donut-vertical.svg)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 
 *   Pie Chart layout
 
-[![Top Langs](.github/cards/top-langs-pie.svg)](https://github.com/Pranesh-2005/github-readme-stats)
+[![Top Langs](.github/cards/top-langs-pie.svg)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 
 *   Hidden progress bars
 
@@ -651,7 +658,7 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 
 ![Harlok's WakaTime stats](.github/cards/wakatime.svg)
 
-![Harlok's WakaTime stats](https://github-readme-stats.vercel.app/api/wakatime?username=PraneshJs&hide_progress=true)
+![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs&hide_progress=true)
 
 *   Compact layout
 
@@ -740,10 +747,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 ### Stats and top languages cards
 
 ```html
-<a href="https://github.com/Pranesh-2005/github-readme-stats">
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img height=200 align="center" src="https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005" />
 </a>
-<a href="https://github.com/Pranesh-2005/convoychat">
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img height=200 align="center" src="https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&layout=compact&langs_count=8&card_width=320" />
 </a>
 ```
@@ -763,7 +770,7 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 ### Pinning repositories
 
 ```html
-<a href="https://github.com/Pranesh-2005/github-readme-stats">
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats-fast" />
 </a>
 <a href="https://github.com/Pranesh-2005/convoychat">
