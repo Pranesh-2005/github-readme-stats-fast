@@ -8,6 +8,10 @@
 > This is a version of [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) with an extra Streak Card and SVG caching.
 
 <p align="center">
+  <b>Used by 10,000+ developers</b> (counted since Nov 2026), about 3,000 every day.
+</p>
+
+<p align="center">
   <b>⭐ If these cards are on your profile, please star this repo.</b><br/>
   It is free and runs on free servers; stars help more people find it.
 </p>
