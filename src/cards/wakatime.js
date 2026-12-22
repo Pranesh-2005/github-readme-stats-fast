@@ -4,6 +4,7 @@ import { createProgressNode } from "../common/createProgressNode.js";
 import { I18n } from "../common/I18n.js";
 import {
   clampValue,
+  encodeHTML,
   flexLayout,
   getCardColors,
   lowercaseTrim,
@@ -47,6 +48,10 @@ const noCodingActivityNode = ({ color, text }) => {
  * @param {"time" | "percent"} args.display_format The display format of the language node.
  * @returns {string} The formatted language value.
  */
+// Language data can come from any server via `api_domain`, so escape it before it goes into the SVG.
+const esc = (value) =>
+  encodeHTML(String(value)).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
 const formatLanguageValue = ({ display_format, lang }) => {
   return display_format === "percent"
     ? `${lang.percent.toFixed(2).toString()} %`
@@ -71,7 +76,7 @@ const createCompactLangNode = ({ lang, x, y, display_format }) => {
     <g transform="translate(${x}, ${y})">
       <circle cx="5" cy="6" r="5" fill="${color}" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        ${lang.name} - ${value}
+        ${esc(lang.name)} - ${esc(value)}
       </text>
     </g>
   `;
@@ -350,9 +355,9 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
       items: filteredLanguages.length
         ? filteredLanguages.map((language, index) => {
             return createTextNode({
-              id: language.name,
-              label: language.name,
-              value: formatLanguageValue({ display_format, lang: language }),
+              id: esc(language.name),
+              label: esc(language.name),
+              value: esc(formatLanguageValue({ display_format, lang: language })),
               index,
               percent: language.percent,
               // @ts-ignore

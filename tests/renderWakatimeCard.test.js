@@ -89,4 +89,17 @@ describe("Test Render WakaTime Card", () => {
     });
     expect(card).toMatchSnapshot();
   });
+
+  it("should escape language data from the WakaTime server", () => {
+    const evil = '<script>alert(1)</script>"onload="x';
+    const data = {
+      ...wakaTimeData.data,
+      languages: [{ ...wakaTimeData.data.languages[0], name: evil, text: evil }],
+    };
+    for (const layout of [undefined, "compact"]) {
+      const card = renderWakatimeCard(data, { layout });
+      expect(card).not.toContain("<script");
+      expect(card).not.toContain('"onload');
+    }
+  });
 });
