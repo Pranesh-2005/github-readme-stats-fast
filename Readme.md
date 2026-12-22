@@ -1,18 +1,11 @@
+<h2 align="center">GitHub Readme Stats Fast</h2>
 <p align="center">
- <h2 align="center">GitHub Readme Stats Fast</h2>
- <p align="center">
-  This is 
-  <a href="https://github.com/anuraghazra/github-readme-stats">
-    <b>anuraghazra</b>
-  </a>'s GitHub Readme Stats Version with Extra Streak Card!
+  A faster version of <a href="https://github.com/anuraghazra/github-readme-stats"><b>anuraghazra</b></a>'s GitHub Readme Stats, with an extra Streak Card!
 </p>
-
-</p>
- <p align="center">Get dynamically generated GitHub stats on your READMEs!</p>
-</p>
+<p align="center">Get dynamically generated GitHub stats on your READMEs!</p>
 
 > [!NOTE]\
-> This is [Github Readme Stats](https://github.com/anuraghazra/github-readme-stats) Version with Extra Streak Card and Svg caching.
+> This is a version of [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) with an extra Streak Card and SVG caching.
 
 <p align="center">
   <b>⭐ If these cards are on your profile, please star this repo.</b><br/>
@@ -30,7 +23,6 @@
 
 <p align="center">
   <a href="#all-demos">View Demo</a>
-  ·
 </p>
 
 <details>
@@ -43,9 +35,9 @@
     - [Themes](#themes)
     - [Customization](#customization)
 - [GitHub Streak Card](#github-streak-card)
-    - [Usage](#usage-st)
-    - [Options](#options-st)
-    - [Demo](#demo-st)
+    - [Usage](#streak-card-usage)
+    - [Options](#streak-card-options)
+    - [Demo](#streak-card-demo)
     - [How streaks are calculated](#how-streaks-are-calculated)
 - [GitHub Extra Pins](#github-extra-pins)
     - [Usage](#usage)
@@ -79,7 +71,6 @@
   - [On Vercel](#on-vercel)
     - [:film\_projector: Check Out Step By Step Video Tutorial By @codeSTACKr](#film_projector-check-out-step-by-step-video-tutorial-by-codestackr)
   - [On other platforms](#on-other-platforms)
-  - [Disable rate limit protections](#disable-rate-limit-protections)
   - [Keep your fork up to date](#keep-your-fork-up-to-date)
 - [:sparkling\_heart: Support the project](#sparkling_heart-support-the-project)
 </details>
@@ -159,14 +150,14 @@ GitHub Readme Stats comes with several built-in themes (e.g. `dark`, `radical`, 
 
 <img src="https://res.cloudinary.com/anuraghazra/image/upload/v1595174536/grs-themes_l4ynja.png" alt="GitHub Readme Stats Themes" width="600px"/>
 
-You can look at a preview for [all available themes](themes/README.md) or checkout the [theme config file](themes/index.js). Please note that we paused the addition of new themes to decrease maintenance efforts; all pull requests related to new themes will be closed.
+You can look at a preview for [all available themes](themes/README.md) or check out the [theme config file](themes/index.js). Please note that we paused the addition of new themes to decrease maintenance efforts; all pull requests related to new themes will be closed.
 
 #### Responsive Card Theme
 
 [![Pranesh's GitHub stats-Dark](.github/cards/stats-show-icons-dark.svg#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#responsive-card-theme#gh-dark-mode-only)
 [![Pranesh's GitHub stats-Light](.github/cards/stats-show-icons-default.svg#gh-light-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#responsive-card-theme#gh-light-mode-only)
 
-Since GitHub will re-upload the cards and serve them from their [CDN](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls), we can not infer the browser/GitHub theme on the server side. There are, however, four methods you can use to create dynamics themes on the client side.
+Since GitHub will re-upload the cards and serve them from their [CDN](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls), we cannot infer the browser/GitHub theme on the server side. There are, however, four methods you can use to create dynamic themes on the client side.
 
 ##### Use the transparent theme
 
@@ -183,9 +174,9 @@ We have included a `transparent` theme that has a transparent background. This t
 
 </details>
 
-##### Add transparent alpha channel to a themes bg\_color
+##### Add transparent alpha channel to a theme's bg\_color
 
-You can use the `bg_color` parameter to make any of [the available themes](themes/README.md) transparent. This is done by setting the `bg_color` to a color with a transparent alpha channel (i.e. `bg_color=00000000`):
+You can use the `bg_color` parameter to make any of [the available themes](themes/README.md) transparent. This is done by setting the `bg_color` to a color with a transparent alpha channel (e.g. `bg_color=00000000`):
 
 ```md
 [![Pranesh's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&bg_color=00000000)](https://github.com/Pranesh-2005/github-readme-stats-fast)
@@ -200,7 +191,7 @@ You can use the `bg_color` parameter to make any of [the available themes](theme
 
 ##### Use GitHub's theme context tag
 
-You can use [GitHub's theme context](https://github.blog/changelog/2021-11-24-specify-theme-context-for-images-in-markdown/) tags to switch the theme based on the user GitHub theme automatically. This is done by appending `#gh-dark-mode-only` or `#gh-light-mode-only` to the end of an image URL. This tag will define whether the image specified in the markdown is only shown to viewers using a light or a dark GitHub theme:
+You can use [GitHub's theme context](https://github.blog/changelog/2021-11-24-specify-theme-context-for-images-in-markdown/) tags to switch the theme based on the user's GitHub theme automatically. This is done by appending `#gh-dark-mode-only` or `#gh-light-mode-only` to the end of an image URL. This tag will define whether the image specified in the markdown is only shown to viewers using a light or a dark GitHub theme:
 
 ```md
 [![Pranesh's GitHub stats-Dark](https://github-readme-stats-fast.vercel.app/api?username=Pranesh-2005&show_icons=true&theme=dark#gh-dark-mode-only)](https://github.com/Pranesh-2005/github-readme-stats-fast#gh-dark-mode-only)
@@ -262,13 +253,13 @@ You can customize the appearance of all your cards however you wish with URL par
 | --- | --- | --- | --- |
 | `title_color` | Card's title color. | string (hex color) | `2f80ed` |
 | `text_color` | Body text color. | string (hex color) | `434d58` |
-| `icon_color` | Icons color if available. | string (hex color) | `4c71f2` |
+| `icon_color` | Icon color, if the card has icons. | string (hex color) | `4c71f2` |
 | `border_color` | Card's border color. Does not apply when `hide_border` is enabled. | string (hex color) | `e4e2e2` |
 | `bg_color` | Card's background color. | string (hex color or a gradient in the form of *angle,start,end*) | `fffefe` |
 | `hide_border` | Hides the card's border. | boolean | `false` |
 | `theme` | Name of the theme, choose from [all available themes](themes/README.md). | enum | `default` |
 | `cache_seconds` | Sets the stats card cache duration in seconds (min: 43200, max: 172800). The other card endpoints use fixed durations listed above. | integer | `86400` |
-| `locale` | Sets the language in the card, you can check full list of available locales [here](#available-locales). | enum | `en` |
+| `locale` | Sets the language of the card. See the [full list of available locales](#available-locales). | enum | `en` |
 | `border_radius` | Corner rounding on the card. | number | `4.5` |
 
 ##### Gradient in bg\_color
@@ -351,7 +342,7 @@ If we don't support your language, please consider contributing! You can find mo
 | `text_bold` | Uses bold text. | boolean | `true` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
 | `ring_color` | Color of the rank circle. | string (hex color) | `2f80ed` |
-| `number_format` | Switches between two available formats for displaying the card values `short` (i.e. `6.6k`) and `long` (i.e. `6626`). | enum | `short` |
+| `number_format` | Switches between two available formats for displaying the card values: `short` (e.g. `6.6k`) and `long` (e.g. `6626`). | enum | `short` |
 | `show` | Shows [additional items](#showing-additional-individual-stats) on stats card (i.e. `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` or `prs_merged_percentage`). | string (comma-separated values) | `null` |
 
 > [!NOTE]\
@@ -362,7 +353,7 @@ If we don't support your language, please consider contributing! You can find mo
 
 The GitHub Streak Card displays your current and longest contribution streaks on GitHub.
 
-## Usage-st
+## Streak card usage
 
 Change the `?username=` value to your GitHub username.
 
@@ -370,19 +361,19 @@ Change the `?username=` value to your GitHub username.
 [![GitHub Streak](https://github-readme-stats-fast.vercel.app/api/streak?username=pranesh-2005)](https://github.com/pranesh-2005/github-readme-stats-fast)
 ```
 
-## Options-st
+## Streak card options
 
-You can customize the appearance of the streak card using the `theme` parameter.
+You can customize the streak card with the options below.
 
 | Name   | Description                | Type   | Default value |
 |--------|----------------------------|--------|--------------|
-| theme  | Name of the card theme. Choose from [all available themes](#themes). | enum   | default      |
+| `theme` | Name of the card theme. Choose from [all available themes](#themes). | enum | `default` |
 | `border_radius` | Corner rounding on the card. | number | `4.5` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
 | `ring_color` | Color of the ring, the fire icon and the "Current Streak" label. | string (hex color) | the theme's `icon_color`, or `orange` on the default theme |
 | `icon_color` | Accent color used when `ring_color` is not set. | string (hex color) | the theme's `icon_color` |
 | `exclude_days` | Comma-separated three-letter English weekday names to exclude from streak calculations (e.g. `Sat,Sun`). | string (comma-separated values) | `null` |
-| `locale` | Sets the language of the card labels and dates, you can check full list of available locales [here](#available-locales). | enum | `en` |
+| `locale` | Sets the language of the card labels and dates. See the [full list of available locales](#available-locales). | enum | `en` |
 
 Named themes use their own `icon_color` for the ring, fire icon and "Current Streak" label; the `default` theme keeps orange.
 
@@ -392,7 +383,7 @@ Named themes use their own `icon_color` for the ring, fire icon and "Current Str
 [![GitHub Streak](https://github-readme-stats-fast.vercel.app/api/streak?username=pranesh-2005&theme=radical)](https://github.com/pranesh-2005/github-readme-stats-fast)
 ```
 
-## Demo-st
+## Streak card demo
 
 ![GitHub Streak](.github/cards/streak.svg)
 
@@ -410,18 +401,18 @@ Named themes use their own `icon_color` for the ring, fire icon and "Current Str
 
 # GitHub Extra Pins
 
-GitHub extra pins allow you to pin more than 6 repositories in your profile using a GitHub readme profile.
+GitHub extra pins allow you to pin more than 6 repositories on your GitHub profile README.
 
 Yay! You are no longer limited to 6 pinned repositories.
 
 ### Usage
 
-Copy-paste this code into your readme and change the links.
+Copy-paste this code into your README and change the links.
 
-Endpoint: `api/pin?username=Pranesh-2005&repo=github-readme-stats`
+Endpoint: `api/pin?username=Pranesh-2005&repo=github-readme-stats-fast`
 
 ```md
-[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats)](https://github.com/Pranesh-2005/github-readme-stats-fast)
+[![Readme Card](https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats-fast)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Options
@@ -437,19 +428,19 @@ You can customize the appearance and behavior of the pinned repository card usin
 
 ![Readme Card](.github/cards/pin-github-readme-stats.svg)
 
-Use `show_owner` query option to include the repo's owner username
+Use the `show_owner` query option to include the repo's owner username.
 
 ![Readme Card](.github/cards/pin-github-readme-stats-show-owner.svg)
 
 # GitHub Gist Pins
 
-GitHub gist pins allow you to pin gists in your GitHub profile using a GitHub readme profile.
+GitHub gist pins allow you to pin gists on your GitHub profile README.
 
 ### Usage
 
-Copy-paste this code into your readme and change the links.
+Copy-paste this code into your README and change the links.
 
-Endpoint: `api/gist?id=bbfce31e0217a3689c8d961a356cb10d`
+Endpoint: `api/gist?id=1345eef09799d4e6ac4c9cce08805875`
 
 ```md
 [![Gist Card](https://github-readme-stats-fast.vercel.app/api/gist?id=1345eef09799d4e6ac4c9cce08805875)](https://gist.github.com/pranesh-2005/1345eef09799d4e6ac4c9cce08805875/)
@@ -467,7 +458,7 @@ You can customize the appearance and behavior of the gist card using the [common
 
 ![Gist Card](.github/cards/gist.svg)
 
-Use `show_owner` query option to include the gist's owner username
+Use the `show_owner` query option to include the gist's owner username.
 
 ![Gist Card](.github/cards/gist-show-owner.svg)
 
@@ -479,17 +470,17 @@ The top languages card shows a GitHub user's most frequently used languages.
 > By default, the language card shows language results only from public repositories. To include languages used in private repositories, you should [deploy your own instance](#deploy-on-your-own) using your own GitHub API token.
 
 > [!NOTE]\
-> Top Languages does not indicate the user's skill level or anything like that; it's a GitHub metric to determine which languages have the most code on GitHub. It is a new feature of github-readme-stats-fast.
+> Top Languages does not indicate the user's skill level or anything like that; it's a GitHub metric to determine which languages have the most code on GitHub.
 
 > [!WARNING]\
-> This card shows language usage only inside your own non-forked repositories, not depending on who the author of the commits is. It does not include your contributions into another users/organizations repositories. Currently there are no way to get this data from GitHub API. If you want this behavior to be improved you can support [this feature request](https://github.com/orgs/community/discussions/18230) created by [@rickstaa](https://github.com/rickstaa) inside GitHub Community.
+> This card shows language usage only inside your own non-forked repositories, not depending on who the author of the commits is. It does not include your contributions to other users' or organizations' repositories. Currently, there is no way to get this data from the GitHub API. If you want this behavior to be improved you can support [this feature request](https://github.com/orgs/community/discussions/18230) created by [@rickstaa](https://github.com/rickstaa) inside GitHub Community.
 
 > [!WARNING]\
-> Currently this card shows data only about first 100 repositories. This is because GitHub API limitations which cause downtimes of public instances. In future this behavior will be improved by releasing GitHub action or providing environment variables for user's own instances.
+> Currently, this card shows data only about the first 100 repositories. This is because of GitHub API limitations that cause downtime on public instances. In the future, this behavior will be improved by releasing a GitHub Action or providing environment variables for user's own instances.
 
 ### Usage
 
-Copy-paste this code into your readme and change the links.
+Copy-paste this code into your README and change the links.
 
 Endpoint: `api/top-langs?username=Pranesh-2005`
 
@@ -503,7 +494,7 @@ You can customize the appearance and behavior of the top languages card using th
 
 | Name | Description | Type | Default value |
 | --- | --- | --- | --- |
-| `hide` | Hides the [specified languages](#hide-individual-languages) from card. | string (comma-separated values) | `null` |
+| `hide` | Hides the [specified languages](#hide-individual-languages) from the card. | string (comma-separated values) | `null` |
 | `hide_title` | Hides the title of your card. | boolean | `false` |
 | `layout` | Switches between five available layouts `normal` & `compact` & `donut` & `donut-vertical` & `pie`. | enum | `normal` |
 | `card_width` | Sets the card's width manually. | number | `300` |
@@ -512,27 +503,27 @@ You can customize the appearance and behavior of the top languages card using th
 | `custom_title` | Sets a custom title for the card. | string | `Most Used Languages` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
 | `hide_progress` | Uses the compact layout option, hides percentages, and removes the bars. | boolean | `false` |
-| `size_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | integer | `1` |
-| `count_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | integer | `0` |
+| `size_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | number | `1` |
+| `count_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | number | `0` |
 
 > [!WARNING]\
 > Language names should be URI-escaped, as specified in [Percent Encoding](https://en.wikipedia.org/wiki/Percent-encoding)
-> (i.e: `c++` should become `c%2B%2B`, `jupyter notebook` should become `jupyter%20notebook`, etc.) You can use
+> (e.g. `c++` should become `c%2B%2B`, `jupyter notebook` should become `jupyter%20notebook`, etc.) You can use
 > [urlencoder.org](https://www.urlencoder.org/) to help you do this automatically.
 
 ### Language stats algorithm
 
-We use the following algorithm to calculate the languages percentages on the language card:
+We use the following algorithm to calculate the language percentages on the language card:
 
 ```js
 ranking_index = (byte_count ^ size_weight) * (repo_count ^ count_weight)
 ```
 
-By default, only the byte count is used for determining the languages percentages shown on the language card (i.e. `size_weight=1` and `count_weight=0`). You can, however, use the `&size_weight=` and `&count_weight=` options to weight the language usage calculation. The values must be positive real numbers. [More details about the algorithm can be found here](https://github.com/Pranesh-2005/github-readme-stats/issues/1600#issuecomment-1046056305).
+By default, only the byte count is used for determining the language percentages shown on the language card (i.e. `size_weight=1` and `count_weight=0`). You can, however, use the `&size_weight=` and `&count_weight=` options to weight the language usage calculation. The values must be positive real numbers. [More details about the algorithm can be found here](https://github.com/anuraghazra/github-readme-stats/issues/1600#issuecomment-1046056305).
 
 *   `&size_weight=1&count_weight=0` - *(default)* Orders by byte count.
-*   `&size_weight=0.5&count_weight=0.5` - *(recommended)* Uses both byte and repo count for ranking
-*   `&size_weight=0&count_weight=1` - Orders by repo count
+*   `&size_weight=0.5&count_weight=0.5` - *(recommended)* Uses both byte and repo count for ranking.
+*   `&size_weight=0&count_weight=1` - Orders by repo count.
 
 ```md
 [![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&size_weight=0.5&count_weight=0.5)](https://github.com/Pranesh-2005/github-readme-stats-fast)
@@ -556,7 +547,7 @@ You can use `&hide=language1,language2` parameter to hide individual languages.
 
 ### Show more languages
 
-You can use the `&langs_count=` option to increase or decrease the number of languages shown on the card. Valid values are integers between 1 and 20 (inclusive). By default it was set to `5` for `normal` & `donut` and `6` for other layouts.
+You can use the `&langs_count=` option to increase or decrease the number of languages shown on the card. Valid values are integers between 1 and 20 (inclusive). By default, it is set to `5` for `normal` & `donut` and `6` for other layouts.
 
 ```md
 [![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=Pranesh-2005&langs_count=8)](https://github.com/Pranesh-2005/github-readme-stats-fast)
@@ -629,12 +620,12 @@ You can use the `&hide_progress=true` option to hide the percentages and the pro
 # WakaTime Stats Card
 
 > [!WARNING]\
-> Please be aware that we currently only show data from WakaTime profiles that are public. You therefore have to make sure that **BOTH** `Display code time publicly` and `Display languages, editors, os, categories publicly` are enabled.
+> Please be aware that we currently only show data from WakaTime profiles that are public. You therefore have to make sure that **BOTH** `Display code time publicly` and `Display languages, editors, OS, categories publicly` are enabled.
 
 Change the `?username=` value to your [WakaTime](https://wakatime.com) username.
 
 ```md
-[![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs)](https://github.com/Pranesh-2005/github-readme-stats-fast)
+[![Pranesh's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs)](https://github.com/Pranesh-2005/github-readme-stats-fast)
 ```
 
 ### Options
@@ -650,19 +641,19 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 | `custom_title` | Sets a custom title for the card. | string | `WakaTime Stats` |
 | `layout` | Switches between two available layouts `default` & `compact`. | enum | `default` |
 | `langs_count` | Limits the number of languages on the card, defaults to all reported languages. | integer | `null` |
-| `api_domain` | Sets a custom API domain for the card, e.g. to use services like [Hakatime](https://github.com/mujx/hakatime) or [Wakapi](https://github.com/muety/wakapi) | string | `wakatime.com` |
+| `api_domain` | Sets a custom API domain for the card, e.g. to use services like [Hakatime](https://github.com/mujx/hakatime) or [Wakapi](https://github.com/muety/wakapi). | string | `wakatime.com` |
 | `display_format` | Sets the WakaTime stats display format. Choose `time` to display time-based stats or `percent` to show percentages. | enum | `time` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
 
 ### Demo
 
-![Harlok's WakaTime stats](.github/cards/wakatime.svg)
+![Pranesh's WakaTime stats](.github/cards/wakatime.svg)
 
-![Harlok's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs&hide_progress=true)
+![Pranesh's WakaTime stats](https://github-readme-stats-fast.vercel.app/api/wakatime?username=PraneshJs&hide_progress=true)
 
 *   Compact layout
 
-![Harlok's WakaTime stats](.github/cards/wakatime-compact.svg)
+![Pranesh's WakaTime stats](.github/cards/wakatime-compact.svg)
 
 ***
 
@@ -684,7 +675,7 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 
 ![Pranesh's GitHub stats](.github/cards/stats-hide-issues-show-icons.svg)
 
-*   Shows GitHub logo instead rank level
+*   Shows GitHub logo instead of rank level
 
 ![Pranesh's GitHub stats](.github/cards/stats-rank-icon-github.svg)
 
@@ -736,13 +727,13 @@ Choose from any of the [default themes](#themes)
 
 *   WakaTime card
 
-![Harlok's WakaTime stats](.github/cards/wakatime.svg)
+![Pranesh's WakaTime stats](.github/cards/wakatime.svg)
 
 ***
 
 ## Quick Tip (Align The Cards)
 
-By default, GitHub does not lay out the cards side by side. To do that, you can use such approaches:
+By default, GitHub does not lay out the cards side by side. To do that, you can use the following approaches:
 
 ### Stats and top languages cards
 
@@ -758,10 +749,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 <details>
 <summary>:eyes: Show example</summary>
 
-<a href="https://github.com/Pranesh-2005/github-readme-stats">
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img height=200 align="center" src=".github/cards/stats.svg" />
 </a>
-<a href="https://github.com/Pranesh-2005/convoychat">
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img height=200 align="center" src=".github/cards/top-langs-compact-langs-count-8-card-width-320.svg" />
 </a>
 
@@ -773,7 +764,7 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 <a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=github-readme-stats-fast" />
 </a>
-<a href="https://github.com/Pranesh-2005/convoychat">
+<a href="https://github.com/Pranesh-2005/AI-Generated-Video-Detector">
   <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin?username=Pranesh-2005&repo=AI-Generated-Video-Detector" />
 </a>
 ```
@@ -781,10 +772,10 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 <details>
 <summary>:eyes: Show example</summary>
 
-<a href="https://github.com/Pranesh-2005/github-readme-stats">
+<a href="https://github.com/Pranesh-2005/github-readme-stats-fast">
   <img align="center" src=".github/cards/pin-github-readme-stats-fast.svg" />
 </a>
-<a href="https://github.com/Pranesh-2005/convoychat">
+<a href="https://github.com/Pranesh-2005/AI-Generated-Video-Detector">
   <img align="center" src=".github/cards/pin-ai-generated-video-detector.svg" />
 </a>
 
@@ -824,23 +815,21 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 ## On other platforms
 
 > [!WARNING]\
-> This way of using GRS is not officially supported and was added to cater to some particular use cases where Vercel could not be used. The support for this method, therefore, is limited.
+> This way of using GitHub Readme Stats Fast is not officially supported and was added to cater to some particular use cases where Vercel could not be used. The support for this method, therefore, is limited.
 
 <details>
 <summary><b>:hammer_and_wrench: Step-by-step guide for deploying on other platforms</b></summary>
 
-1.  Fork or clone this repo as per your needs
-2.  Add `express` to the dependencies section of `package.json`
-    <https://github.com/Pranesh-2005/github-readme-stats/blob/ba7c2f8b55eac8452e479c8bd38b044d204d0424/package.json#L54-L61>
-3.  Run `npm i` if needed (initial setup)
-4.  Run `node express.js` to start the server, or set the entry point to `express.js` in `package.json` if you're deploying on a managed service
-    <https://github.com/Pranesh-2005/github-readme-stats/blob/ba7c2f8b55eac8452e479c8bd38b044d204d0424/package.json#L11>
-5.  You're done 🎉
-    </details>
+1.  Fork or clone this repo as per your needs.
+2.  Run `npm i` (`express` is already in the dependencies).
+3.  Run `node express.js` to start the server, or set the entry point to `express.js` in `package.json` if you're deploying on a managed service.
+4.  You're done 🎉
+
+</details>
 
 ## Keep your fork up to date
 
-You can keep your fork, and thus your private Vercel instance up to date with the upstream using GitHub's [Sync Fork button](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork). You can also use the [pull](https://github.com/wei/pull) package created by [@wei](https://github.com/wei) to automate this process.
+You can keep your fork, and thus your private Vercel instance, up to date with the upstream using GitHub's [Sync Fork button](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork). You can also use the [pull](https://github.com/wei/pull) package created by [@wei](https://github.com/wei) to automate this process.
 
 # :sparkling\_heart: Support the project
 
@@ -858,7 +847,6 @@ If this project helped you, you can support its development here:
 Thanks! :heart:
 
 ***
-
 
 Contributions are welcome! <3 See [CONTRIBUTING.md](CONTRIBUTING.md) and pick a [good first issue](https://github.com/Pranesh-2005/github-readme-stats-fast/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
