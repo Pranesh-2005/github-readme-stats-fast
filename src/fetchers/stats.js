@@ -72,6 +72,9 @@ const GRAPHQL_STATS_QUERY = `
   }
 `;
 
+// ponytail: fixed 6s; raise it if normal accounts start hitting the split path
+const STATS_QUERY_TIMEOUT = 6000;
+
 // Asked on its own when the full query is too slow for a big account (see statsFetcher).
 const GRAPHQL_CONTRIBUTED_TO_QUERY = `
   query userInfo($login: String!) {
@@ -97,7 +100,8 @@ const GRAPHQL_CONTRIBUTED_TO_QUERY = `
  * @returns {Promise<AxiosResponse>} Axios response.
  */
 const fetcher = (variables, token) => {
-  const { after } = /** @type {{ after?: string }} */ (variables);
+  const { after, skipContributedTo } =
+    /** @type {{ after?: string, skipContributedTo?: boolean }} */ (variables);
   const query = after ? GRAPHQL_REPOS_QUERY : GRAPHQL_STATS_QUERY;
   return request(
     {
@@ -107,6 +111,9 @@ const fetcher = (variables, token) => {
     {
       Authorization: `bearer ${token}`,
     },
+    // Normal accounts answer in ~1-2s. Give up on the full query early instead
+    // of waiting for GitHub's ~10s limit, and let statsFetcher split it.
+    after || skipContributedTo ? undefined : STATS_QUERY_TIMEOUT,
   );
 };
 
