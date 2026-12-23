@@ -1,5 +1,4 @@
 // @ts-check
-import toEmoji from "emoji-name-map";
 import wrap from "word-wrap";
 import { themes } from "../../themes/index.js";
 import { http } from "./http.js";
@@ -587,21 +586,6 @@ const chunkArray = (arr, perChunk) => {
 };
 
 /**
- * Parse emoji from string.
- *
- * @param {string} str String to parse emoji from.
- * @returns {string} String with emoji parsed.
- */
-const parseEmojis = (str) => {
-  if (!str) {
-    throw new Error("[parseEmoji]: str argument not provided");
-  }
-  return str.replace(/:\w+:/gm, (emoji) => {
-    return toEmoji.get(emoji) || "";
-  });
-};
-
-/**
  * Get diff in minutes between two dates.
  *
  * @param {Date} d1 First date.
@@ -747,7 +731,6 @@ export {
   measureText,
   lowercaseTrim,
   chunkArray,
-  parseEmojis,
   dateDiff,
   getGithubToken,
   parseExcludeDays,

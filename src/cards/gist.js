@@ -2,7 +2,6 @@
 
 import {
   getCardColors,
-  parseEmojis,
   wrapTextMultiline,
   encodeHTML,
   kFormatter,
@@ -11,6 +10,7 @@ import {
   iconWithLabel,
   createLanguageNode,
 } from "../common/utils.js";
+import { parseEmojis } from "../common/emoji.js";
 import Card from "../common/Card.js";
 import { icons } from "../common/icons.js";
 

@@ -8,12 +8,12 @@ import {
   getCardColors,
   kFormatter,
   measureText,
-  parseEmojis,
   wrapTextMultiline,
   iconWithLabel,
   createLanguageNode,
   clampValue,
 } from "../common/utils.js";
+import { parseEmojis } from "../common/emoji.js";
 import { repoCardLocales } from "../translations.js";
 
 const ICON_SIZE = 16;

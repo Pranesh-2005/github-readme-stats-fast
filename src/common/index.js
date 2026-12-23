@@ -26,5 +26,5 @@ export {
   measureText,
   lowercaseTrim,
   chunkArray,
-  parseEmojis,
 } from "./utils.js";
+export { parseEmojis } from "./emoji.js";
