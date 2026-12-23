@@ -35,7 +35,7 @@ const GRAPHQL_REPOS_QUERY = `
 `;
 
 const GRAPHQL_STATS_QUERY = `
-  query userInfo($login: String!, $after: String, $includeMergedPullRequests: Boolean!, $includeDiscussions: Boolean!, $includeDiscussionsAnswers: Boolean!) {
+  query userInfo($login: String!, $after: String, $includeMergedPullRequests: Boolean!, $includeDiscussions: Boolean!, $includeDiscussionsAnswers: Boolean!, $skipContributedTo: Boolean = false) {
     user(login: $login) {
       name
       login
@@ -43,7 +43,7 @@ const GRAPHQL_STATS_QUERY = `
         totalCommitContributions,
         totalPullRequestReviewContributions
       }
-      repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
+      repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) @skip(if: $skipContributedTo) {
         totalCount
       }
       pullRequests(first: 1) {
@@ -68,6 +68,17 @@ const GRAPHQL_STATS_QUERY = `
         totalCount
       }
       ${GRAPHQL_REPOS_FIELD}
+    }
+  }
+`;
+
+// Asked on its own when the full query is too slow for a big account (see statsFetcher).
+const GRAPHQL_CONTRIBUTED_TO_QUERY = `
+  query userInfo($login: String!) {
+    user(login: $login) {
+      repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
+        totalCount
+      }
     }
   }
 `;
@@ -129,7 +140,40 @@ const statsFetcher = async ({
       includeDiscussions,
       includeDiscussionsAnswers,
     };
-    let res = await retryer(fetcher, variables);
+    let res;
+    try {
+      res = await retryer(fetcher, variables);
+    } catch (err) {
+      // For accounts with many repos GitHub runs contributionsCollection and
+      // repositoriesContributedTo one after the other and gives up after ~10s.
+      // Ask the slow field on its own, in parallel. Normal accounts never get here.
+      if (
+        endCursor ||
+        !(err instanceof CustomError) ||
+        err.type !== CustomError.GRAPHQL_ERROR
+      ) {
+        throw err;
+      }
+      const [main, extra] = await Promise.all([
+        retryer(fetcher, { ...variables, skipContributedTo: true }),
+        retryer(
+          (vars, token) =>
+            request(
+              { query: GRAPHQL_CONTRIBUTED_TO_QUERY, variables: vars },
+              { Authorization: `bearer ${token}` },
+            ),
+          { login: username },
+        ),
+      ]);
+      res = main;
+      if (!res.data.errors) {
+        if (extra.data.errors || !extra.data.data?.user) {
+          return extra;
+        }
+        res.data.data.user.repositoriesContributedTo =
+          extra.data.data.user.repositoriesContributedTo;
+      }
+    }
     if (res.data.errors) {
       return res;
     }

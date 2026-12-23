@@ -132,6 +132,28 @@ describe("Test fetchStats", () => {
     });
   });
 
+  it("should ask the slow field separately when GitHub times out on a big account", async () => {
+    mock.reset();
+    const bodies = [];
+    mock.onPost("https://api.github.com/graphql").reply((cfg) => {
+      const body = JSON.parse(cfg.data);
+      bodies.push(body);
+      if (bodies.length === 1) return [502, "<html>timeout</html>"];
+      if (!body.query.includes("contributionsCollection")) {
+        return [200, { data: { user: { repositoriesContributedTo: { totalCount: 7 } } } }];
+      }
+      const user = { ...data_stats.data.user };
+      delete user.repositoriesContributedTo;
+      return [200, { data: { user } }];
+    });
+
+    const stats = await fetchStats("anuraghazra");
+    expect(stats.contributedTo).toBe(7);
+    expect(stats.totalCommits).toBe(100);
+    expect(bodies).toHaveLength(3);
+    expect(bodies[1].variables.skipContributedTo).toBe(true);
+  });
+
   it("should stop fetching when there are repos with zero stars", async () => {
     mock.reset();
     mock
