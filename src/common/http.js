@@ -12,6 +12,12 @@ import nodeHttps from "node:https";
  * @param {{ method?: string, headers?: Record<string, string>, body?: string, timeout?: number }} options Request options; `timeout` (ms) covers the whole exchange, redirects included.
  * @returns {Promise<{ ok: boolean, status: number, statusText: string, text: string }>} Raw response.
  */
+// Node closes idle connections after 5s, but a warm instance's next card usually
+// comes 5-60s later, so most requests paid for a new TLS handshake (~5-10ms CPU).
+// Axiom keeps idle connections for 90s+; GitHub closes its side sooner, and Node then
+// drops that socket from the pool by itself.
+const httpsAgent = new nodeHttps.Agent({ keepAlive: true, timeout: 60_000 });
+
 const send = (url, { method = "GET", headers, body, timeout } = {}) => {
   const signal = timeout ? AbortSignal.timeout(timeout) : undefined;
   const attempt = (target, sentHeaders, redirects, retried) =>
@@ -24,6 +30,7 @@ const send = (url, { method = "GET", headers, body, timeout } = {}) => {
           // GitHub rejects requests without a User-Agent.
           headers: { "User-Agent": "github-readme-stats-fast", ...sentHeaders },
           signal,
+          ...(target.startsWith("http:") ? {} : { agent: httpsAgent }),
         },
         (res) => {
           const { statusCode: status, statusMessage: statusText } = res;
