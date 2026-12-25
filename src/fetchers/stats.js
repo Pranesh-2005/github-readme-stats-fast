@@ -316,6 +316,13 @@ const fetchStats = async (
     rank: { level: "C", percentile: 100 },
   };
 
+  // The REST commit count doesn't depend on the GraphQL result: start both at once.
+  const commitsPromise = include_all_commits
+    ? totalCommitsFetcher(username)
+    : null;
+  // If the stats request fails first, its error wins; don't leave this one unhandled.
+  commitsPromise?.catch(() => {});
+
   let res = await statsFetcher({
     username,
     includeMergedPullRequests: include_merged_pull_requests,
@@ -350,7 +357,7 @@ const fetchStats = async (
 
   // if include_all_commits, fetch all commits using the REST API.
   if (include_all_commits) {
-    stats.totalCommits = await totalCommitsFetcher(username);
+    stats.totalCommits = await commitsPromise;
   } else {
     stats.totalCommits = user.contributionsCollection.totalCommitContributions;
   }
