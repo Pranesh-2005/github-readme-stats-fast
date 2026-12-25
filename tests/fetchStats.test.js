@@ -140,7 +140,10 @@ describe("Test fetchStats", () => {
       bodies.push(body);
       if (bodies.length === 1) return [502, "<html>timeout</html>"];
       if (!body.query.includes("contributionsCollection")) {
-        return [200, { data: { user: { repositoriesContributedTo: { totalCount: 7 } } } }];
+        return [
+          200,
+          { data: { user: { repositoriesContributedTo: { totalCount: 7 } } } },
+        ];
       }
       const user = { ...data_stats.data.user };
       delete user.repositoriesContributedTo;
@@ -430,5 +433,41 @@ describe("Test fetchStats", () => {
       totalDiscussionsAnswered: 40,
       rank,
     });
+  });
+
+  it("should request the commit count without waiting for the stats query", async () => {
+    mock.reset();
+    // GraphQL only answers once the commit search has been sent.
+    let searchSent;
+    const search = new Promise((resolve) => (searchSent = resolve));
+    mock
+      .onPost("https://api.github.com/graphql")
+      .reply(() => search.then(() => [200, data_stats]));
+    mock
+      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .reply(() => {
+        searchSent();
+        return [200, { total_count: 1000 }];
+      });
+
+    const stats = await fetchStats("anuraghazra", true);
+    expect(stats.totalCommits).toBe(1000);
+  });
+
+  it("should report the stats error when the commit count fails too", async () => {
+    mock.reset();
+    mock
+      .onPost("https://api.github.com/graphql")
+      .reply(
+        () =>
+          new Promise((resolve) => setTimeout(() => resolve([200, error]), 50)),
+      );
+    mock
+      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .reply(422, {});
+
+    await expect(fetchStats("anuraghazra", true)).rejects.toThrow(
+      "Could not resolve to a User with the login of 'noname'.",
+    );
   });
 });
