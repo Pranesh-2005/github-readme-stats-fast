@@ -480,7 +480,7 @@ The top languages card shows a GitHub user's most frequently used languages.
 > This card shows language usage only inside your own non-forked repositories, not depending on who the author of the commits is. It does not include your contributions to other users' or organizations' repositories. Currently, there is no way to get this data from the GitHub API. If you want this behavior to be improved you can support [this feature request](https://github.com/orgs/community/discussions/18230) created by [@rickstaa](https://github.com/rickstaa) inside GitHub Community.
 
 > [!WARNING]\
-> Currently, this card shows data only about the first 100 repositories. This is because of GitHub API limitations that cause downtime on public instances. In the future, this behavior will be improved by releasing a GitHub Action or providing environment variables for user's own instances.
+> This card counts your 200 most recently pushed repositories. Reading more would make it too slow for accounts with very many repositories.
 
 ### Usage
 

@@ -13,6 +13,10 @@ import {
  * @typedef {import("axios").AxiosResponse} AxiosResponse Axios response.
  */
 
+// ponytail: 200 most recently pushed repos. Pages are sequential (cursor) and GitHub
+// takes ~1-3s each; fetching in parallel via REST cost ~4x CPU, so it wasn't worth it.
+const MAX_PAGES = 2;
+
 /**
  * Top languages fetcher object.
  *
@@ -24,10 +28,10 @@ const fetcher = (variables, token) => {
   return request(
     {
       query: `
-      query userInfo($login: String!) {
+      query userInfo($login: String!, $after: String) {
         user(login: $login) {
           # fetch only owner repos & not forks
-          repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
+          repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $after, orderBy: {field: PUSHED_AT, direction: DESC}) {
             nodes {
               name
               languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
@@ -39,6 +43,10 @@ const fetcher = (variables, token) => {
                   }
                 }
               }
+            }
+            pageInfo {
+              hasNextPage
+              endCursor
             }
           }
         }
@@ -75,29 +83,39 @@ const fetchTopLanguages = async (
     throw new MissingParamError(["username"]);
   }
 
-  const res = await retryer(fetcher, { login: username });
+  let repoNodes = [];
+  let after = null;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const res = await retryer(fetcher, { login: username, after });
 
-  if (res.data.errors) {
-    logger.error(res.data.errors);
-    if (res.data.errors[0].type === "NOT_FOUND") {
+    if (res.data.errors) {
+      logger.error(res.data.errors);
+      if (res.data.errors[0].type === "NOT_FOUND") {
+        throw new CustomError(
+          res.data.errors[0].message || "Could not fetch user.",
+          CustomError.USER_NOT_FOUND,
+        );
+      }
+      if (res.data.errors[0].message) {
+        throw new CustomError(
+          wrapTextMultiline(res.data.errors[0].message, 90, 1)[0],
+          res.statusText,
+        );
+      }
       throw new CustomError(
-        res.data.errors[0].message || "Could not fetch user.",
-        CustomError.USER_NOT_FOUND,
+        "Something went wrong while trying to retrieve the language data using the GraphQL API.",
+        CustomError.GRAPHQL_ERROR,
       );
     }
-    if (res.data.errors[0].message) {
-      throw new CustomError(
-        wrapTextMultiline(res.data.errors[0].message, 90, 1)[0],
-        res.statusText,
-      );
+
+    const { nodes, pageInfo } = res.data.data.user.repositories;
+    repoNodes.push(...nodes);
+    if (!pageInfo?.hasNextPage) {
+      break;
     }
-    throw new CustomError(
-      "Something went wrong while trying to retrieve the language data using the GraphQL API.",
-      CustomError.GRAPHQL_ERROR,
-    );
+    after = pageInfo.endCursor;
   }
 
-  let repoNodes = res.data.data.user.repositories.nodes;
   let repoToHide = {};
 
   // populate repoToHide map for quick lookup

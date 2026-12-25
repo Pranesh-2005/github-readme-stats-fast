@@ -192,4 +192,56 @@ describe("FetchTopLanguages repo count", () => {
     expect(repo.A.size).toBe(3);
     expect(repo.B.size).toBe(2);
   });
+
+  const page = (name, size, hasNextPage) => ({
+    data: {
+      user: {
+        repositories: {
+          nodes: [
+            {
+              name: `repo-${name}`,
+              languages: {
+                edges: [{ size, node: { color: "#0f0", name } }],
+              },
+            },
+          ],
+          pageInfo: { hasNextPage, endCursor: `after-${name}` },
+        },
+      },
+    },
+  });
+
+  it("should count repositories beyond the first page", async () => {
+    mock
+      .onPost("https://api.github.com/graphql")
+      .replyOnce(200, page("HTML", 100, true))
+      .onPost("https://api.github.com/graphql")
+      .replyOnce(200, page("Python", 300, false));
+
+    const langs = await fetchTopLanguages("anuraghazra");
+    expect(Object.keys(langs)).toStrictEqual(["Python", "HTML"]);
+    expect(
+      mock.history.post.map((req) => JSON.parse(req.data).variables.after),
+    ).toStrictEqual([null, "after-HTML"]);
+  });
+
+  it("should fail instead of returning partial data when a later page fails", async () => {
+    mock
+      .onPost("https://api.github.com/graphql")
+      .replyOnce(200, page("HTML", 100, true))
+      .onPost("https://api.github.com/graphql")
+      .replyOnce(200, { errors: [{ type: "SOME_ERROR", message: "boom" }] });
+
+    await expect(fetchTopLanguages("anuraghazra")).rejects.toThrow("boom");
+  });
+
+  it("should stop after 2 pages", async () => {
+    mock
+      .onPost("https://api.github.com/graphql")
+      .reply(200, page("HTML", 1, true));
+
+    const langs = await fetchTopLanguages("anuraghazra");
+    expect(langs.HTML.count).toBe(2);
+    expect(mock.history.post).toHaveLength(2);
+  });
 });
