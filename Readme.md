@@ -13,7 +13,8 @@
 
 <p align="center">
   <b>⭐ If these cards are on your profile, please star this repo.</b><br/>
-  It is free and runs on free servers; stars help more people find it.
+  It is free and runs on free servers; stars help more people find it.<br/>
+  If your card is on your profile, a small tip on <a href="https://razorpay.me/@praneshjs">Razorpay</a> (UPI or card) helps keep it running.
 </p>
 
 <p align="center">
