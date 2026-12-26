@@ -61,6 +61,24 @@ describe("Test renderStatsCard", () => {
     ).not.toBeInTheDocument();
   });
 
+  it.each([
+    [false, "Total Commits (1y)"],
+    [true, "Total Commits"],
+  ])(
+    "labels the commit period when include_all_commits is %s",
+    (all, label) => {
+      document.body.innerHTML = renderStatsCard(stats, {
+        include_all_commits: all,
+      });
+
+      const row = getByTestId(document.body, "commits").parentElement;
+      expect(row.querySelector("text")).toHaveTextContent(label + ":");
+      expect(document.getElementById("descId")).toHaveTextContent(
+        label + ": 200",
+      );
+    },
+  );
+
   it("should have proper name apostrophe", () => {
     document.body.innerHTML = renderStatsCard({ ...stats, name: "Anil Das" });
 
@@ -387,9 +405,7 @@ describe("Test renderStatsCard", () => {
       document.querySelector(
         'g[transform="translate(0, 25)"]>.stagger>.stat.bold',
       ).textContent,
-    ).toMatchInlineSnapshot(
-      `"累计提交数（commit） (${new Date().getFullYear()}):"`,
-    );
+    ).toMatchInlineSnapshot(`"累计提交数（commit） (1年):"`);
     expect(
       document.querySelector(
         'g[transform="translate(0, 50)"]>.stagger>.stat.bold',
