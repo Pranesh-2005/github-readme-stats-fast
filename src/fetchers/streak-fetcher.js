@@ -1,3 +1,4 @@
+import { LOCALE_TO_BCP47 } from "../common/I18n.js";
 import { request, CustomError, logger, parseExcludeDays } from "../common/utils.js";
 
 /**
@@ -89,15 +90,6 @@ async function fetchAllYearsCalendar(username, years, token) {
 
   return contributions;
 }
-
-const LOCALE_TO_BCP47 = {
-  cn: "zh-CN",
-  kr: "ko-KR",
-  np: "ne-NP",
-  se: "sv-SE",
-  my: "ms-MY", // "my" is Malay in translations.js, not Burmese
-  en: "en-US",
-};
 
 // Locales whose short month names are too wide for the card columns use numeric months.
 const NUMERIC_MONTH_LOCALES = new Set([

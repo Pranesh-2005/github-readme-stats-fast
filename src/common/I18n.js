@@ -1,5 +1,14 @@
 const FALLBACK_LOCALE = "en";
 
+const LOCALE_TO_BCP47 = {
+  cn: "zh-CN",
+  kr: "ko-KR",
+  np: "ne-NP",
+  se: "sv-SE",
+  my: "ms-MY", // "my" is Malay in translations.js, not Burmese
+  en: "en-US",
+};
+
 /**
  * I18n translation class.
  */
@@ -37,5 +46,5 @@ class I18n {
   }
 }
 
-export { I18n };
+export { I18n, LOCALE_TO_BCP47 };
 export default I18n;

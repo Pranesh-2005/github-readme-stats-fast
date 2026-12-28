@@ -1,6 +1,6 @@
 // @ts-check
 import { Card } from "../common/Card.js";
-import { I18n } from "../common/I18n.js";
+import { I18n, LOCALE_TO_BCP47 } from "../common/I18n.js";
 import { icons, rankIcon } from "../common/icons.js";
 import {
   CustomError,
@@ -269,11 +269,18 @@ const renderStatsCard = (stats, options = {}) => {
     value: totalStars,
     id: "stars",
   };
+  // GitHub's default contributionsCollection covers a rolling year.
+  const commitPeriod = include_all_commits
+    ? ""
+    : (1).toLocaleString(LOCALE_TO_BCP47[i18n.locale] || i18n.locale, {
+        style: "unit",
+        unit: "year",
+        unitDisplay: "narrow",
+      });
   STATS.commits = {
     icon: icons.commits,
-    label: `${i18n.t("statcard.commits")}${
-      include_all_commits ? "" : ` (${new Date().getFullYear()})`
-    }`,
+    label:
+      i18n.t("statcard.commits") + (commitPeriod ? ` (${commitPeriod})` : ""),
     value: totalCommits,
     id: "commits",
   };
@@ -512,14 +519,7 @@ const renderStatsCard = (stats, options = {}) => {
   // Accessibility Labels
   const labels = Object.keys(STATS)
     .filter((key) => !hide.includes(key))
-    .map((key) => {
-      if (key === "commits") {
-        return `${i18n.t("statcard.commits")} ${
-          include_all_commits ? "" : `in ${new Date().getFullYear()}`
-        } : ${STATS[key].value}`;
-      }
-      return `${STATS[key].label}: ${STATS[key].value}`;
-    })
+    .map((key) => `${STATS[key].label}: ${STATS[key].value}`)
     .join(", ");
 
   card.setAccessibilityLabel({
