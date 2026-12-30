@@ -4,6 +4,13 @@
 </p>
 <p align="center">Get dynamically generated GitHub stats on your READMEs!</p>
 
+> [!TIP]
+> **GitHub stats card not loading?** `github-readme-stats.vercel.app` may answer `503 DEPLOYMENT_PAUSED`. Add `-fast` to the host and keep the rest of your URL:
+> ```diff
+> - https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME
+> + https://github-readme-stats-fast.vercel.app/api?username=YOUR_USERNAME
+> ```
+
 > [!NOTE]\
 > This is a version of [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) with an extra Streak Card and SVG caching.
 
