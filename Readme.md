@@ -674,7 +674,7 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 
 # Cards for other git servers
 
-The streak, extra pins and top languages cards can also read from a public [Gitea](https://about.gitea.com) or [Forgejo](https://forgejo.org) server, such as Codeberg or one you host yourself. Add `&git_domain=` with the server's domain:
+The streak, extra pins and top languages cards can also read from a [Gitea](https://about.gitea.com) or [Forgejo](https://forgejo.org) server. The public instance allows `codeberg.org` and `gitea.com`. Add `&git_domain=` with the server's domain:
 
 ```md
 ![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=USERNAME&git_domain=codeberg.org)
@@ -683,7 +683,8 @@ The streak, extra pins and top languages cards can also read from a public [Gite
 ```
 
 *   Only public data is read, and no token is sent to the server.
-*   The domain can have a port and a path (`example.com:3000/git`), but it must use HTTPS and can't be an IP address.
+*   To allow other servers on [your own deployment](#deploy-on-your-own), set the `GIT_DOMAINS` env variable to a comma-separated list, e.g. `git.example.com,example.org:3000/git`. They must use HTTPS.
+*   Redirects are not followed, and a card gives up if the server takes longer than 8 seconds in total.
 *   The top languages card counts the 30 most recently updated of the first 200 repositories, without forks and mirrors.
 *   The streak card only covers about the last year, because the server's activity graph goes no further back.
 *   The stats card doesn't support `git_domain` yet.

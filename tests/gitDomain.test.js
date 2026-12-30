@@ -18,6 +18,7 @@ import {
   fetchGiteaLanguages,
   fetchGiteaRepo,
 } from "../src/fetchers/gitea.js";
+import { transport } from "../src/common/http.js";
 import { fetchTopLanguages } from "../src/fetchers/top-languages.js";
 
 const API = "https://git.example.com/api/v1";
@@ -59,11 +60,13 @@ const secondsAgo = (days) => Math.floor(Date.now() / 1000) - days * 86400;
 
 beforeEach(() => {
   process.env.PAT_1 = "secret-token";
+  process.env.GIT_DOMAINS = "git.example.com, Other.example.com/";
 });
 
 afterEach(() => {
   mock.reset();
   delete process.env.PAT_1;
+  delete process.env.GIT_DOMAINS;
 });
 
 describe("git_domain", () => {
@@ -166,22 +169,60 @@ describe("git_domain", () => {
     ).toContain("Another server");
   });
 
-  it("rejects bad domains and names without calling them", async () => {
+  it("only allows listed domains, and calls no others", async () => {
     for (const bad of [
+      "evil.com",
+      "codeberg.org.evil.com",
+      "sub.codeberg.org",
+      "codeberg.org/x",
+      "codeberg.org@evil.com",
       "127.0.0.1",
-      "localhost",
-      "a@b.com",
-      "b.com/x?y=",
-      ["a.com"],
+      ",",
+      ["codeberg.org"],
     ]) {
       await expect(fetchGiteaRepo("alice", "tool", bad)).rejects.toThrow(
-        "Invalid git_domain",
+        "not allowed",
       );
     }
-    await expect(fetchGiteaRepo("a/b", "tool", git_domain)).rejects.toThrow(
+    delete process.env.GIT_DOMAINS;
+    await expect(fetchGiteaRepo("alice", "tool", git_domain)).rejects.toThrow(
+      "not allowed",
+    );
+    await expect(fetchGiteaRepo("a/b", "tool", "gitea.com")).rejects.toThrow(
       "Invalid username",
     );
     expect(mock.history.get || []).toHaveLength(0);
+
+    for (const good of ["codeberg.org", "gitea.com", "Codeberg.org/"]) {
+      mock.onGet(/\/api\/v1\/repos\/alice\/tool$/).reply(200, repo);
+      expect((await fetchGiteaRepo("alice", "tool", good)).name).toBe("tool");
+    }
+  });
+
+  it("shares one time limit between a card's requests, without redirects", async () => {
+    const send = transport.send;
+    const now = jest.spyOn(Date, "now");
+    const start = Date.now();
+    const seen = [];
+    transport.send = async (url, options) => {
+      seen.push(options);
+      now.mockReturnValue(start + seen.length * 5000);
+      return {
+        ok: true,
+        status: 200,
+        statusText: "OK",
+        text: url.endsWith("/languages") ? '{"Go":1}' : '[{"name":"one"}]',
+      };
+    };
+    try {
+      now.mockReturnValue(start);
+      await fetchGiteaLanguages("alice", git_domain);
+    } finally {
+      transport.send = send;
+      now.mockRestore();
+    }
+    expect(seen.map(({ timeout }) => timeout)).toEqual([8000, 3000]);
+    expect(seen.every(({ maxRedirects }) => maxRedirects === 0)).toBe(true);
   });
 
   it("explains missing repositories, dead servers and the stats card", async () => {

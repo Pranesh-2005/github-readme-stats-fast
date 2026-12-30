@@ -1,12 +1,14 @@
 // @ts-check
 import { createRequire } from "node:module";
 import { http } from "../common/http.js";
-import { CustomError, PUBLIC_DOMAIN } from "../common/utils.js";
+import { CustomError } from "../common/utils.js";
 
 const require = createRequire(import.meta.url);
 const languageColors = require("../common/languageColors.json");
 
-const TIMEOUT = 5000;
+// More servers can be allowed with the GIT_DOMAINS env variable.
+const DEFAULT_DOMAINS = ["codeberg.org", "gitea.com"];
+const CARD_TIMEOUT = 8000;
 const PAGE_SIZE = 50;
 const MAX_PAGES = 4;
 const MAX_REPOS = 30;
@@ -24,33 +26,48 @@ const languageOf = (name) => ({
   color: Object.hasOwn(languageColors, name) ? languageColors[name] : null,
 });
 
+const normalize = (domain) => domain.trim().toLowerCase().replace(/\/+$/, "");
+
+const isAllowed = (domain) =>
+  [...DEFAULT_DOMAINS, ...(process.env.GIT_DOMAINS || "").split(",")]
+    .map(normalize)
+    .filter(Boolean)
+    .includes(domain);
+
 /**
- * GET from the public API of a Gitea or Forgejo server. Never sends a token.
+ * Open the public API of an allowed Gitea or Forgejo server for one card. All
+ * requests share one time limit, follow no redirects and never send a token.
  *
- * @param {string} domain Server domain, with an optional port and path.
- * @param {string} path API path.
- * @param {string} missing Message when the server says it does not exist.
- * @returns {Promise<any>} Parsed response.
+ * @param {string} git_domain Server domain.
+ * @returns {(path: string, missing: string) => Promise<any>} GET function: takes the API path and the message for a 404.
  */
-const get = async (domain, path, missing) => {
-  if (typeof domain !== "string" || !PUBLIC_DOMAIN.test(domain)) {
-    throw new CustomError("Invalid git_domain", CustomError.INVALID_PARAM);
-  }
-  try {
-    const { data } = await http(
-      `https://${domain.replace(/\/$/, "")}/api/v1${path}`,
-      { timeout: TIMEOUT },
-    );
-    return data;
-  } catch (err) {
-    if (err.response?.status === 404) {
-      throw new CustomError(missing, CustomError.INVALID_PARAM);
-    }
+const openServer = (git_domain) => {
+  const domain = typeof git_domain === "string" ? normalize(git_domain) : "";
+  if (!isAllowed(domain)) {
     throw new CustomError(
-      "Could not reach the git server",
-      CustomError.GIT_SERVER_ERROR,
+      "This git_domain is not allowed",
+      CustomError.INVALID_PARAM,
     );
   }
+  const deadline = Date.now() + CARD_TIMEOUT;
+
+  return async (path, missing) => {
+    try {
+      const { data } = await http(`https://${domain}/api/v1${path}`, {
+        timeout: Math.max(1, deadline - Date.now()),
+        maxRedirects: 0,
+      });
+      return data;
+    } catch (err) {
+      if (err.response?.status === 404) {
+        throw new CustomError(missing, CustomError.INVALID_PARAM);
+      }
+      throw new CustomError(
+        "Could not reach the git server",
+        CustomError.GIT_SERVER_ERROR,
+      );
+    }
+  };
 };
 
 const assertName = (name, message) => {
@@ -70,8 +87,8 @@ const assertName = (name, message) => {
 const fetchGiteaRepo = async (username, reponame, domain) => {
   assertName(username, "Invalid username");
   assertName(reponame, "Invalid repo name");
+  const get = openServer(domain);
   const repo = await get(
-    domain,
     `/repos/${username}/${reponame}`,
     "Repository not found",
   );
@@ -106,10 +123,10 @@ const fetchGiteaRepo = async (username, reponame, domain) => {
  */
 const fetchGiteaLanguages = async (username, domain) => {
   assertName(username, "Invalid username");
+  const get = openServer(domain);
   const repos = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const found = await get(
-      domain,
       `/users/${username}/repos?limit=${PAGE_SIZE}&page=${page}`,
       "User not found",
     );
@@ -129,7 +146,6 @@ const fetchGiteaLanguages = async (username, domain) => {
       .slice(0, MAX_REPOS)
       .map(async ({ name }) => {
         const languages = await get(
-          domain,
           `/repos/${username}/${name}/languages`,
           "Repository not found",
         );
@@ -160,11 +176,8 @@ const fetchGiteaLanguages = async (username, domain) => {
  */
 const fetchGiteaContributions = async (username, domain) => {
   assertName(username, "Invalid username");
-  const heatmap = await get(
-    domain,
-    `/users/${username}/heatmap`,
-    "User not found",
-  );
+  const get = openServer(domain);
+  const heatmap = await get(`/users/${username}/heatmap`, "User not found");
   const now = Date.now();
   /** @type {Record<string, number>} */
   const contributions = {};

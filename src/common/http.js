@@ -9,7 +9,7 @@ import nodeHttps from "node:https";
  * One request over node:https, which reuses idle connections by default.
  *
  * @param {string} url Request URL.
- * @param {{ method?: string, headers?: Record<string, string>, body?: string, timeout?: number }} options Request options; `timeout` (ms) covers the whole exchange, redirects included.
+ * @param {{ method?: string, headers?: Record<string, string>, body?: string, timeout?: number, maxRedirects?: number }} options Request options; `timeout` (ms) covers the whole exchange, redirects included.
  * @returns {Promise<{ ok: boolean, status: number, statusText: string, text: string }>} Raw response.
  */
 // Node closes idle connections after 5s, but a warm instance's next card usually
@@ -18,7 +18,10 @@ import nodeHttps from "node:https";
 // drops that socket from the pool by itself.
 const httpsAgent = new nodeHttps.Agent({ keepAlive: true, timeout: 60_000 });
 
-const send = (url, { method = "GET", headers, body, timeout } = {}) => {
+const send = (
+  url,
+  { method = "GET", headers, body, timeout, maxRedirects = 5 } = {},
+) => {
   const signal = timeout ? AbortSignal.timeout(timeout) : undefined;
   const attempt = (target, sentHeaders, redirects, retried) =>
     new Promise((resolve, reject) => {
@@ -74,7 +77,7 @@ const send = (url, { method = "GET", headers, body, timeout } = {}) => {
       });
       req.end(body);
     });
-  return attempt(url, headers, 5, false);
+  return attempt(url, headers, maxRedirects, false);
 };
 
 // An object so tests can replace `send`.
@@ -82,12 +85,12 @@ export const transport = { send };
 
 /**
  * @param {string} url Request URL.
- * @param {{ method?: string, headers?: Record<string, string>, data?: any, timeout?: number }} options Request options; `data` is sent as JSON, `timeout` is in ms.
+ * @param {{ method?: string, headers?: Record<string, string>, data?: any, timeout?: number, maxRedirects?: number }} options Request options; `data` is sent as JSON, `timeout` is in ms.
  * @returns {Promise<{ data: any, status: number, statusText: string }>} Parsed response.
  */
 export const http = async (
   url,
-  { method = "GET", headers, data, timeout } = {},
+  { method = "GET", headers, data, timeout, maxRedirects } = {},
 ) => {
   const res = await transport.send(url, {
     method,
@@ -97,6 +100,7 @@ export const http = async (
         : { "Content-Type": "application/json", ...headers },
     body: data === undefined ? undefined : JSON.stringify(data),
     timeout,
+    maxRedirects,
   });
   let body = res.text;
   try {

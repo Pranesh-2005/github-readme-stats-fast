@@ -99,6 +99,13 @@ describe("transport", () => {
     await expect(http(`${base}/loop`)).rejects.toThrow("Too many redirects");
   });
 
+  it("follows no redirect when maxRedirects is 0", async () => {
+    await expect(http(`${base}/same`, { maxRedirects: 0 })).rejects.toThrow(
+      "Too many redirects",
+    );
+    expect(last().url).toBe("/same");
+  });
+
   it("times out even when the server stalls halfway through the body", async () => {
     const t = Date.now();
     await expect(http(`${base}/slow-body`, { timeout: 200 })).rejects.toThrow();

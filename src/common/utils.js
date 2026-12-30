@@ -666,10 +666,6 @@ function getGithubToken() {
 const GITHUB_LOGIN = /^[\w-]{1,64}$/;
 const GITHUB_REPO = /^[A-Za-z0-9._-]{1,100}$/;
 
-// host[:port][/path] of a public name: no IPs, localhost, credentials or query.
-const PUBLIC_DOMAIN =
-  /^([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/[\w.~-]+)*\/?$/i;
-
 /**
  * Reject malformed names before any GitHub call. Missing values are left to the
  * fetchers, which already explain which param is missing.
@@ -733,7 +729,6 @@ export {
   CustomError,
   MissingParamError,
   assertValidGithubParams,
-  PUBLIC_DOMAIN,
   errorCacheControl,
   measureText,
   lowercaseTrim,
