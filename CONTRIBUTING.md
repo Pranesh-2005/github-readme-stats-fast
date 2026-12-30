@@ -33,6 +33,12 @@ node express.js
 # http://localhost:9000/top-langs?username=<you>
 ```
 
+## When pull requests are merged
+
+Code changes are merged and deployed on weekends. Every deploy empties the CDN cache, which
+costs CPU on the free plan, so changes go out together. A reviewed pull request may stay open
+until then. Docs-only changes don't deploy and can be merged any day.
+
 ## Before you open a pull request
 
 ```bash
