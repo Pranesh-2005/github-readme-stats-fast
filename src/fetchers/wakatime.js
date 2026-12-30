@@ -1,8 +1,9 @@
 import { http } from "../common/http.js";
-import { CustomError, MissingParamError } from "../common/utils.js";
-
-// host[:port][/path] of a public name: no IPs, localhost, credentials or query.
-const API_DOMAIN = /^([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/[\w.~-]+)*\/?$/i;
+import {
+  CustomError,
+  MissingParamError,
+  PUBLIC_DOMAIN,
+} from "../common/utils.js";
 
 /**
  * WakaTime data fetcher.
@@ -15,7 +16,7 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
     throw new MissingParamError(["username"]);
   }
 
-  if (api_domain && !API_DOMAIN.test(api_domain)) {
+  if (api_domain && !PUBLIC_DOMAIN.test(api_domain)) {
     throw new CustomError("Invalid api_domain", CustomError.INVALID_PARAM);
   }
 

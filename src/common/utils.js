@@ -14,6 +14,7 @@ const SECONDARY_ERROR_MESSAGES = {
   GRAPHQL_ERROR: TRY_AGAIN_LATER,
   GITHUB_REST_API_ERROR: TRY_AGAIN_LATER,
   WAKATIME_ERROR: TRY_AGAIN_LATER,
+  GIT_SERVER_ERROR: TRY_AGAIN_LATER,
   COMMITS_NOT_SEARCHABLE:
     "Remove include_all_commits=true from the card URL to fix this",
   WAKATIME_USER_NOT_FOUND: "Make sure you have a public WakaTime profile",
@@ -40,6 +41,7 @@ class CustomError extends Error {
   static GRAPHQL_ERROR = "GRAPHQL_ERROR";
   static GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
   static WAKATIME_ERROR = "WAKATIME_ERROR";
+  static GIT_SERVER_ERROR = "GIT_SERVER_ERROR";
   static INVALID_PARAM = "INVALID_PARAM";
   static COMMITS_NOT_SEARCHABLE = "COMMITS_NOT_SEARCHABLE";
 }
@@ -664,6 +666,10 @@ function getGithubToken() {
 const GITHUB_LOGIN = /^[\w-]{1,64}$/;
 const GITHUB_REPO = /^[A-Za-z0-9._-]{1,100}$/;
 
+// host[:port][/path] of a public name: no IPs, localhost, credentials or query.
+const PUBLIC_DOMAIN =
+  /^([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/[\w.~-]+)*\/?$/i;
+
 /**
  * Reject malformed names before any GitHub call. Missing values are left to the
  * fetchers, which already explain which param is missing.
@@ -727,6 +733,7 @@ export {
   CustomError,
   MissingParamError,
   assertValidGithubParams,
+  PUBLIC_DOMAIN,
   errorCacheControl,
   measureText,
   lowercaseTrim,

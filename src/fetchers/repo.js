@@ -1,6 +1,7 @@
 // @ts-check
 import { retryer } from "../common/retryer.js";
 import { MissingParamError, request } from "../common/utils.js";
+import { fetchGiteaRepo } from "./gitea.js";
 
 /**
  * @typedef {import('axios').AxiosResponse} AxiosResponse Axios response.
@@ -64,9 +65,10 @@ const urlExample = "/api/pin?username=USERNAME&amp;repo=REPO_NAME";
  *
  * @param {string} username GitHub username.
  * @param {string} reponame GitHub repository name.
+ * @param {string=} git_domain Gitea or Forgejo server to use instead of GitHub.
  * @returns {Promise<RepositoryData>} Repository data.
  */
-const fetchRepo = async (username, reponame) => {
+const fetchRepo = async (username, reponame, git_domain) => {
   if (!username && !reponame) {
     throw new MissingParamError(["username", "repo"], urlExample);
   }
@@ -75,6 +77,10 @@ const fetchRepo = async (username, reponame) => {
   }
   if (!reponame) {
     throw new MissingParamError(["repo"], urlExample);
+  }
+
+  if (git_domain) {
+    return fetchGiteaRepo(username, reponame, git_domain);
   }
 
   let res = await retryer(fetcher, { login: username, repo: reponame });

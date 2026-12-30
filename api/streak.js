@@ -5,6 +5,7 @@ import { renderError, parseBoolean, assertValidGithubParams, errorCacheControl, 
 import { svgCacheGetOrSet } from "../src/common/svgCache.js";
 import { normalizeParams } from "../src/common/normalizeparam.js";
 import { fetchContributions, calculateStreaks, isValidTimeZone } from "../src/fetchers/streak-fetcher.js";
+import { fetchGiteaContributions } from "../src/fetchers/gitea.js";
 import { microCache } from "../src/common/microCache.js";
 import { isLocaleAvailable } from "../src/translations.js";
 
@@ -42,6 +43,7 @@ export default track("streak", async (req, res) => {
     icon_color,
     exclude_days,
     locale,
+    git_domain,
   } = req.query;
 
   res.setHeader("Content-Type", "image/svg+xml");
@@ -85,9 +87,9 @@ export default track("streak", async (req, res) => {
   if (locale && (typeof locale !== "string" || !isLocaleAvailable(locale))) return invalidParam("Language not found");
 
   try {
-    assertValidGithubParams({ username });
-    const token = getNextToken();
-    if (!token) {
+    if (!git_domain) assertValidGithubParams({ username });
+    const token = git_domain ? undefined : getNextToken();
+    if (!git_domain && !token) {
       return res.send(
         renderError("Something went wrong", "GitHub token is not configured", {
           title_color,
@@ -100,8 +102,12 @@ export default track("streak", async (req, res) => {
     }
 
     // The contributions are the same in every time zone, so fetch them once per user.
-    const dataKey = `streak:${username}`;
-    const contributions = await microCache(dataKey, () => fetchContributions(username, token));
+    const dataKey = `streak:${username}:${git_domain}`;
+    const contributions = await microCache(dataKey, () =>
+      git_domain
+        ? fetchGiteaContributions(username, git_domain)
+        : fetchContributions(username, token),
+    );
     const normalizedLocale = locale ? locale.toLowerCase() : undefined;
     const streak = calculateStreaks(contributions, timezone, new Date(), exclude_days, normalizedLocale);
 
