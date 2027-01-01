@@ -820,7 +820,7 @@ Open the image address in your browser. If it says `503 DEPLOYMENT_PAUSED`, the 
 
 ### Is this an alternative to github-readme-stats?
 
-Yes. It is an open source (MIT) fork of [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats) that takes the same card URLs, adds a streak card and caches rendered cards. You can use the hosted version or [deploy your own](#deploy-on-your-own).
+Yes. It is open source (MIT), built on [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats). It takes the same card URLs, adds a streak card and caches rendered cards. You can use the hosted version or [deploy your own](#deploy-on-your-own).
 
 ### Is it free?
 
@@ -833,6 +833,10 @@ Stats and top languages are cached for 1 day, the streak card for 1 hour, and re
 ### Can it count private contributions?
 
 The hosted version reads public data. To include private repositories, [deploy your own](#deploy-on-your-own) with your own GitHub token.
+
+# Credits
+
+This project is built on [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats), created by [Anurag Hazra](https://github.com/anuraghazra) and built by [its many contributors](https://github.com/anuraghazra/github-readme-stats/graphs/contributors). The cards, themes and most of the options are their work. It is used here under the [MIT license](./LICENSE).
 
 # Deploy on your own
 
