@@ -34,6 +34,14 @@
 </p>
 
 <p align="center">
+  <b>New: <a href="https://github.com/Pranesh-2005/commit-horoscope">commit-horoscope</a></b>, your commits have a birth chart.
+  <a href="https://pranesh-2005.github.io/commit-horoscope/">Try it with your username</a>.<br/>
+  <a href="https://github.com/Pranesh-2005/commit-horoscope">
+    <img src="https://raw.githubusercontent.com/Pranesh-2005/Pranesh-2005/main/horoscope.svg" width="495" alt="Commit horoscope card: coding sign and a chart of commit hours"/>
+  </a>
+</p>
+
+<p align="center">
   <a href="#all-demos">View Demo</a>
 </p>
 
