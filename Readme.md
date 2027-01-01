@@ -14,6 +14,16 @@
 > [!NOTE]\
 > This is a version of [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) with an extra Streak Card and SVG caching.
 
+## Add GitHub stats to your profile
+
+Paste this into your profile `README.md` and replace `YOUR_USERNAME`:
+
+```md
+[![GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=YOUR_USERNAME&show_icons=true)](https://github.com/Pranesh-2005/github-readme-stats-fast)
+[![GitHub streak](https://github-readme-stats-fast.vercel.app/api/streak?username=YOUR_USERNAME)](https://github.com/Pranesh-2005/github-readme-stats-fast)
+[![Top languages](https://github-readme-stats-fast.vercel.app/api/top-langs?username=YOUR_USERNAME&layout=compact)](https://github.com/Pranesh-2005/github-readme-stats-fast)
+```
+
 <p align="center">
   <b>Used by 10,000+ developers</b> (counted since Nov 2026), about 3,000 every day.
 </p>
@@ -21,7 +31,8 @@
 <p align="center">
   <b>⭐ If these cards are on your profile, please star this repo.</b><br/>
   It is free and runs on free servers; stars help more people find it.<br/>
-  If your card is on your profile, a small tip on <a href="https://razorpay.me/@praneshjs">Razorpay</a> (UPI or card) helps keep it running.
+  If your card is on your profile, a small tip on <a href="https://razorpay.me/@praneshjs">Razorpay</a> (UPI or card) helps keep it running.<br/>
+  Switched to <code>-fast</code> and it fixed your profile? Tell others: a post or a blog line helps people with the same broken card find it.
 </p>
 
 <p align="center">
@@ -800,6 +811,28 @@ By default, GitHub does not lay out the cards side by side. To do that, you can 
 </a>
 
 </details>
+
+# FAQ
+
+### Why is my GitHub stats card not showing?
+
+Open the image address in your browser. If it says `503 DEPLOYMENT_PAUSED`, the host it points to is switched off. Change `github-readme-stats.vercel.app` to `github-readme-stats-fast.vercel.app` and keep the rest of the URL.
+
+### Is this an alternative to github-readme-stats?
+
+Yes. It is an open source (MIT) fork of [anuraghazra/github-readme-stats](https://github.com/anuraghazra/github-readme-stats) that takes the same card URLs, adds a streak card and caches rendered cards. You can use the hosted version or [deploy your own](#deploy-on-your-own).
+
+### Is it free?
+
+Yes. There is no account, sign-up or paid plan.
+
+### How often do the cards update?
+
+Stats and top languages are cached for 1 day, the streak card for 1 hour, and repository and gist pins for 7 days.
+
+### Can it count private contributions?
+
+The hosted version reads public data. To include private repositories, [deploy your own](#deploy-on-your-own) with your own GitHub token.
 
 # Deploy on your own
 
