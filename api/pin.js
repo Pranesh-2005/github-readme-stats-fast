@@ -31,6 +31,7 @@ export default track("pin", async (req, res) => {
     border_radius,
     border_color,
     description_lines_count,
+    git_domain,
   } = req.query;
 
   res.setHeader("Content-Type", "image/svg+xml");
@@ -60,9 +61,11 @@ export default track("pin", async (req, res) => {
   }
 
   try {
-    assertValidGithubParams({ username, repo });
-    const dataKey = `pin:${username}/${repo}`;
-    const repoData = await microCache(dataKey, () => fetchRepo(username, repo));
+    if (!git_domain) assertValidGithubParams({ username, repo });
+    const dataKey = `pin:${username}/${repo}:${git_domain}`;
+    const repoData = await microCache(dataKey, () =>
+      fetchRepo(username, repo, git_domain),
+    );
 
     let cacheSeconds = clampValue(
       parseInt(cache_seconds || CONSTANTS.PIN_CARD_CACHE_SECONDS, 10),

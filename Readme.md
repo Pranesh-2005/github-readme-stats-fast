@@ -404,6 +404,7 @@ You can customize the streak card with the options below.
 | `ring_color` | Color of the ring, the fire icon and the "Current Streak" label. | string (hex color) | the theme's `icon_color`, or `orange` on the default theme |
 | `icon_color` | Accent color used when `ring_color` is not set. | string (hex color) | the theme's `icon_color` |
 | `exclude_days` | Comma-separated three-letter English weekday names to exclude from streak calculations (e.g. `Sat,Sun`). | string (comma-separated values) | `null` |
+| `git_domain` | Reads from a [Gitea or Forgejo server](#cards-for-other-git-servers) instead of GitHub, e.g. `codeberg.org`. | string | `null` |
 | `locale` | Sets the language of the card labels and dates. See the [full list of available locales](#available-locales). | enum | `en` |
 
 Named themes use their own `icon_color` for the ring, fire icon and "Current Streak" label; the `default` theme keeps orange.
@@ -454,6 +455,7 @@ You can customize the appearance and behavior of the pinned repository card usin
 | --- | --- | --- | --- |
 | `show_owner` | Shows the repo's owner name. | boolean | `false` |
 | `description_lines_count` | Manually set the number of lines for the description. Specified value will be clamped between 1 and 3. If this parameter is not specified, the number of lines will be automatically adjusted according to the actual length of the description. | number | `null` |
+| `git_domain` | Reads from a [Gitea or Forgejo server](#cards-for-other-git-servers) instead of GitHub, e.g. `codeberg.org`. | string | `null` |
 
 ### Demo
 
@@ -536,6 +538,7 @@ You can customize the appearance and behavior of the top languages card using th
 | `hide_progress` | Uses the compact layout option, hides percentages, and removes the bars. | boolean | `false` |
 | `size_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | number | `1` |
 | `count_weight` | Configures language stats algorithm (see [Language stats algorithm](#language-stats-algorithm)). | number | `0` |
+| `git_domain` | Reads from a [Gitea or Forgejo server](#cards-for-other-git-servers) instead of GitHub, e.g. `codeberg.org`. | string | `null` |
 
 > [!WARNING]\
 > Language names should be URI-escaped, as specified in [Percent Encoding](https://en.wikipedia.org/wiki/Percent-encoding)
@@ -687,6 +690,23 @@ You can customize the appearance and behavior of the WakaTime stats card using t
 ![Pranesh's WakaTime stats](.github/cards/wakatime-compact.svg)
 
 ***
+
+# Cards for other git servers
+
+The streak, extra pins and top languages cards can also read from a [Gitea](https://about.gitea.com) or [Forgejo](https://forgejo.org) server. The public instance allows `codeberg.org` and `gitea.com`. Add `&git_domain=` with the server's domain:
+
+```md
+![Top Langs](https://github-readme-stats-fast.vercel.app/api/top-langs?username=USERNAME&git_domain=codeberg.org)
+![Repo](https://github-readme-stats-fast.vercel.app/api/pin?username=USERNAME&repo=REPO&git_domain=codeberg.org)
+![Streak](https://github-readme-stats-fast.vercel.app/api/streak?username=USERNAME&git_domain=codeberg.org)
+```
+
+*   Only public data is read, and no token is sent to the server.
+*   To allow other servers on [your own deployment](#deploy-on-your-own), set the `GIT_DOMAINS` env variable to a comma-separated list, e.g. `git.example.com,example.org:3000/git`. They must use HTTPS.
+*   Redirects are not followed, and a card gives up if the server takes longer than 8 seconds in total.
+*   The top languages card counts the 30 most recently updated of the first 200 repositories, without forks and mirrors.
+*   The streak card only covers about the last year, because the server's activity graph goes no further back.
+*   The stats card doesn't support `git_domain` yet.
 
 # All Demos
 

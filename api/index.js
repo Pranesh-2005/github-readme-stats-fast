@@ -8,6 +8,7 @@ import {
   parseBoolean,
   renderError,
   assertValidGithubParams,
+  CustomError,
   errorCacheControl,
 } from "../src/common/utils.js";
 import { svgCacheGetOrSet } from "../src/common/svgCache.js";
@@ -43,6 +44,7 @@ export default track("stats", async (req, res) => {
     border_color,
     rank_icon,
     show,
+    git_domain,
   } = req.query;
   res.setHeader("Content-Type", "image/svg+xml");
 
@@ -71,6 +73,12 @@ export default track("stats", async (req, res) => {
   }
 
   try {
+    if (git_domain) {
+      throw new CustomError(
+        "The stats card doesn't support git_domain yet",
+        CustomError.INVALID_PARAM,
+      );
+    }
     assertValidGithubParams({ username });
     const showStats = parseArray(show);
     // Data key must cover every arg fetchStats receives, incl. `show`

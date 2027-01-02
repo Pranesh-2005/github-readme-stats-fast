@@ -7,6 +7,7 @@ import {
   request,
   wrapTextMultiline,
 } from "../common/utils.js";
+import { fetchGiteaLanguages } from "./gitea.js";
 
 /**
  * @typedef {import("axios").AxiosRequestHeaders} AxiosRequestHeaders Axios request headers.
@@ -71,6 +72,7 @@ const fetcher = (variables, token) => {
  * @param {string[]} exclude_repo List of repositories to exclude.
  * @param {number} size_weight Weightage to be given to size.
  * @param {number} count_weight Weightage to be given to count.
+ * @param {string=} git_domain Gitea or Forgejo server to use instead of GitHub.
  * @returns {Promise<TopLangData>} Top languages data.
  */
 const fetchTopLanguages = async (
@@ -78,14 +80,17 @@ const fetchTopLanguages = async (
   exclude_repo = [],
   size_weight = 1,
   count_weight = 0,
+  git_domain,
 ) => {
   if (!username) {
     throw new MissingParamError(["username"]);
   }
 
-  let repoNodes = [];
+  let repoNodes = git_domain
+    ? await fetchGiteaLanguages(username, git_domain)
+    : [];
   let after = null;
-  for (let page = 0; page < MAX_PAGES; page++) {
+  for (let page = 0; !git_domain && page < MAX_PAGES; page++) {
     const res = await retryer(fetcher, { login: username, after });
 
     if (res.data.errors) {

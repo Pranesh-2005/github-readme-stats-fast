@@ -38,6 +38,7 @@ export default track("top-langs", async (req, res) => {
     border_color,
     disable_animations,
     hide_progress,
+    git_domain,
   } = req.query;
   res.setHeader("Content-Type", "image/svg+xml");
 
@@ -68,9 +69,9 @@ export default track("top-langs", async (req, res) => {
   }
 
   try {
-    assertValidGithubParams({ username });
+    if (!git_domain) assertValidGithubParams({ username });
     // Data key must cover every arg fetchTopLanguages receives
-    const dataKey = `toplangs:${username}:${exclude_repo}:${size_weight}:${count_weight}`;
+    const dataKey = `toplangs:${username}:${exclude_repo}:${size_weight}:${count_weight}:${git_domain}`;
     const topLangs = await microCache(
       dataKey,
       () =>
@@ -78,7 +79,8 @@ export default track("top-langs", async (req, res) => {
           username,
           parseArray(exclude_repo),
           size_weight,
-          count_weight
+          count_weight,
+          git_domain,
         )
     );
 
