@@ -29,6 +29,14 @@ const stats = {
 };
 
 describe("Test renderStatsCard", () => {
+  it("should leave out 'Contributed to' when its count is unknown", () => {
+    document.body.innerHTML = renderStatsCard({ ...stats, contributedTo: null });
+
+    expect(queryByTestId(document.body, "contribs")).toBeNull();
+    expect(document.body.innerHTML).not.toContain("null");
+    expect(queryByTestId(document.body, "stars")).not.toBeNull();
+  });
+
   it("should render correctly", () => {
     document.body.innerHTML = renderStatsCard(stats);
 

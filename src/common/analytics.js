@@ -77,6 +77,8 @@ function emit(card, req, res, t, store) {
       svg: store.svg || "", // in-process SVG cache: hit | miss
       data: store.data || "", // in-process data cache: hit | dedup | miss
       ttl: Number(ttl) || 0, // max-age the CDN/browsers were told
+      err: store.err || "", // why an error card was sent
+      split: store.split || "", // big-account fallback: full | no-contribs
       ms: Date.now() - t,
       status: res.statusCode,
       w: rate,

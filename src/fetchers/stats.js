@@ -1,6 +1,7 @@
 // @ts-check
 import githubUsernameRegex from "github-username-regex";
 import { calculateRank } from "../calculateRank.js";
+import { note } from "../common/analytics.js";
 import { http } from "../common/http.js";
 import { retryer } from "../common/retryer.js";
 import {
@@ -179,19 +180,24 @@ const statsFetcher = async ({
             request({ query, variables: vars }, { Authorization: `bearer ${token}` }),
           { login: username },
         );
-      const [main, ...extras] = await Promise.all([
+      const [main, contributedTo, contributions] = await Promise.all([
         retryer(fetcher, { ...variables, skipContributedTo: true, skipContributions: true }),
-        ask(GRAPHQL_CONTRIBUTED_TO_QUERY),
+        // This count alone can pass GitHub's limit for the biggest accounts.
+        // The rank doesn't use it, so show the card without that row.
+        ask(GRAPHQL_CONTRIBUTED_TO_QUERY).catch(() => null),
         ask(GRAPHQL_CONTRIBUTIONS_QUERY),
       ]);
+      note("split", contributedTo?.data.data?.user ? "full" : "no-contribs");
       res = main;
       if (!res.data.errors) {
-        for (const extra of extras) {
-          if (extra.data.errors || !extra.data.data?.user) {
-            return extra;
-          }
-          Object.assign(res.data.data.user, extra.data.data.user);
+        if (contributions.data.errors || !contributions.data.data?.user) {
+          return contributions;
         }
+        Object.assign(
+          res.data.data.user,
+          contributions.data.data.user,
+          contributedTo?.data.data?.user,
+        );
       }
     }
     if (res.data.errors) {
@@ -393,7 +399,7 @@ const fetchStats = async (
     stats.totalDiscussionsAnswered =
       user.repositoryDiscussionComments.totalCount;
   }
-  stats.contributedTo = user.repositoriesContributedTo.totalCount;
+  stats.contributedTo = user.repositoriesContributedTo?.totalCount ?? null;
 
   // Retrieve stars while filtering out repositories to be hidden.
   let repoToHide = new Set(exclude_repo);

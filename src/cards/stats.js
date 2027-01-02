@@ -349,6 +349,10 @@ const renderStatsCard = (stats, options = {}) => {
     value: contributedTo,
     id: "contribs",
   };
+  // null: GitHub timed out on this count for a very large account
+  if (contributedTo === null) {
+    delete STATS.contribs;
+  }
 
   const longLocales = [
     "cn",

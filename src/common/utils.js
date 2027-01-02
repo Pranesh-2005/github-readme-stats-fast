@@ -2,6 +2,7 @@
 import wrap from "word-wrap";
 import { themes } from "../../themes/index.js";
 import { http } from "./http.js";
+import { note } from "./analytics.js";
 
 const TRY_AGAIN_LATER = "Please try again later";
 
@@ -697,6 +698,9 @@ const PERMANENT_ERROR_MESSAGES =
  * @returns {string} Cache-Control header value.
  */
 const errorCacheControl = (err) => {
+  // Every card's error path comes through here, so the usage event gets the reason.
+  const kind = err?.type || err?.response?.status || err?.name;
+  note("err", `${kind}: ${err?.message}`.slice(0, 80));
   const permanent =
     err instanceof MissingParamError ||
     PERMANENT_ERROR_TYPES.has(err?.type) ||

@@ -174,6 +174,31 @@ describe("Test fetchStats", () => {
     expect(bodies[1].variables.skipContributions).toBe(true);
   });
 
+  it("should keep the card when only the contributed-to count times out", async () => {
+    mock.reset();
+    let calls = 0;
+    mock.onPost("https://api.github.com/graphql").reply((cfg) => {
+      const body = JSON.parse(cfg.data);
+      if (++calls === 1) return [502, "<html>timeout</html>"];
+      if (body.variables.skipContributions) {
+        const user = { ...data_stats.data.user };
+        delete user.repositoriesContributedTo;
+        delete user.contributionsCollection;
+        return [200, { data: { user } }];
+      }
+      if (body.query.includes("repositoriesContributedTo")) {
+        return [504, "<html>timeout</html>"];
+      }
+      const { contributionsCollection } = data_stats.data.user;
+      return [200, { data: { user: { contributionsCollection } } }];
+    });
+
+    const stats = await fetchStats("anuraghazra");
+    expect(stats.contributedTo).toBeNull();
+    expect(stats.totalCommits).toBe(100);
+    expect(stats.rank.level).toBeDefined();
+  });
+
   it("should stop fetching when there are repos with zero stars", async () => {
     mock.reset();
     mock

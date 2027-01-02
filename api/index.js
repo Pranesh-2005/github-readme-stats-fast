@@ -97,6 +97,11 @@ export default track("stats", async (req, res) => {
     // ponytail: env may only raise the TTL, never drop below the clamped floor
     cacheSeconds = Math.max(cacheSeconds, parseInt(process.env.CACHE_SECONDS, 10) || 0);
 
+    // A card without "Contributed to" is retried sooner than a complete one.
+    if (stats.contributedTo === null) {
+      cacheSeconds = 4 * 60 * 60;
+    }
+
     res.setHeader(
       "Cache-Control",
       `max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,

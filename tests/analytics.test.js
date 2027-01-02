@@ -1,6 +1,7 @@
 import { jest, describe, it, expect, afterEach } from "@jest/globals";
 import { track, note } from "../src/common/analytics.js";
 import { transport } from "../src/common/http.js";
+import { CustomError, errorCacheControl } from "../src/common/utils.js";
 import { svgCacheGetOrSet, svgCache } from "../src/common/svgCache.js";
 import { microCache, microCacheStore } from "../src/common/microCache.js";
 
@@ -77,6 +78,23 @@ describe("analytics track()", () => {
     const [cold, warm] = transport.send.mock.calls.map((c) => JSON.parse(c[1].body));
     expect(cold).toMatchObject({ app: "acc2", ttl: 86400, svg: "miss", data: "miss" });
     expect(warm).toMatchObject({ svg: "hit", data: "hit" });
+  });
+
+  it("sends why an error card was sent", async () => {
+    process.env.ANALYTICS_URL = "https://collector";
+    const send = jest
+      .spyOn(transport, "send")
+      .mockResolvedValue({ ok: true, status: 200, statusText: "OK", text: "" });
+    globalThis[CTX] = { get: () => ({ waitUntil: jest.fn() }) };
+
+    await track("stats", async () => {
+      errorCacheControl(new CustomError("Rate limited", CustomError.MAX_RETRY));
+    })({ query: {}, headers: {} }, { getHeader: () => "" });
+
+    expect(JSON.parse(send.mock.calls[0][1].body).err).toBe(
+      "MAX_RETRY: Rate limited",
+    );
+    send.mockRestore();
   });
 
   it("note() outside a tracked request is a harmless no-op", () => {
