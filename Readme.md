@@ -852,7 +852,50 @@ Stats and top languages are cached for 1 day, the streak card for 1 hour, and re
 
 ### Can it count private contributions?
 
-The hosted version reads public data. To include private repositories, [deploy your own](#deploy-on-your-own) with your own GitHub token.
+The hosted version reads public data. To include private repositories, see [Private repositories](#private-repositories).
+
+# Private repositories
+
+The hosted cards can't see private repositories. Include them with your own GitHub token, in one of two ways.
+
+*   **Your own server:** [deploy your own copy](#deploy-on-your-own) and use its address in the card links.
+*   **GitHub Actions, no server:** the [GitHub Readme Stats Fast Action](https://github.com/Pranesh-2005/github-readme-stats-fast-action) saves the cards as files in your profile repository.
+
+For the Action, [create a personal access token](https://github.com/settings/tokens/new) with the `repo` and `read:user` scopes and save it as a repository secret named `CARDS_TOKEN`. `repo` also allows writing, so keep the token only in secrets. Then add `.github/workflows/cards.yml` to your profile repository:
+
+```yaml
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Pranesh-2005/github-readme-stats-fast-action@v1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=10
+          path: profile/top-langs.svg
+          token: ${{ secrets.CARDS_TOKEN }}
+
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add profile
+          git commit -m "Update README cards" || echo "No changes to commit"
+          git push
+```
+
+Run the workflow once from the Actions tab, then add `![Top Langs](./profile/top-langs.svg)` to your README.
 
 # Credits
 
