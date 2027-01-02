@@ -25,7 +25,8 @@ Paste this into your profile `README.md` and replace `YOUR_USERNAME`:
 ```
 
 <p align="center">
-  <b>Used by 10,000+ developers</b> (counted since Nov 2026), about 3,000 every day.
+  <b>Used by 10,000+ developers</b> (counted since Nov 2026), about 3,000 every day.<br/>
+  <a href="https://readme-stats-blog.praneshmadhan646.workers.dev">How it is built</a> · <a href="https://readme-stats-blog.praneshmadhan646.workers.dev/add-github-stats">Setup guide</a>
 </p>
 
 <p align="center">
