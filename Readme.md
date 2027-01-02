@@ -14,6 +14,8 @@
 > [!NOTE]\
 > This is a version of [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats) with an extra Streak Card and SVG caching.
 
+![Stats, streak, top languages and pin cards loading](https://raw.githubusercontent.com/Pranesh-2005/github-readme-stats-fast/main/assets/demo.gif)
+
 ## Add GitHub stats to your profile
 
 Paste this into your profile `README.md` and replace `YOUR_USERNAME`:
